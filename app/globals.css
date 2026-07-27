@@ -1,26 +1,94 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Design tokens ported 1:1 from the production vidyaaibank.com stylesheet.
+ * The original ships Tailwind v3 + shadcn (HSL triplets behind `hsl(var(--x))`);
+ * this project is Tailwind v4, so the same names are registered in `@theme`
+ * and every utility class carried over from the original markup resolves
+ * unchanged (`bg-primary`, `text-muted-foreground`, `border-border`, ...).
+ */
+@theme {
+  --color-background: hsl(0 0% 100%);
+  --color-foreground: hsl(222 47% 11%);
+
+  --color-card: hsl(0 0% 100%);
+  --color-card-foreground: hsl(222 47% 11%);
+
+  --color-popover: hsl(0 0% 100%);
+  --color-popover-foreground: hsl(222 47% 11%);
+
+  --color-primary: hsl(222 72% 22%);
+  --color-primary-foreground: hsl(210 40% 98%);
+
+  --color-secondary: hsl(214 32% 91%);
+  --color-secondary-foreground: hsl(222 47% 11%);
+
+  --color-muted: hsl(214 32% 96%);
+  --color-muted-foreground: hsl(215 16% 47%);
+
+  --color-accent: hsl(213 94% 52%);
+  --color-accent-foreground: hsl(0 0% 100%);
+
+  --color-destructive: hsl(0 84% 60%);
+  --color-destructive-foreground: hsl(210 40% 98%);
+
+  --color-border: hsl(214 32% 87%);
+  --color-input: hsl(214 32% 87%);
+  --color-ring: hsl(222 72% 22%);
+
+  --color-navy: hsl(222 72% 22%);
+  --color-navy-light: hsl(222 60% 30%);
+  --color-blue-accent: hsl(213 94% 52%);
+  --color-slate: hsl(215 16% 47%);
+
+  --font-sans: var(--font-inter), Inter, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/*
+ * Tailwind v4 defaults `border-color` to `currentColor`; v3 defaulted it to the
+ * theme border color and shadcn relied on that. Restore it so the ported
+ * `border` / `border-2` / `border-t` classes render identically to production.
+ */
+@layer base {
+  *,
+  ::after,
+  ::before {
+    border-color: var(--color-border);
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Verbatim from the production stylesheet. */
+.hero-gradient {
+  background: linear-gradient(135deg, #0d214f, #1d3672 50%, #1b5398);
+}
+
+/* Scroll-reveal: sections start offset, then settle once intersected. */
+.scroll-hidden {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-hidden {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

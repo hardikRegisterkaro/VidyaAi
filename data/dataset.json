@@ -1,0 +1,1461 @@
+{
+ "stats": {
+  "totalAiProducts": 30,
+  "totalUseCases": 6,
+  "totalAiPlatforms": 5,
+  "totalLlms": 12,
+  "totalSlms": 7,
+  "totalCategories": 4,
+  "totalVendorSolutions": 7
+ },
+ "trending": {
+  "items": [
+   {
+    "id": 1,
+    "name": "GPT-4o",
+    "category": "llm",
+    "companyName": "OpenAI",
+    "shortDescription": "multimodal model with text, vision, and audio understanding.",
+    "certified": false
+   },
+   {
+    "id": 3,
+    "name": "Hugging Face",
+    "category": "platform",
+    "companyName": "Hugging Face",
+    "shortDescription": "The AI community platform for models, datasets, and apps.",
+    "certified": false
+   },
+   {
+    "id": 1,
+    "name": "Fraud Detection",
+    "category": "agent",
+    "companyName": "Finance",
+    "shortDescription": "AI-powered fraud detection and prevention for financial institutions.",
+    "certified": false
+   },
+   {
+    "id": 2,
+    "name": "Azure AI Studio",
+    "category": "platform",
+    "companyName": "Microsoft",
+    "shortDescription": "Enterprise AI development platform with integrated tools.",
+    "certified": false
+   },
+   {
+    "id": 2,
+    "name": "Claude 3.5 Sonnet",
+    "category": "llm",
+    "companyName": "Anthropic",
+    "shortDescription": "High-performance model balancing intelligence and speed.",
+    "certified": false
+   }
+  ]
+ },
+ "agentCategories": {
+  "items": [
+   "Customer Support",
+   "Finance",
+   "General",
+   "Legal"
+  ]
+ },
+ "contact": {
+  "support": {
+   "id": 1,
+   "heading": "Let's Build Your AI Strategy",
+   "subheading": "Whether you need a demo, installation support, or training — our team is ready to help you deploy enterprise AI.",
+   "email": "hello@vidyaaibank.com",
+   "phone": "+1 9784968311",
+   "address": "1 Tara Blvd, Suite 250, Nashua NH 03061",
+   "enquiryTypes": [
+    {
+     "id": 1,
+     "label": "Installation & Maintenance",
+     "email": "support@vidyaaibank.com",
+     "desc": "Get help with deployment, integration, and ongoing maintenance.",
+     "icon": "Wrench",
+     "is_active": true
+    },
+    {
+     "id": 2,
+     "label": "General Inquiry",
+     "email": "info@vidyaaibank.com",
+     "desc": null,
+     "icon": "MessageCircle",
+     "is_active": true
+    },
+    {
+     "id": 3,
+     "label": "Request Training",
+     "email": "info@vidyaaibank.com",
+     "desc": null,
+     "icon": "GraduationCap",
+     "is_active": true
+    },
+    {
+     "id": 4,
+     "label": "Request In-Person Demo",
+     "email": "info@vidyaaibank.com",
+     "desc": null,
+     "icon": "Presentation",
+     "is_active": true
+    }
+   ],
+   "sidebarTitle": "Why VIDYA AI BANK?",
+   "sidebarContent": "<p>Enterprise-grade AI marketplace</p><p>Certified AI products</p><p>Expert installation &amp; support</p><p>Customized training programs</p><p></p><p></p>",
+   "createdAt": "2026-03-28T11:49:53.736Z",
+   "updatedAt": "2026-04-29T16:51:21.297Z"
+  },
+  "vendor": {
+   "id": 1,
+   "title": "Partner With VIDYA AI BANK",
+   "subtitle": "List your AI product on the marketplace trusted by enterprise buyers worldwide.",
+   "partnerBenefits": [
+    {
+     "id": 1,
+     "icon": "Users",
+     "title": "Reach Enterprise Buyer's",
+     "description": "Get your product in front of decision-makers actively evaluating AI solutions.",
+     "is_active": true
+    },
+    {
+     "id": 3,
+     "icon": "BarChart3",
+     "title": "Benchmark Visibility",
+     "description": "Showcase your product's performance with independently verified benchmarks.",
+     "is_active": true
+    },
+    {
+     "id": 4,
+     "icon": "Globe",
+     "title": "Global Exposure",
+     "description": "Be listed in the leading AI marketplace visited by enterprises worldwide.",
+     "is_active": true
+    }
+   ],
+   "onboardingSteps": [
+    "Submit your vendor application",
+    "Our team reviews your product",
+    "Go live on the marketplace"
+   ],
+   "companySizes": [
+    "1-10",
+    "11-50",
+    "51-200",
+    "201-1000",
+    "1000+"
+   ],
+   "productCategories": [
+    "AI Agent",
+    "Large Language Model (LLM)",
+    "Small Language Model (SLM)",
+    "AI Platform / Infrastructure"
+   ],
+   "integrationOptions": [
+    "REST API",
+    "Python SDK",
+    "JavaScript / TypeScript SDK",
+    "Docker / Container",
+    "On-Premise Deployment",
+    "Cloud-Hosted (SaaS)"
+   ],
+   "createdAt": "2026-03-30T05:16:31.265Z",
+   "updatedAt": "2026-05-26T15:39:49.248Z"
+  }
+ },
+ "agents": {
+  "counts": {
+   "totalUseCases": 6,
+   "totalVendors": 7,
+   "totalCertified": 0
+  },
+  "total": 6,
+  "page": 1,
+  "limit": 100,
+  "totalPages": 1,
+  "items": [
+   {
+    "id": "11",
+    "departmentName": "Knowledge Management",
+    "shortDescription": "the systematic process of creating, organizing, sharing, and utilizing an organization's collective information and expertise.",
+    "category": "General",
+    "totalVendors": 1,
+    "totalCertified": 0
+   },
+   {
+    "id": "10",
+    "departmentName": "Demand Forecasting",
+    "shortDescription": "The practice of predicting future outcomes or trends by analyzing historical data.",
+    "category": "General",
+    "totalVendors": 1,
+    "totalCertified": 0
+   },
+   {
+    "id": "9",
+    "departmentName": "Translation",
+    "shortDescription": "Translation of documents for various workflows.",
+    "category": "General",
+    "totalVendors": 1,
+    "totalCertified": 0
+   },
+   {
+    "id": "8",
+    "departmentName": "Voice",
+    "shortDescription": "Real-time enterprise AI voice agents that manage high-volume business conversations, integrates with core systems, and execute actions through intelligent workflow automation.",
+    "category": "Customer Support",
+    "totalVendors": 1,
+    "totalCertified": 0
+   },
+   {
+    "id": "7",
+    "departmentName": "Contract Reveiw and Analysis",
+    "shortDescription": "Examination of legal agreements to identify key provisions, assess risks, extract business obligations, and ensure the terms align with goals.",
+    "category": "Legal",
+    "totalVendors": 1,
+    "totalCertified": 0
+   },
+   {
+    "id": "1",
+    "departmentName": "Fraud Detection",
+    "shortDescription": "AI-powered fraud detection and prevention for financial institutions.",
+    "category": "Finance",
+    "totalVendors": 2,
+    "totalCertified": 0
+   }
+  ]
+ },
+ "agentSolutions": {
+  "1": {
+   "agent": {
+    "category": "Finance",
+    "name": "Fraud Detection",
+    "shortDescription": "AI-powered fraud detection and prevention for financial institutions.",
+    "longDescription": "Comprehensive fraud detection solution leveraging machine learning to identify suspicious patterns.",
+    "totalVendorSolutions": 2,
+    "totalCertified": 0
+   },
+   "availableSolutions": [
+    {
+     "id": "11",
+     "name": "ARIC Risk Hub by Featurespace",
+     "shortDescription": "Reduce fraud and financial crime losses with a platform powered by best-in-class behavioral analytics.",
+     "certified": false
+    },
+    {
+     "id": "13",
+     "name": "Anamoly Detection Agents by LuMay",
+     "shortDescription": "A deep-learning anomaly detection engine that continuously monitors operational metrics in real time, detects subtle deviations traditional tools miss, and identifies root causes automatically - without manual thresholds or rule configuration. It reduces false positives.",
+     "certified": false
+    }
+   ]
+  },
+  "7": {
+   "agent": {
+    "category": "Legal",
+    "name": "Contract Reveiw and Analysis",
+    "shortDescription": "Examination of legal agreements to identify key provisions, assess risks, extract business obligations, and ensure the terms align with goals.",
+    "longDescription": null,
+    "totalVendorSolutions": 1,
+    "totalCertified": 0
+   },
+   "availableSolutions": [
+    {
+     "id": "12",
+     "name": "Legal AI Agents by LuMay",
+     "shortDescription": "AI-powered legal intelligence platforms that extract clauses, detects risks, and reviews compliance across contracts and legal documents using advanced NLP.",
+     "certified": false
+    }
+   ]
+  },
+  "8": {
+   "agent": {
+    "category": "Customer Support",
+    "name": "Voice",
+    "shortDescription": "Real-time enterprise AI voice agents that manage high-volume business conversations, integrates with core systems, and execute actions through intelligent workflow automation.",
+    "longDescription": null,
+    "totalVendorSolutions": 1,
+    "totalCertified": 0
+   },
+   "availableSolutions": [
+    {
+     "id": "14",
+     "name": "Voice Agents by LuMay",
+     "shortDescription": "LuMay Voice Agents are autonomous AI voice agents built for high-volume enterprise calling. They listen to natural speech, understand intent, trigger workflows, and update CRM systems - all in real time.",
+     "certified": false
+    }
+   ]
+  },
+  "9": {
+   "agent": {
+    "category": "General",
+    "name": "Translation",
+    "shortDescription": "Translation of documents for various workflows.",
+    "longDescription": "This use cases involves translation of documents for workflows in various functions in an enterprise.",
+    "totalVendorSolutions": 1,
+    "totalCertified": 0
+   },
+   "availableSolutions": [
+    {
+     "id": "15",
+     "name": "Translation Agents by LuMay",
+     "shortDescription": "Enterprise translation with glossary tuning, certified review chain, and full audit traceability. 100+ languages.",
+     "certified": false
+    }
+   ]
+  },
+  "10": {
+   "agent": {
+    "category": "General",
+    "name": "Demand Forecasting",
+    "shortDescription": "The practice of predicting future outcomes or trends by analyzing historical data.",
+    "longDescription": null,
+    "totalVendorSolutions": 1,
+    "totalCertified": 0
+   },
+   "availableSolutions": [
+    {
+     "id": "16",
+     "name": "Forecasting Agents by LuMay",
+     "shortDescription": "Forecasting Agents replace the spreadsheet-and-instinct loop with a calibrated, backtest-able system that improves with every cycle.",
+     "certified": false
+    }
+   ]
+  },
+  "11": {
+   "agent": {
+    "category": "General",
+    "name": "Knowledge Management",
+    "shortDescription": "the systematic process of creating, organizing, sharing, and utilizing an organization's collective information and expertise.",
+    "longDescription": null,
+    "totalVendorSolutions": 1,
+    "totalCertified": 0
+   },
+   "availableSolutions": [
+    {
+     "id": "17",
+     "name": "Insight Agents by LuMay",
+     "shortDescription": "LuMay Insight Agents perform AI-assisted knowledge retrieval across your internal systems. They search SharePoint, Confluence, Jira, your DMS and more - returning cited answers in natural language, with source documents linked inline.",
+     "certified": false
+    }
+   ]
+  }
+ },
+ "llms": {
+  "total": 12,
+  "licenseCounts": {
+   "openSource": 5,
+   "proprietary": 7
+  },
+  "items": [
+   {
+    "id": "23",
+    "name": "GLM5.2",
+    "companyName": "ZhipuAI",
+    "shortDescription": "A solid 1M-token context that stably sustains long-horizon work and stronger coding capabilities with multiple thinking effort levels to balance performance and latency.",
+    "type": "text",
+    "parameters": null,
+    "contextWindow": 1000000,
+    "vidyaAiCertified": false,
+    "licenseType": "open-source"
+   },
+   {
+    "id": "14",
+    "name": "kimi-k2.6",
+    "companyName": "Moonshot AI",
+    "shortDescription": "multimodal MoE for long-horizon coding, agentic tool use, and image/video understanding.",
+    "type": "multimodal",
+    "parameters": "1.1T",
+    "contextWindow": 0,
+    "vidyaAiCertified": false,
+    "licenseType": "open-source"
+   },
+   {
+    "id": "24",
+    "name": "Kimi-k3.0",
+    "companyName": "Moonshot AI",
+    "shortDescription": "built on Kimi Delta Attention (KDA), a hybrid linear attention mechanism, and Attention Residuals, with native visual understanding and a 1M-token context window. It is the world’s first open-source model in the 3-trillion-parameter class, designed for frontier intelligence scenarios including long-",
+    "type": "text",
+    "parameters": "2.8T",
+    "contextWindow": 1000000,
+    "vidyaAiCertified": false,
+    "licenseType": "open-source"
+   },
+   {
+    "id": "15",
+    "name": "mistral-large-3-675b-instruct-2512",
+    "companyName": "Mistralai",
+    "shortDescription": "A state-of-the-art general purpose MoE VLM ideal for chat, agentic and instruction based use cases.",
+    "type": "multimodal",
+    "parameters": "675B",
+    "contextWindow": 262144,
+    "vidyaAiCertified": false,
+    "licenseType": "open-source"
+   },
+   {
+    "id": "17",
+    "name": "Qwen3.6-27B",
+    "companyName": "Alibaba",
+    "shortDescription": "supporting both multimodal thinking and non-thinking modes, Qwen3.6-27B delivers flagship-level agentic coding performance",
+    "type": "multimodal",
+    "parameters": "27B",
+    "contextWindow": 0,
+    "vidyaAiCertified": false,
+    "licenseType": "open-source"
+   },
+   {
+    "id": "2",
+    "name": "Claude 3.5 Sonnet",
+    "companyName": "Anthropic",
+    "shortDescription": "High-performance model balancing intelligence and speed.",
+    "type": "multimodal",
+    "parameters": "1.8T",
+    "contextWindow": 200000,
+    "vidyaAiCertified": false,
+    "licenseType": "proprietary"
+   },
+   {
+    "id": "19",
+    "name": "Claude Opus 4.7",
+    "companyName": "Anthropic",
+    "shortDescription": "Hybrid reasoning model that pushes the frontier for coding and AI agents.",
+    "type": "multimodal",
+    "parameters": null,
+    "contextWindow": 1000000,
+    "vidyaAiCertified": false,
+    "licenseType": "proprietary"
+   },
+   {
+    "id": "20",
+    "name": "Gemini 3.1 Pro",
+    "companyName": "Google",
+    "shortDescription": "3.1 Pro is a smarter, more capable baseline for complex problem-solving.",
+    "type": "multimodal",
+    "parameters": null,
+    "contextWindow": 0,
+    "vidyaAiCertified": false,
+    "licenseType": "proprietary"
+   },
+   {
+    "id": "22",
+    "name": "Gemini 3.5 Flash",
+    "companyName": "Google",
+    "shortDescription": "3.5 Flash delivers frontier performance for agents and coding, excelling at complex long-horizon tasks that deliver real-world utility.",
+    "type": "multimodal",
+    "parameters": null,
+    "contextWindow": 0,
+    "vidyaAiCertified": false,
+    "licenseType": "proprietary"
+   },
+   {
+    "id": "1",
+    "name": "GPT-4o",
+    "companyName": "OpenAI",
+    "shortDescription": "multimodal model with text, vision, and audio understanding.",
+    "type": "multimodal",
+    "parameters": "1.9T",
+    "contextWindow": 128000,
+    "vidyaAiCertified": false,
+    "licenseType": "proprietary"
+   },
+   {
+    "id": "18",
+    "name": "GPT-5.5",
+    "companyName": "OpenAI",
+    "shortDescription": "faster, more capable, and built for complex tasks like coding, research, and data analysis",
+    "type": "text",
+    "parameters": null,
+    "contextWindow": 0,
+    "vidyaAiCertified": false,
+    "licenseType": "proprietary"
+   },
+   {
+    "id": "16",
+    "name": "Grok-4.3",
+    "companyName": "xAI",
+    "shortDescription": "Grok is a family of Large Language Models (LLMs) developed by xAI.",
+    "type": "multimodal",
+    "parameters": null,
+    "contextWindow": 1000000,
+    "vidyaAiCertified": false,
+    "licenseType": "proprietary"
+   }
+  ]
+ },
+ "llmsDetail": {
+  "1": {
+   "id": "1",
+   "name": "GPT-4o",
+   "companyName": "OpenAI",
+   "modelCategory": "llm",
+   "type": "multimodal",
+   "licenseType": "proprietary",
+   "parameters": "1.9T",
+   "contextWindow": 128000,
+   "releaseDate": "2024-04-26T00:00:00.000Z",
+   "shortDescription": "multimodal model with text, vision, and audio understanding.",
+   "longDescription": "<p>GPT-4o is OpenAI's advanced model, capable of processing text, images, and audio inputs.</p>",
+   "shortVideoUrl": null,
+   "longVideoUrl": null,
+   "website": "https://openai.com",
+   "vidyaAiCertified": false,
+   "isActive": true,
+   "createdAt": "2026-03-24T12:17:26.897Z",
+   "updatedAt": "2026-05-07T15:54:02.051Z",
+   "promptLibraries": [],
+   "modelBenchmarks": [
+    {
+     "id": "5",
+     "modelId": "1",
+     "benchmarkName": "MMLU",
+     "benchmarkScore": "70",
+     "benchmarkTotal": "100",
+     "unit": "%",
+     "createdAt": "2026-03-24T12:27:18.352Z"
+    },
+    {
+     "id": "4",
+     "modelId": "1",
+     "benchmarkName": "HumanEval",
+     "benchmarkScore": "90.2",
+     "benchmarkTotal": "100",
+     "unit": "%",
+     "createdAt": "2026-03-24T12:26:43.703Z"
+    }
+   ]
+  },
+  "2": {
+   "id": "2",
+   "name": "Claude 3.5 Sonnet",
+   "companyName": "Anthropic",
+   "modelCategory": "llm",
+   "type": "multimodal",
+   "licenseType": "proprietary",
+   "parameters": "1.8T",
+   "contextWindow": 200000,
+   "releaseDate": "2024-05-31T00:00:00.000Z",
+   "shortDescription": "High-performance model balancing intelligence and speed.",
+   "longDescription": "<p>Claude 3.5 Sonnet is a <strong>general-purpose transformer-based AI model</strong> designed for real-world productivity tasks like coding, writing, analysis, and workflows.</p>",
+   "shortVideoUrl": "https://youtu.be/6fdQx7hgwIU",
+   "longVideoUrl": "https://www.youtube.com/watch?v=Q5ddZa5QEjA",
+   "website": "https://claude.ai/login",
+   "vidyaAiCertified": false,
+   "isActive": true,
+   "createdAt": "2026-03-24T12:31:02.475Z",
+   "updatedAt": "2026-05-01T12:12:34.801Z",
+   "promptLibraries": [],
+   "modelBenchmarks": [
+    {
+     "id": "8",
+     "modelId": "2",
+     "benchmarkName": "SWE-Bench",
+     "benchmarkScore": "49",
+     "benchmarkTotal": "100",
+     "unit": "%",
+     "createdAt": "2026-03-31T14:42:22.749Z"
+    }
+   ]
+  },
+  "14": {
+   "id": "14",
+   "name": "kimi-k2.6",
+   "companyName": "Moonshot AI",
+   "modelCategory": "llm",
+   "type": "multimodal",
+   "licenseType": "open-source",
+   "parameters": "1.1T",
+   "contextWindow": 0,
+   "releaseDate": null,
+   "shortDescription": "multimodal MoE for long-horizon coding, agentic tool use, and image/video understanding.",
+   "longDescription": "<p>Kimi-K2.6 is an open-source native multimodal agentic model developed by Moonshot AI. Built on a Mixture-of-Experts (MoE) architecture with 1 trillion total parameters (32B active), it delivers long-horizon coding capabilities across Rust, Go, Python, frontend, and DevOps workflows. The model supports agentic task orchestration scaling to 300 sub-agents executing up to 4,000 coordinated steps, and accepts multimodal inputs including text, images, and video via the MoonViT (400M) vision encoder.</p>",
+   "shortVideoUrl": null,
+   "longVideoUrl": null,
+   "website": "https://build.nvidia.com/moonshotai/kimi-k2.6/modelcard",
+   "vidyaAiCertified": false,
+   "isActive": true,
+   "createdAt": "2026-05-06T17:30:04.021Z",
+   "updatedAt": "2026-05-06T17:32:05.239Z",
+   "promptLibraries": [],
+   "modelBenchmarks": []
+  },
+  "15": {
+   "id": "15",
+   "name": "mistral-large-3-675b-instruct-2512",
+   "companyName": "Mistralai",
+   "modelCategory": "llm",
+   "type": "multimodal",
+   "licenseType": "open-source",
+   "parameters": "675B",
+   "contextWindow": 262144,
+   "releaseDate": null,
+   "shortDescription": "A state-of-the-art general purpose MoE VLM ideal for chat, agentic and instruction based use cases.",
+   "longDescription": "<p>Mistral Large 3 675B Instruct 2512 is a state-of-the-art general-purpose multimodal granular Mixture-of-Experts model with 41B active parameters and 675B total parameters, trained from the ground up with 3000 H200s. This instruct post-trained version in <strong>FP8 precision</strong> is fine-tuned for instruction tasks, making it ideal for chat, agentic, and instruction-based use cases. Designed for reliability and long-context comprehension, it is engineered for production-grade assistants, retrieval-augmented systems, scientific workloads, and complex enterprise workflows.</p>",
+   "shortVideoUrl": null,
+   "longVideoUrl": null,
+   "website": "https://build.nvidia.com/mistralai/mistral-large-3-675b-instruct-2512/modelcard",
+   "vidyaAiCertified": false,
+   "isActive": true,
+   "createdAt": "2026-05-06T17:34:56.441Z",
+   "updatedAt": "2026-05-06T17:41:46.753Z",
+   "promptLibraries": [],
+   "modelBenchmarks": []
+  },
+  "16": {
+   "id": "16",
+   "name": "Grok-4.3",
+   "companyName": "xAI",
+   "modelCategory": "llm",
+   "type": "multimodal",
+   "licenseType": "proprietary",
+   "parameters": null,
+   "contextWindow": 1000000,
+   "releaseDate": null,
+   "shortDescription": "Grok is a family of Large Language Models (LLMs) developed by xAI.",
+   "longDescription": "<p>Grok 4.3 is amongst the leading models in intelligence and well priced when comparing to other models of similar price. It's also faster than average, however very verbose. The model supports text and image input, outputs text, and has a 1m tokens context window.</p><p>Grok 4.3 scores 53 on the Artificial Analysis Intelligence Index, placing it well above average among comparable models (averaging 36). When evaluating the Intelligence Index, it generated 88M tokens, which is very verbose in comparison to the average of 36M.</p><p></p><p>At 93 tokens per second, Grok 4.3 is faster than average (62).</p>",
+   "shortVideoUrl": null,
+   "longVideoUrl": null,
+   "website": "https://artificialanalysis.ai/models/grok-4-3",
+   "vidyaAiCertified": false,
+   "isActive": true,
+   "createdAt": "2026-05-06T19:27:59.793Z",
+   "updatedAt": "2026-05-06T19:29:08.855Z",
+   "promptLibraries": [],
+   "modelBenchmarks": []
+  },
+  "17": {
+   "id": "17",
+   "name": "Qwen3.6-27B",
+   "companyName": "Alibaba",
+   "modelCategory": "llm",
+   "type": "multimodal",
+   "licenseType": "open-source",
+   "parameters": "27B",
+   "contextWindow": 0,
+   "releaseDate": null,
+   "shortDescription": "supporting both multimodal thinking and non-thinking modes, Qwen3.6-27B delivers flagship-level agentic coding performance",
+   "longDescription": "<p>As a dense architecture, it is straightforward to deploy without MoE routing complexity, making it an ideal choice for developers who need top-tier coding capabilities at a practical, widely-deployable scale. It has strong text and multimodal reasoning ability.</p>",
+   "shortVideoUrl": null,
+   "longVideoUrl": null,
+   "website": "https://qwen.ai/blog?id=qwen3.6-27b",
+   "vidyaAiCertified": false,
+   "isActive": true,
+   "createdAt": "2026-05-06T19:40:54.792Z",
+   "updatedAt": "2026-05-07T15:50:30.996Z",
+   "promptLibraries": [],
+   "modelBenchmarks": []
+  },
+  "18": {
+   "id": "18",
+   "name": "GPT-5.5",
+   "companyName": "OpenAI",
+   "modelCategory": "llm",
+   "type": "text",
+   "licenseType": "proprietary",
+   "parameters": null,
+   "contextWindow": 0,
+   "releaseDate": null,
+   "shortDescription": "faster, more capable, and built for complex tasks like coding, research, and data analysis",
+   "longDescription": "<p>GPT‑5.5 understands what you’re trying to do faster and can carry more of the work itself. It excels at writing and debugging code, researching online, analyzing data, creating documents and spreadsheets, operating software, and moving across tools until a task is finished. Instead of carefully managing every step, you can give GPT‑5.5 a messy, multi-part task and trust it to plan, use tools, check its work, navigate through ambiguity, and keep going.</p>",
+   "shortVideoUrl": null,
+   "longVideoUrl": null,
+   "website": "https://openai.com/index/introducing-gpt-5-5/",
+   "vidyaAiCertified": false,
+   "isActive": true,
+   "createdAt": "2026-05-07T17:20:26.406Z",
+   "updatedAt": "2026-05-07T17:21:55.206Z",
+   "promptLibraries": [],
+   "modelBenchmarks": []
+  },
+  "19": {
+   "id": "19",
+   "name": "Claude Opus 4.7",
+   "companyName": "Anthropic",
+   "modelCategory": "llm",
+   "type": "multimodal",
+   "licenseType": "proprietary",
+   "parameters": null,
+   "contextWindow": 1000000,
+   "releaseDate": null,
+   "shortDescription": "Hybrid reasoning model that pushes the frontier for coding and AI agents.",
+   "longDescription": "<p>Opus 4.7 is a notable improvement on Opus 4.6 in advanced software engineering, with particular gains on the most difficult tasks. Users report being able to hand off their hardest coding work—the kind that previously needed close supervision—to Opus 4.7 with confidence. Opus 4.7 handles complex, long-running tasks with rigor and consistency, pays precise attention to instructions, and devises ways to verify its own outputs before reporting back.</p><p></p><p>The model also has substantially better vision: it can see images in greater resolution. It’s more tasteful and creative when completing professional tasks, producing higher-quality interfaces, slides, and docs. And—although it is less broadly capable than our most powerful model, Claude Mythos Preview—it shows better results than Opus 4.6 across a range of benchmarks:</p>",
+   "shortVideoUrl": null,
+   "longVideoUrl": null,
+   "website": "https://www.anthropic.com/claude/opus",
+   "vidyaAiCertified": false,
+   "isActive": true,
+   "createdAt": "2026-05-07T17:35:23.272Z",
+   "updatedAt": "2026-05-07T17:35:23.272Z",
+   "promptLibraries": [],
+   "modelBenchmarks": []
+  },
+  "20": {
+   "id": "20",
+   "name": "Gemini 3.1 Pro",
+   "companyName": "Google",
+   "modelCategory": "llm",
+   "type": "multimodal",
+   "licenseType": "proprietary",
+   "parameters": null,
+   "contextWindow": 0,
+   "releaseDate": null,
+   "shortDescription": "3.1 Pro is a smarter, more capable baseline for complex problem-solving.",
+   "longDescription": "<p>Building on the Gemini 3 series, 3.1 Pro represents a step forward in core reasoning. 3.1 Pro is a smarter, more capable baseline for complex problem-solving. This is reflected in our progress on rigorous benchmarks. On ARC-AGI-2, a benchmark that evaluates a model’s ability to solve entirely new logic patterns, 3.1 Pro achieved a verified score of 77.1%. This is more than double the reasoning performance of 3 Pro.</p>",
+   "shortVideoUrl": null,
+   "longVideoUrl": null,
+   "website": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/",
+   "vidyaAiCertified": false,
+   "isActive": true,
+   "createdAt": "2026-05-07T17:39:43.459Z",
+   "updatedAt": "2026-05-07T17:43:01.479Z",
+   "promptLibraries": [],
+   "modelBenchmarks": []
+  },
+  "22": {
+   "id": "22",
+   "name": "Gemini 3.5 Flash",
+   "companyName": "Google",
+   "modelCategory": "llm",
+   "type": "multimodal",
+   "licenseType": "proprietary",
+   "parameters": null,
+   "contextWindow": 0,
+   "releaseDate": null,
+   "shortDescription": "3.5 Flash delivers frontier performance for agents and coding, excelling at complex long-horizon tasks that deliver real-world utility.",
+   "longDescription": "<p>Gemini 3.5 Flash delivers intelligence that rivals large flagship models on multiple dimensions, at the speeds you have come to expect from the Flash series. It’s our strongest agentic and coding model yet, outperforming Gemini 3.1 Pro on challenging coding and agentic benchmarks like Terminal-Bench 2.1 (76.2%), GDPval-AA (1656 Elo) and MCP Atlas (83.6%), and leading in multimodal understanding (84.2% on CharXiv Reasoning). When looking at output tokens per second, it is 4 times faster than other frontier models.</p>",
+   "shortVideoUrl": "https://www.youtube.com/watch?v=zdY0QaI1paI",
+   "longVideoUrl": null,
+   "website": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-5/",
+   "vidyaAiCertified": false,
+   "isActive": true,
+   "createdAt": "2026-05-26T14:20:15.074Z",
+   "updatedAt": "2026-05-26T14:20:15.074Z",
+   "promptLibraries": [],
+   "modelBenchmarks": []
+  },
+  "23": {
+   "id": "23",
+   "name": "GLM5.2",
+   "companyName": "ZhipuAI",
+   "modelCategory": "llm",
+   "type": "text",
+   "licenseType": "open-source",
+   "parameters": null,
+   "contextWindow": 1000000,
+   "releaseDate": null,
+   "shortDescription": "A solid 1M-token context that stably sustains long-horizon work and stronger coding capabilities with multiple thinking effort levels to balance performance and latency.",
+   "longDescription": "<p>Supporting long-horizon tasks starts with making long context engineering-usable: the model must maintain quality across long, messy coding-agent trajectories, not just accept more tokens. A 1M context is easy to claim, but much harder to keep reliable under real engineering pressure. To this end, we substantially expanded 1M-context training for coding-agent scenarios, covering large-scale implementation, automated research, performance optimization, and complex debugging. The result is a long-context system that is not only wide in scope, but solid in execution: a practical substrate for sustained engineering work.</p>",
+   "shortVideoUrl": null,
+   "longVideoUrl": null,
+   "website": "https://openlm.ai/glm-5.2/",
+   "vidyaAiCertified": false,
+   "isActive": true,
+   "createdAt": "2026-07-20T16:34:50.071Z",
+   "updatedAt": "2026-07-20T16:36:20.929Z",
+   "promptLibraries": [],
+   "modelBenchmarks": []
+  },
+  "24": {
+   "id": "24",
+   "name": "Kimi-k3.0",
+   "companyName": "Moonshot AI",
+   "modelCategory": "llm",
+   "type": "text",
+   "licenseType": "open-source",
+   "parameters": "2.8T",
+   "contextWindow": 1000000,
+   "releaseDate": null,
+   "shortDescription": "built on Kimi Delta Attention (KDA), a hybrid linear attention mechanism, and Attention Residuals, with native visual understanding and a 1M-token context window. It is the world’s first open-source model in the 3-trillion-parameter class, designed for frontier intelligence scenarios including long-",
+   "longDescription": "<p>Kimi K3 is the first open-source model to reach 2.8 trillion parameters. This is the latest step in Kimi’s continued push of model-scale boundaries: in 9 of the past 12 months (2025/07–2026/07), Kimi models have maintained the frontier in open-source model scale.</p><p></p><p>Kimi K3 is built on Kimi Delta Attention (KDA) and Attention Residuals (AttnRes). Both architectural updates are designed to help information flow more smoothly through longer sequences and deeper models. We also further increased the sparsity of the Mixture of Experts (MoE): with the Stable LatentMoE framework, the model efficiently activates 16 out of 896 experts. Together with improvements in training methodology and data recipes, these structural advances give Kimi K3 roughly 2.5x the overall scaling efficiency of K2, converting compute into capability more effectively.</p><p></p>",
+   "shortVideoUrl": null,
+   "longVideoUrl": null,
+   "website": "https://platform.kimi.ai/docs/guide/kimi-k3-quickstart",
+   "vidyaAiCertified": false,
+   "isActive": true,
+   "createdAt": "2026-07-20T16:45:35.907Z",
+   "updatedAt": "2026-07-20T16:45:35.907Z",
+   "promptLibraries": [],
+   "modelBenchmarks": []
+  }
+ },
+ "slms": {
+  "total": 7,
+  "licenseCounts": {
+   "openSource": 7,
+   "proprietary": 0
+  },
+  "items": [
+   {
+    "id": "6",
+    "name": "Devstral Small 2 24B Instruct",
+    "companyName": "Mistralai",
+    "shortDescription": "Devstral is an agentic LLM for software engineering tasks. Devstral Small 2 excels at using tools to explore codebases, editing multiple files and power software engineering agents.\nThe model achieves remarkable performance on SWE-bench",
+    "type": "multimodal",
+    "parameters": "24B",
+    "contextWindow": 256000,
+    "vidyaAiCertified": false,
+    "licenseType": "open-source"
+   },
+   {
+    "id": "13",
+    "name": "gemma-3-4b-it",
+    "companyName": "Google",
+    "shortDescription": "It is a lightweight version of Gemma 3 model.",
+    "type": "multimodal",
+    "parameters": "4B",
+    "contextWindow": 128000,
+    "vidyaAiCertified": false,
+    "licenseType": "open-source"
+   },
+   {
+    "id": "7",
+    "name": "LFM2.5-1.2B-Instruct",
+    "companyName": "Liquid AI",
+    "shortDescription": "LFM2.5-1.2B-Instruct is a general-purpose text-only model designed for on-device deplloyment.",
+    "type": "text",
+    "parameters": "1.17B",
+    "contextWindow": 32768,
+    "vidyaAiCertified": false,
+    "licenseType": "open-source"
+   },
+   {
+    "id": "8",
+    "name": "Llama-3.1-8B-Instruct",
+    "companyName": "Meta",
+    "shortDescription": "Meta Llama 3.1 8B Instruct is a multilingual large language model optimized for dialogue and instruction-following tasks. It excels in reasoning and coding, and is designed for efficient, local deployment on consumer hardware.",
+    "type": "text",
+    "parameters": "8B",
+    "contextWindow": 128000,
+    "vidyaAiCertified": false,
+    "licenseType": "open-source"
+   },
+   {
+    "id": "9",
+    "name": "Llama-3.2-1B-Instruct",
+    "companyName": "Meta",
+    "shortDescription": "Meta Llama 3.2 1B Instruct is a multilingual large language model optimized for dialogue and instruction-following tasks. It excels in reasoning and coding, and is designed for efficient, local deployment on consumer hardware.",
+    "type": "text",
+    "parameters": "1B",
+    "contextWindow": 128000,
+    "vidyaAiCertified": false,
+    "licenseType": "open-source"
+   },
+   {
+    "id": "4",
+    "name": "Phi-3 Mini",
+    "companyName": "Microsoft",
+    "shortDescription": "Phi-3 Mini is a lightweight, high-performance small language model developed by Microsoft, designed to deliver strong reasoning and coding capabilities while being efficient enough to run on devices with limited compute resources such as edge devices, local machines and Raspberry Pi.",
+    "type": "text",
+    "parameters": "3.8B",
+    "contextWindow": 128000,
+    "vidyaAiCertified": false,
+    "licenseType": "open-source"
+   },
+   {
+    "id": "12",
+    "name": "Qwen2.5-1.5B-Instruct",
+    "companyName": "Alibaba",
+    "shortDescription": "It is the lightweight version of Qwen2.5 large language models from Alibaba.",
+    "type": "text",
+    "parameters": "1.54B",
+    "contextWindow": 32768,
+    "vidyaAiCertified": false,
+    "licenseType": "open-source"
+   }
+  ]
+ },
+ "slmsDetail": {
+  "4": {
+   "id": "4",
+   "name": "Phi-3 Mini",
+   "companyName": "Microsoft",
+   "modelCategory": "slm",
+   "type": "text",
+   "licenseType": "open-source",
+   "parameters": "3.8B",
+   "contextWindow": 128000,
+   "releaseDate": "2024-10-01T00:00:00.000Z",
+   "shortDescription": "Phi-3 Mini is a lightweight, high-performance small language model developed by Microsoft, designed to deliver strong reasoning and coding capabilities while being efficient enough to run on devices with limited compute resources such as edge devices, local machines and Raspberry Pi.",
+   "longDescription": "<p>Phi-3 Mini is part of Microsoft’s Phi-3 family of compact language models, built with a focus on <strong>efficiency-first AI</strong>. Unlike large-scale models that require significant computational resources, Phi-3 Mini is engineered to deliver <strong>surprisingly strong performance despite its small size (≈3.8B parameters)</strong>.</p><p></p><p>It comes in two variants <a target=\"_blank\" rel=\"nofollow\" href=\"https://huggingface.co/microsoft/Phi-3-mini-4k-instruct\"><strong><u>4K</u></strong></a> and <a target=\"_blank\" rel=\"nofollow\" href=\"https://huggingface.co/microsoft/Phi-3-mini-128k-instruct\"><strong><u>128K</u></strong></a> which is the context length (in tokens) that it can support</p><p></p><p>It is a dense decoder-only Transformer model trained on heavily curated synthetic and web data. Highly effective for JSON generation, text analysis, summarization, and data cleaning</p>",
+   "shortVideoUrl": null,
+   "longVideoUrl": null,
+   "website": "https://azure.microsoft.com/en-us/products/phi/",
+   "vidyaAiCertified": false,
+   "isActive": true,
+   "createdAt": "2026-03-26T08:58:37.760Z",
+   "updatedAt": "2026-05-02T15:35:13.643Z",
+   "promptLibraries": [],
+   "modelBenchmarks": []
+  },
+  "6": {
+   "id": "6",
+   "name": "Devstral Small 2 24B Instruct",
+   "companyName": "Mistralai",
+   "modelCategory": "slm",
+   "type": "multimodal",
+   "licenseType": "open-source",
+   "parameters": "24B",
+   "contextWindow": 256000,
+   "releaseDate": null,
+   "shortDescription": "Devstral is an agentic LLM for software engineering tasks. Devstral Small 2 excels at using tools to explore codebases, editing multiple files and power software engineering agents.\nThe model achieves remarkable performance on SWE-bench",
+   "longDescription": "<p>The Devstral Small 2 Instruct model offers the following capabilities:</p><ul><li><p></p></li><li><p><strong>Agentic Coding</strong>: Devstral is designed to excel at agentic coding tasks, making it a great choice for software engineering agents.</p></li><li><p></p></li><li><p><strong>Lightweight</strong>: with its compact size of just 24 billion parameters, Devstral is light enough to run on a single RTX 4090 or a Mac with 32GB RAM, making it an appropriate model for local deployment and on-device use.</p></li></ul><p></p><p>Use cases include AI Code Assistants, Agentic Coding, and Software Engineering Tasks.</p><p></p><p>It also supports vision.</p><p></p>",
+   "shortVideoUrl": null,
+   "longVideoUrl": "https://www.youtube.com/watch?v=DOfif_BErZ4",
+   "website": "https://ollama.com/library/devstral-small-2",
+   "vidyaAiCertified": false,
+   "isActive": true,
+   "createdAt": "2026-05-02T15:54:24.558Z",
+   "updatedAt": "2026-05-02T17:01:44.089Z",
+   "promptLibraries": [],
+   "modelBenchmarks": [
+    {
+     "id": "15",
+     "modelId": "6",
+     "benchmarkName": "Terminal Bench",
+     "benchmarkScore": "32",
+     "benchmarkTotal": "100",
+     "unit": "%",
+     "createdAt": "2026-05-02T16:33:31.780Z"
+    },
+    {
+     "id": "14",
+     "modelId": "6",
+     "benchmarkName": "SWE Bench Multilingual",
+     "benchmarkScore": "51.6",
+     "benchmarkTotal": "100",
+     "unit": "%",
+     "createdAt": "2026-05-02T16:33:31.780Z"
+    },
+    {
+     "id": "13",
+     "modelId": "6",
+     "benchmarkName": "SWE Bench Verified",
+     "benchmarkScore": "65.8",
+     "benchmarkTotal": "100",
+     "unit": "%",
+     "createdAt": "2026-05-02T16:17:12.328Z"
+    }
+   ]
+  },
+  "7": {
+   "id": "7",
+   "name": "LFM2.5-1.2B-Instruct",
+   "companyName": "Liquid AI",
+   "modelCategory": "slm",
+   "type": "text",
+   "licenseType": "open-source",
+   "parameters": "1.17B",
+   "contextWindow": 32768,
+   "releaseDate": null,
+   "shortDescription": "LFM2.5-1.2B-Instruct is a general-purpose text-only model designed for on-device deplloyment.",
+   "longDescription": "<p>Liquid Foundation Models (LFMs) are a new generation of hybrid models developed by Liquid AI, designed for efficient deployment on device and in the cloud. They come in text, audio and vision variants.</p><p></p><p><strong>LFM2.5-1.2B-Instruct</strong> is the general-purpose instruction-tuned variant, suited for most use cases. Trained with supervised fine-tuning, preference alignment, and large-scale multi-stage reinforcement learning, it delivers excellent instruction following and tool use capabilities out of the box.</p><p></p><p>Built on a hybrid architecture, LFM2.5 models set a new standard in quality, speed, and memory efficiency.</p><p></p><p><strong>3x Faster Training</strong> — New hybrid architecture accelerates training and inference</p><p><strong>State-of-the-art Quality</strong> — Outperforms similar-sized models on benchmarks</p><p><strong>Memory Efficient</strong> — Optimized for resource-constrained environments</p><p><strong>Deploy Anywhere</strong> — Compatible with major inference frameworks and platforms</p><p></p><p><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct\">https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct</a></p>",
+   "shortVideoUrl": "https://www.youtube.com/watch?v=ZeMuQh9j3dE",
+   "longVideoUrl": null,
+   "website": "https://www.liquid.ai/blog/introducing-lfm2-5-the-next-generation-of-on-device-ai",
+   "vidyaAiCertified": false,
+   "isActive": true,
+   "createdAt": "2026-05-02T17:41:56.438Z",
+   "updatedAt": "2026-05-02T18:23:54.145Z",
+   "promptLibraries": [],
+   "modelBenchmarks": []
+  },
+  "8": {
+   "id": "8",
+   "name": "Llama-3.1-8B-Instruct",
+   "companyName": "Meta",
+   "modelCategory": "slm",
+   "type": "text",
+   "licenseType": "open-source",
+   "parameters": "8B",
+   "contextWindow": 128000,
+   "releaseDate": "2024-07-23T00:00:00.000Z",
+   "shortDescription": "Meta Llama 3.1 8B Instruct is a multilingual large language model optimized for dialogue and instruction-following tasks. It excels in reasoning and coding, and is designed for efficient, local deployment on consumer hardware.",
+   "longDescription": "<p>The Meta Llama 3.1 collection of multilingual large language models (LLMs) is a collection of pretrained and instruction tuned generative models in 8B, 70B and 405B sizes (text in/text out). The Llama 3.1 instruction tuned text only models (8B, 70B, 405B) are optimized for multilingual dialogue use cases and outperform many of the available open source and closed chat models on common industry benchmarks</p><p></p><p>Llama 3.1 is an auto-regressive language model that uses an optimized transformer architecture. The tuned versions use supervised fine-tuning (SFT) and reinforcement learning with human feedback (RLHF) to align with human preferences for helpfulness and safety.</p><p></p><p><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://build.nvidia.com/meta/llama-3_1-8b-instruct/modelcard\">https://build.nvidia.com/meta/llama-3_1-8b-instruct/modelcard</a></p><p></p>",
+   "shortVideoUrl": "https://www.youtube.com/watch?v=8c2LnKNoSmg",
+   "longVideoUrl": null,
+   "website": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct",
+   "vidyaAiCertified": false,
+   "isActive": true,
+   "createdAt": "2026-05-02T19:18:23.498Z",
+   "updatedAt": "2026-05-02T20:40:46.463Z",
+   "promptLibraries": [],
+   "modelBenchmarks": []
+  },
+  "9": {
+   "id": "9",
+   "name": "Llama-3.2-1B-Instruct",
+   "companyName": "Meta",
+   "modelCategory": "slm",
+   "type": "text",
+   "licenseType": "open-source",
+   "parameters": "1B",
+   "contextWindow": 128000,
+   "releaseDate": "2024-09-25T00:00:00.000Z",
+   "shortDescription": "Meta Llama 3.2 1B Instruct is a multilingual large language model optimized for dialogue and instruction-following tasks. It excels in reasoning and coding, and is designed for efficient, local deployment on consumer hardware.",
+   "longDescription": "<p>The Llama 3.2 collection of multilingual large language models (LLMs) is a collection of pretrained and instruction-tuned generative models in 1B and 3B sizes (text in/text out). The Llama 3.2 instruction-tuned text only models are optimized for multilingual dialogue use cases, including agentic retrieval and summarization tasks. They outperform many of the available open source and closed chat models on common industry benchmarks.</p><p></p><p>Llama 3.2 is an auto-regressive language model that uses an optimized transformer architecture. The tuned versions use supervised fine-tuning (SFT) and reinforcement learning with human feedback (RLHF) to align with human preferences for helpfulness and safety.</p><p></p><p><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://build.nvidia.com/meta/llama-3.2-1b-instruct/modelcard\">https://build.nvidia.com/meta/llama-3.2-1b-instruct/modelcard</a></p>",
+   "shortVideoUrl": null,
+   "longVideoUrl": "https://www.youtube.com/watch?v=-IpHtftG_j8",
+   "website": "https://huggingface.co/meta-llama/Llama-3.2-1B",
+   "vidyaAiCertified": false,
+   "isActive": true,
+   "createdAt": "2026-05-02T20:10:29.986Z",
+   "updatedAt": "2026-05-02T20:22:54.673Z",
+   "promptLibraries": [],
+   "modelBenchmarks": []
+  },
+  "12": {
+   "id": "12",
+   "name": "Qwen2.5-1.5B-Instruct",
+   "companyName": "Alibaba",
+   "modelCategory": "slm",
+   "type": "text",
+   "licenseType": "open-source",
+   "parameters": "1.54B",
+   "contextWindow": 32768,
+   "releaseDate": null,
+   "shortDescription": "It is the lightweight version of Qwen2.5 large language models from Alibaba.",
+   "longDescription": "<p>Qwen2.5 is the latest series of Qwen large language models.</p><p></p><p>Qwen2.5 brings the following improvements upon Qwen2:</p><ul><li><p>- Significantly <strong>more knowledge</strong> and has greatly improved capabilities in <strong>coding</strong> and <strong>mathematics</strong></p></li><li><p>- Significant improvements in <strong>instruction following</strong>, <strong>generating long texts</strong> (over 8K tokens), <strong>understanding structured data</strong> (e.g, tables), and <strong>generating structured outputs</strong> especially JSON.</p></li><li><p><strong>- More resilient to the diversity of system prompts</strong>, enhancing role-play implementation and condition-setting for chatbots.</p></li><li><p><strong>- Long-context Support</strong> up to 128K tokens and can generate up to 8K tokens.</p></li><li><p><strong>- Multilingual support</strong> for over 29 languages, including Chinese, English, French, Spanish, Portuguese, German, Italian, Russian, Japanese, Korean, Vietnamese, Thai, Arabic, and more.</p></li></ul><p></p><p><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://qwen.ai/blog?id=qwen2.5\">https://qwen.ai/blog?id=qwen2.5</a></p>",
+   "shortVideoUrl": null,
+   "longVideoUrl": null,
+   "website": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct",
+   "vidyaAiCertified": false,
+   "isActive": true,
+   "createdAt": "2026-05-06T17:00:51.546Z",
+   "updatedAt": "2026-05-06T19:32:19.577Z",
+   "promptLibraries": [],
+   "modelBenchmarks": []
+  },
+  "13": {
+   "id": "13",
+   "name": "gemma-3-4b-it",
+   "companyName": "Google",
+   "modelCategory": "slm",
+   "type": "multimodal",
+   "licenseType": "open-source",
+   "parameters": "4B",
+   "contextWindow": 128000,
+   "releaseDate": null,
+   "shortDescription": "It is a lightweight version of Gemma 3 model.",
+   "longDescription": "<p>Gemma is a family of lightweight, state-of-the-art open models from Google, built from the same research and technology used to create the Gemini models. Gemma 3 models are multimodal, handling text and image input and generating text output, with open weights for both pre-trained variants and instruction-tuned variants. Gemma 3 has a large, 128K context window, multilingual support in over 140 languages, and is available in more sizes than previous versions. Gemma 3 models are well-suited for a variety of text generation and image understanding tasks, including question answering, summarization, and reasoning. Their relatively small size makes it possible to deploy them in environments with limited resources such as laptops, desktops or your own cloud infrastructure.</p>",
+   "shortVideoUrl": null,
+   "longVideoUrl": null,
+   "website": "https://huggingface.co/google/gemma-3-4b-it",
+   "vidyaAiCertified": false,
+   "isActive": true,
+   "createdAt": "2026-05-06T17:19:48.564Z",
+   "updatedAt": "2026-05-06T17:24:22.735Z",
+   "promptLibraries": [],
+   "modelBenchmarks": []
+  }
+ },
+ "platforms": {
+  "total": 5,
+  "licenseCounts": {
+   "openSource": 1,
+   "proprietary": 4
+  },
+  "items": [
+   {
+    "id": "3",
+    "name": "Hugging Face",
+    "companyName": "Hugging Face",
+    "shortDescription": "The AI community platform for models, datasets, and apps.",
+    "features": [
+     "Modern Hub",
+     "NLP (text generation, classification)"
+    ],
+    "targetAudience": "ML engineers and researchers",
+    "vidyaAiCertified": false,
+    "licenseType": "open-source"
+   },
+   {
+    "id": "5",
+    "name": "Amazon SageMaker",
+    "companyName": "Amazon",
+    "shortDescription": "Amazon SageMaker is a fully managed AWS service that enables data scientists and developers to build, train, and deploy machine learning (ML) models quickly.",
+    "features": [],
+    "targetAudience": "Data Scientists and developers",
+    "vidyaAiCertified": false,
+    "licenseType": "proprietary"
+   },
+   {
+    "id": "2",
+    "name": "Azure AI Studio",
+    "companyName": "Microsoft",
+    "shortDescription": "Enterprise AI development platform with integrated tools.",
+    "features": [
+     "Modern Hub",
+     "Prompt engineering tools",
+     "Model evaluation & testing"
+    ],
+    "targetAudience": "Enterprise developers and data scientists",
+    "vidyaAiCertified": false,
+    "licenseType": "proprietary"
+   },
+   {
+    "id": "6",
+    "name": "Gemini Enterprise Agent Platform",
+    "companyName": "Google",
+    "shortDescription": "a unified suite for building, deploying, and scaling machine learning models and generative AI applications.",
+    "features": [],
+    "targetAudience": "Data Scientists and developers",
+    "vidyaAiCertified": false,
+    "licenseType": "proprietary"
+   },
+   {
+    "id": "7",
+    "name": "Unified Agentic AI Platform",
+    "companyName": "LuMay",
+    "shortDescription": "Agentic AI Platform that enables building, deployment and scaling of production ready AI agents.",
+    "features": [],
+    "targetAudience": "Deployers of AI agents",
+    "vidyaAiCertified": false,
+    "licenseType": "proprietary"
+   }
+  ]
+ },
+ "platformsDetail": {
+  "2": {
+   "id": "2",
+   "name": "Azure AI Studio",
+   "companyName": "Microsoft",
+   "licenseType": "proprietary",
+   "shortDescription": "Enterprise AI development platform with integrated tools.",
+   "longDescription": "Azure AI is Microsoft’s comprehensive AI ecosystem designed to help developers and enterprises build production-ready AI solutions at scale. It combines prebuilt AI services, customizable models, and powerful infrastructure into a unified platform.",
+   "shortVideoUrl": "https://www.youtube.com/watch?v=ph-1-OIqsxY",
+   "longVideoUrl": "https://www.youtube.com/watch?v=Vtm7pdD2Ghc",
+   "website": "https://azure.microsoft.com/ai",
+   "features": [
+    "Modern Hub",
+    "Prompt engineering tools",
+    "Model evaluation & testing"
+   ],
+   "targetAudience": "Enterprise developers and data scientists",
+   "vidyaAiCertified": false,
+   "isActive": true,
+   "createdAt": "2026-03-24T04:54:16.604Z",
+   "updatedAt": "2026-04-15T15:12:23.466Z"
+  },
+  "3": {
+   "id": "3",
+   "name": "Hugging Face",
+   "companyName": "Hugging Face",
+   "licenseType": "open-source",
+   "shortDescription": "The AI community platform for models, datasets, and apps.",
+   "longDescription": "Hugging Face is an AI platform and open-source ecosystem that provides tools, models, and infrastructure for building, training, and deploying machine learning and large language models. It is best known for its model hub, where developers can access and share thousands of pretrained models like Llama 3.1 and Phi-3 Mini.",
+   "shortVideoUrl": null,
+   "longVideoUrl": null,
+   "website": "https://huggingface.co",
+   "features": [
+    "Modern Hub",
+    "NLP (text generation, classification)"
+   ],
+   "targetAudience": "ML engineers and researchers",
+   "vidyaAiCertified": false,
+   "isActive": true,
+   "createdAt": "2026-03-24T04:55:36.299Z",
+   "updatedAt": "2026-04-15T19:18:59.739Z"
+  },
+  "5": {
+   "id": "5",
+   "name": "Amazon SageMaker",
+   "companyName": "Amazon",
+   "licenseType": "proprietary",
+   "shortDescription": "Amazon SageMaker is a fully managed AWS service that enables data scientists and developers to build, train, and deploy machine learning (ML) models quickly.",
+   "longDescription": "Amazon SageMaker is a fully managed AWS service that enables data scientists and developers to build, train, and deploy machine learning (ML) models quickly. It provides an integrated development environment (SageMaker Studio) with tools for data preparation, generative AI, MLOps, and automated model tuning. It supports popular frameworks and enhances productivity by automating infrastructure management\n\nKey Features of Amazon SageMaker\n\n- SageMaker Studio: A unified web-based interface for the entire ML lifecycle, including notebooks, experimentation, and deployment.\n\n- SageMaker JumpStart: Accelerates development with pre-trained models (including foundation models from Hugging Face, Meta, etc.), built-in algorithms, and solutions.\n- Data Preparation (Data Wrangler): Speeds up data cleaning and transformation.\n- Training and Tuning: Features like Autopilot automatically train, tune, and rank models based on accuracy. Debugger helps optimize performance in real-time.\n\n- MLOps (Pipelines & Registry): Facilitates CI/CD for machine learning, including model versioning, approval workflows, and automated monitoring.\n- Deployment (Neo & Edge): Enables deploying models to edge devices (smartphones, cameras) and provides high-performance hosting on cloud instances",
+   "shortVideoUrl": null,
+   "longVideoUrl": null,
+   "website": "https://aws.amazon.com/sagemaker/",
+   "features": [],
+   "targetAudience": "Data Scientists and developers",
+   "vidyaAiCertified": false,
+   "isActive": true,
+   "createdAt": "2026-05-06T18:35:02.041Z",
+   "updatedAt": "2026-05-06T18:35:02.041Z"
+  },
+  "6": {
+   "id": "6",
+   "name": "Gemini Enterprise Agent Platform",
+   "companyName": "Google",
+   "licenseType": "proprietary",
+   "shortDescription": "a unified suite for building, deploying, and scaling machine learning models and generative AI applications.",
+   "longDescription": "It is a unified suite for building, deploying, and scaling machine learning models and generative AI applications. It enables developers to access foundation models like Gemini, automate data pipelines, and deploy AI agents via tools like Agent Studio and BigQuery",
+   "shortVideoUrl": null,
+   "longVideoUrl": null,
+   "website": "https://cloud.google.com/gemini-enterprise",
+   "features": [],
+   "targetAudience": "Data Scientists and developers",
+   "vidyaAiCertified": false,
+   "isActive": true,
+   "createdAt": "2026-05-06T18:53:41.384Z",
+   "updatedAt": "2026-05-06T18:54:48.483Z"
+  },
+  "7": {
+   "id": "7",
+   "name": "Unified Agentic AI Platform",
+   "companyName": "LuMay",
+   "licenseType": "proprietary",
+   "shortDescription": "Agentic AI Platform that enables building, deployment and scaling of production ready AI agents.",
+   "longDescription": "LuMay is an Agentic AI Platform that enables SMBs, Mid Size organizations, and Enterprises to build, deploy, and scale production ready AI agents and automation across real business workflows. \n\nBuilt for Multi-Tenant environments with Governance, and flexible deployment across SaaS, Private Cloud, and On Premises, LuMay ensures secure, fast adoption. It brings together Advisory, AI Engineering, Implementation, and Training into one system, helping teams reduce cost, improve productivity, and deliver measurable results quickly.\n\nBuilt on a composable multi-agent architecture with a secure execution layer, LuMay provides the governance, flexibility, and deployment options organizations need to adopt AI confidently and achieve measurable ROI faster.",
+   "shortVideoUrl": null,
+   "longVideoUrl": null,
+   "website": null,
+   "features": [],
+   "targetAudience": "Deployers of AI agents",
+   "vidyaAiCertified": false,
+   "isActive": true,
+   "createdAt": "2026-05-27T20:11:04.802Z",
+   "updatedAt": "2026-06-22T15:21:13.344Z"
+  }
+ },
+ "solutionDetail": {
+  "11": {
+   "parent": {
+    "agentId": "1",
+    "agentName": "Fraud Detection",
+    "categoryName": "Finance",
+    "useCaseName": "Fraud Detection"
+   },
+   "solution": {
+    "id": "11",
+    "name": "ARIC Risk Hub by Featurespace",
+    "useCase": "Fraud Detection",
+    "shortDescription": "Reduce fraud and financial crime losses with a platform powered by best-in-class behavioral analytics.",
+    "longDescription": "<p>Designed specifically for financial institutions, the ARIC™ Risk Hub is a global-leading platform for reducing fraud and financial crime. The platform provides users with an unrivaled level of insight into customer behaviors, flagging up irregular activity in real time.</p><p>● With our <em>Adaptive Behavioural Analytics and Automated Deep Behavioral Networks</em>, ARIC™ Risk Hub uses advanced machine learning techniques to profile past, current and future customer actions, understand peer group activity, analyze scam behavior and so much more.</p><p>● The analytics behind the ARIC™ Risk Hub adapts by itself to changing behaviors and new scams, while profiling good data. Manual retraining is no longer required, meaning accuracy will continuously improve over time.</p><p><strong><em>Reduce fraud losses, minimize false positives, lower business risk and cut costs.</em></strong></p>",
+    "shortUrl": "https://www.youtube.com/watch?v=feqM_dEVfV0",
+    "longUrl": "https://www.youtube.com/watch?v=pV9uidoDOu4",
+    "website": null,
+    "certified": false,
+    "createdAt": "2026-05-26T11:16:38.411Z"
+   }
+  },
+  "12": {
+   "parent": {
+    "agentId": "7",
+    "agentName": "Contract Reveiw and Analysis",
+    "categoryName": "Legal",
+    "useCaseName": "Contract Reveiw and Analysis"
+   },
+   "solution": {
+    "id": "12",
+    "name": "Legal AI Agents by LuMay",
+    "useCase": "Contract Reveiw and Analysis",
+    "shortDescription": "AI-powered legal intelligence platforms that extract clauses, detects risks, and reviews compliance across contracts and legal documents using advanced NLP.",
+    "longDescription": "<p>Legal Agents combine advanced NLP, machine learning, and legal knowledge bases to automate every aspect of legal document intelligence. They process 1,000+ documents simultaneously with 99%+ accuracy reducing manual review time by 90%.</p><p></p><h3><strong>Intelligent Document Analysis</strong></h3><p>Automatically extract and analyze key information from contracts, agreements, and legal documents using advanced NLP and machine learning.</p><p></p><h3><strong>Contract Clause Extraction</strong></h3><p>Identify and categorize critical clauses including payment terms, termination conditions, liability provisions, and compliance requirements.</p><p></p><h3><strong>Risk &amp; Compliance Assessment</strong></h3><p>Detect potential legal risks, non-standard clauses, and compliance issues across multiple jurisdictions with AI-powered analysis.</p><p></p><h3><strong>Workflow Automation</strong></h3><p>Streamline legal review processes with automated routing, approval workflows, and integration with existing legal management systems.</p>",
+    "shortUrl": null,
+    "longUrl": null,
+    "website": null,
+    "certified": false,
+    "createdAt": "2026-06-01T16:23:09.217Z"
+   }
+  },
+  "13": {
+   "parent": {
+    "agentId": "1",
+    "agentName": "Fraud Detection",
+    "categoryName": "Finance",
+    "useCaseName": "Fraud Detection"
+   },
+   "solution": {
+    "id": "13",
+    "name": "Anamoly Detection Agents by LuMay",
+    "useCase": "Fraud Detection",
+    "shortDescription": "A deep-learning anomaly detection engine that continuously monitors operational metrics in real time, detects subtle deviations traditional tools miss, and identifies root causes automatically - without manual thresholds or rule configuration. It reduces false positives.",
+    "longDescription": "<p>LuMay Anomaly Detection Agents monitor event streams in real time, learn baseline patterns, and flag only materially unusual events - with full reasoning attached to every alert. They replace static rule thresholds with continuously learning models.</p><p>Anomaly Agents use adaptive deep-learning models to monitor key metrics, detect subtle issues, and surface actionable insights without manual thresholds or rule-based logic. They detect fraud patterns, transaction anomalies, and suspicious activities across financial systems in real time.</p><h3><strong>Deep-Learning Detection</strong></h3><p>Continuously learn from data to identify deviations, micro-anomalies, and complex patterns that rule-based systems miss.</p><h3><strong>Intelligent Alerting</strong></h3><p>Context-aware alerts delivered via Slack, Teams, or email — only surfacing what truly matters to reduce alert fatigue.</p><p></p>",
+    "shortUrl": null,
+    "longUrl": null,
+    "website": null,
+    "certified": false,
+    "createdAt": "2026-06-01T16:36:49.155Z"
+   }
+  },
+  "14": {
+   "parent": {
+    "agentId": "8",
+    "agentName": "Voice",
+    "categoryName": "Customer Support",
+    "useCaseName": "Voice"
+   },
+   "solution": {
+    "id": "14",
+    "name": "Voice Agents by LuMay",
+    "useCase": "Voice",
+    "shortDescription": "LuMay Voice Agents are autonomous AI voice agents built for high-volume enterprise calling. They listen to natural speech, understand intent, trigger workflows, and update CRM systems - all in real time.",
+    "longDescription": "<p>Voice Agents combine intelligent conversation, real-time action, system integration, and business automation - all in one platform. Every call drives a measurable outcome.</p><p></p><h3><strong>Natural Conversational AI</strong></h3><p>Near-real-time processing with interruptible speech, dynamic tone control, and 50+ natural voices plus custom enterprise voice cloning.</p><p></p><h3><strong>Advanced Speech-to-Text</strong></h3><p>Tuned for multiple accents (Indian, US, UK, Latino), noise-resistant ASR, and multi-lingual support across 6+ languages.</p><p></p><h3><strong>Actionable Insights Dashboard</strong></h3><p>Call outcome summaries, success/failure analysis, sentiment tracking, and real-time alerts for performance optimization.</p>",
+    "shortUrl": null,
+    "longUrl": null,
+    "website": null,
+    "certified": false,
+    "createdAt": "2026-06-03T16:19:23.565Z"
+   }
+  },
+  "15": {
+   "parent": {
+    "agentId": "9",
+    "agentName": "Translation",
+    "categoryName": "General",
+    "useCaseName": "Translation"
+   },
+   "solution": {
+    "id": "15",
+    "name": "Translation Agents by LuMay",
+    "useCase": "Translation",
+    "shortDescription": "Enterprise translation with glossary tuning, certified review chain, and full audit traceability. 100+ languages.",
+    "longDescription": "<p>LuMay Translation Agents are an enterprise AI-powered translation platform designed to help organizations translate and localize content efficiently across multiple languages. By leveraging advanced LLMs and secure cloud infrastructure, Translation Agents deliver accurate and intelligent and personalized translations that preserve the original meaning and intent of the content.</p><p></p><p>Unlike traditional translation tools that rely on direct word substitution, Translation Agents analyze language context and sentence structure to produce translations in simple language that are clear and easy to understand.</p><p></p><p>Translation Agents deliver 140-page legal documents in <strong>2 minutes</strong>, not 12 hours. Glossary tuned to specific domain. Every translation logged with source-hash, model version, reviewer, and timestamp. 100+ languages. SOC2-compliant.</p>",
+    "shortUrl": null,
+    "longUrl": null,
+    "website": null,
+    "certified": false,
+    "createdAt": "2026-06-18T18:38:47.444Z"
+   }
+  },
+  "16": {
+   "parent": {
+    "agentId": "10",
+    "agentName": "Demand Forecasting",
+    "categoryName": "General",
+    "useCaseName": "Demand Forecasting"
+   },
+   "solution": {
+    "id": "16",
+    "name": "Forecasting Agents by LuMay",
+    "useCase": "Demand Forecasting",
+    "shortDescription": "Forecasting Agents replace the spreadsheet-and-instinct loop with a calibrated, backtest-able system that improves with every cycle.",
+    "longDescription": "<p>Demand forecasting calibrated to your historical data. Conservative, central, and stretch scenarios per forecast. Backtest-able against your own history — no data science skills needed. Forecast updated automatically as new data arrives. Every forecast comes with its driver breakdown - so when demand moves, you know exactly which factors caused it. Transparent, not a black box. Run what-if scenarios against your forecast - demand shock,  Each scenario ships with confidence bands so you can plan, not just guess.</p>",
+    "shortUrl": null,
+    "longUrl": null,
+    "website": null,
+    "certified": false,
+    "createdAt": "2026-06-29T20:08:06.168Z"
+   }
+  },
+  "17": {
+   "parent": {
+    "agentId": "11",
+    "agentName": "Knowledge Management",
+    "categoryName": "General",
+    "useCaseName": "Knowledge Management"
+   },
+   "solution": {
+    "id": "17",
+    "name": "Insight Agents by LuMay",
+    "useCase": "Knowledge Management",
+    "shortDescription": "LuMay Insight Agents perform AI-assisted knowledge retrieval across your internal systems. They search SharePoint, Confluence, Jira, your DMS and more - returning cited answers in natural language, with source documents linked inline.",
+    "longDescription": "<p>Instantly surface relevant information from documents, dashboards, code repositories, and enterprise systems - without knowing where to look.</p><p></p><p>Every response is grounded in trusted organizational knowledge. Insight Agents understand follow-up questions and maintain conversation context across a session.Every answer includes citations linking back to source documents. Employees can verify, trust, and share responses with full traceability.</p><p></p><p>Native connectors for SharePoint, Confluence, Jira, Slack, databases, and APIs. Insight Agents meet your data where it already lives.</p><p></p><p>Accuracy improves over time through usage feedback, query analytics, and regular knowledge base refresh - getting smarter with every interaction.</p>",
+    "shortUrl": null,
+    "longUrl": null,
+    "website": null,
+    "certified": false,
+    "createdAt": "2026-07-23T22:16:20.070Z"
+   }
+  }
+ },
+ "faqs": {
+  "items": [
+   {
+    "id": "1",
+    "question": "What is VIDYA AI BANK?",
+    "answer": "<p><strong>VIDYA AI BANK</strong> is the enterprise marketplace for AI  Agents. We help organizations discover, compare, and deploy production-ready AI.</p>",
+    "displayOrder": 1
+   },
+   {
+    "id": "2",
+    "question": "What is the difference between an LLM and an SLM?",
+    "answer": "<p>Large Language Models (LLMs) like GPT-4o or Llama 3 70B have billions or even trillions of parameters and excel at complex reasoning, coding, and multi-step tasks. Small Language Models (SLMs) like Phi-3 Mini or Gemma 2B are lightweight versions optimized for efficiency — they run on edge devices such as smartphones, embedded systems or low-power computers, cost less to deploy, and are ideal for high-volume, low-latency applications.</p>",
+    "displayOrder": 3
+   },
+   {
+    "id": "4",
+    "question": "What is an AI platform?",
+    "answer": "<p>An AI platform is <strong>a comprehensive software environment that provides tools, infrastructure, and services to develop, train, deploy, and manage machine learning (ML) models and AI applications</strong>. It acts as a unified system, often integrating data prep, automation (MLOps), and computing resources (GPUs/TPUs) to accelerate AI adoption.</p>",
+    "displayOrder": 4
+   }
+  ]
+ },
+ "about": {
+  "mission": "<p>To be the most trusted source for enterprise AI product discovery. </p>",
+  "vision": "<p>A world where every organization — regardless of size or technical depth — can confidently adopt AI that delivers real business value. We envision VIDYA AI BANK as the definitive marketplace where the best AI products rise to the top on merit.</p>",
+  "process": [
+   {
+    "id": 3,
+    "title": "Deep Market Analysis",
+    "is_active": true,
+    "description": "We study the AI landscape across agents, LLMs, SLMs, and platforms to identify what enterprises actually need.",
+    "display_order": 3
+   },
+   {
+    "id": 4,
+    "title": "Certify",
+    "is_active": true,
+    "description": "Every certified product is put through rigorous testing before earning a badge.",
+    "display_order": 4
+   },
+   {
+    "id": 5,
+    "title": "Expert Curation",
+    "is_active": true,
+    "description": "Our team selects only production-ready solutions that meet enterprise-grade standards.",
+    "display_order": 5
+   },
+   {
+    "id": 6,
+    "title": "Support & Training",
+    "is_active": true,
+    "description": "We help organizations with installation, integration, and team training for seamless AI adoption.",
+    "display_order": 6
+   }
+  ],
+  "values": [
+   {
+    "id": 2,
+    "icon": "Shield",
+    "title": "Trust & Transparency",
+    "is_active": true,
+    "description": "Every certified product is independently evaluated. We never accept pay-for-placement — our certifications are earned, not bought.",
+    "display_order": 1
+   },
+   {
+    "id": 1,
+    "icon": "Handshake",
+    "title": "Enterprise-First",
+    "is_active": true,
+    "description": "We focus on production-ready AI that meets enterprise security, compliance, and scalability demands.",
+    "display_order": 2
+   },
+   {
+    "id": 3,
+    "icon": "Check",
+    "title": "Vendor Neutrality",
+    "is_active": true,
+    "description": "Open-source and proprietary covered equally. Our mission is to help you find the best fit — not push a single vendor.",
+    "display_order": 3
+   },
+   {
+    "id": 4,
+    "icon": "Lightbulb",
+    "title": "Clarity in Complexity",
+    "is_active": true,
+    "description": "Structured comparisons, benchmark data, and plain-language explanations cut through the AI noise.",
+    "display_order": 4
+   },
+   {
+    "id": 5,
+    "icon": "Lightbulb",
+    "title": "Accessibility",
+    "is_active": true,
+    "description": "Browsing and comparing is free for everyone. Informed decisions should never be behind a paywall.",
+    "display_order": 5
+   },
+   {
+    "id": 6,
+    "icon": "Eye",
+    "title": "Community-Driven",
+    "is_active": true,
+    "description": "We listen to enterprise buyers, developers, and researchers to continuously refine our catalog.",
+    "display_order": 6
+   }
+  ],
+  "aiProductCount": 30,
+  "totalCategories": 4,
+  "totalVendorSolutions": 7
+ }
+}
