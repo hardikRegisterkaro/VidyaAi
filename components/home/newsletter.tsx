@@ -1,25 +1,42 @@
 "use client";
 
 import { Mail } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
-import { DotPattern } from "@/components/dot-pattern";
+import { InteractiveGrid } from "@/components/interactive-grid";
 import { Button } from "@/components/ui/button";
 
 export function Newsletter() {
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
 
   return (
-    <section className="relative overflow-hidden hero-gradient text-white">
-      <DotPattern opacity={0.03} />
+    <section
+      ref={sectionRef}
+      className="font-display relative overflow-hidden text-white"
+      style={{
+        background:
+          "linear-gradient(152deg, #08204d 0%, #0d2f6b 52%, #14508f 100%)",
+      }}
+    >
+      {/*
+        Same cursor-reactive backdrop as the hero. Fewer cells — this band is a
+        few hundred px tall rather than a full viewport — and a flatter vignette
+        so the grid stays even across a short, wide panel.
+      */}
+      <InteractiveGrid
+        containerRef={sectionRef}
+        cellCount={420}
+        mask="radial-gradient(100% 150% at 50% 50%, #000 34%, transparent 100%)"
+      />
 
-      <div className="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
-        <Mail className="w-10 h-10 mx-auto mb-4 text-accent" />
-        <h2 className="text-2xl sm:text-3xl font-bold mb-3">
+      <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
+        <Mail className="w-9 h-9 mx-auto mb-4 text-brand-light" />
+        <h2 className="text-[26px] sm:text-[32px] leading-[1.1] tracking-[-0.03em] font-bold mb-3">
           Stay Ahead in Enterprise AI
         </h2>
-        <p className="text-white/70 mb-8 max-w-lg mx-auto">
+        <p className="text-[#dce8fb]/70 mb-8 max-w-lg mx-auto leading-[1.65]">
           Get the latest AI product listings, benchmark updates, and industry
           insights delivered to your inbox.
         </p>
@@ -38,12 +55,12 @@ export function Newsletter() {
             onChange={(event) => setEmail(event.target.value)}
             placeholder="Enter your email"
             aria-label="Email address"
-            className="flex-1 px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder:text-white/50 outline-hidden focus:ring-2 focus:ring-accent text-sm backdrop-blur-xs"
+            className="flex-1 px-4 py-3 rounded-[14px] bg-white/[.07] border border-white/[.16] text-white placeholder:text-white/40 outline-hidden focus:border-[rgba(160,200,255,.55)] focus:ring-4 focus:ring-[rgba(90,150,255,.14)] text-sm backdrop-blur-sm transition-[background,border-color,box-shadow] duration-300"
           />
           <Button
             type="submit"
             variant="accent"
-            className="h-10 py-2 px-6 rounded-lg shrink-0"
+            className="h-[46px] py-2 px-6 rounded-[12px] shrink-0 text-[13.5px] font-semibold"
           >
             Subscribe
           </Button>

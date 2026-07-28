@@ -1,16 +1,35 @@
 "use client";
 
-import { Search } from "lucide-react";
 import { useMemo, useState } from "react";
 
-import { ModelCard } from "@/components/catalog/cards";
-import { LicenseTabs } from "@/components/catalog/license-tabs";
+import {
+  CatalogGrid,
+  EmptyState,
+  EntityCard,
+} from "@/components/catalog/entity-card";
+import {
+  FilterBar,
+  FilterPill,
+  FilterSelect,
+  ResultCount,
+  SearchField,
+} from "@/components/catalog/filter-bar";
 import { Pagination } from "@/components/catalog/pagination";
-import { Input } from "@/components/ui/input";
-import { Select } from "@/components/ui/select";
+import { formatCompact, initials } from "@/lib/utils";
 import type { Catalog, LicenseType, ModelSummary } from "@/lib/types";
 
-const PAGE_SIZE = 10;
+const PAGE_SIZE = 9;
+
+/** Licence is the primary axis on these pages, so it drives the card accent. */
+const licenseColors: Record<LicenseType, { color: string; tint: string }> = {
+  "open-source": { color: "#189a5b", tint: "#e7f6ee" },
+  proprietary: { color: "#7c5cf0", tint: "#f0ecfd" },
+};
+
+const licenseLabel: Record<LicenseType, string> = {
+  "open-source": "Open Source",
+  proprietary: "Proprietary",
+};
 
 const typeOptions = [
   { value: "all", label: "All Types" },
@@ -26,10 +45,9 @@ const certificationOptions = [
   { value: "uncertified", label: "Not Certified" },
 ];
 
-/** Labels reproduce production verbatim, punctuation quirks included. */
 const sortOptions = [
   { value: "name_asc", label: "Name (A–Z)" },
-  { value: "company_desc", label: "Company (Z-A)" },
+  { value: "company_desc", label: "Company (Z–A)" },
   { value: "parameters_desc", label: "Parameters ↓" },
 ];
 
@@ -52,13 +70,16 @@ export function ModelCatalog({
   catalog,
   segment,
   placeholder,
+  noun,
 }: {
   catalog: Catalog<ModelSummary>;
   /** Route segment used for detail links, e.g. `large-language-models`. */
   segment: string;
   placeholder: string;
+  /** Singular noun used in counts and the empty state. */
+  noun: string;
 }) {
-  const [license, setLicense] = useState<LicenseType>("open-source");
+  const [license, setLicense] = useState<LicenseType | "all">("all");
   const [query, setQuery] = useState("");
   const [type, setType] = useState("all");
   const [certification, setCertification] = useState("all");
@@ -69,14 +90,16 @@ export function ModelCatalog({
     const q = query.trim().toLowerCase();
 
     const result = catalog.items.filter((model) => {
-      if (model.licenseType !== license) return false;
+      if (license !== "all" && model.licenseType !== license) return false;
       if (type !== "all" && model.type?.toLowerCase() !== type) return false;
-      if (certification === "certified" && !model.vidyaAiCertified) return false;
-      if (certification === "uncertified" && model.vidyaAiCertified) return false;
+      if (certification === "certified" && !model.vidyaAiCertified)
+        return false;
+      if (certification === "uncertified" && model.vidyaAiCertified) {
+        return false;
+      }
       if (
         q &&
-        !model.name.toLowerCase().includes(q) &&
-        !model.companyName.toLowerCase().includes(q)
+        !`${model.name} ${model.companyName}`.toLowerCase().includes(q)
       ) {
         return false;
       }
@@ -103,74 +126,132 @@ export function ModelCatalog({
   );
 
   /** Any filter change invalidates the current page offset. */
-  const reset = <T,>(setter: (value: T) => void) => (value: T) => {
-    setter(value);
+  const reset =
+    <T,>(setter: (value: T) => void) =>
+    (value: T) => {
+      setter(value);
+      setPage(1);
+    };
+
+  const resetAll = () => {
+    setQuery("");
+    setType("all");
+    setCertification("all");
+    setLicense("all");
     setPage(1);
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="flex flex-col sm:flex-row gap-3 mb-6">
-        <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-          <Input
-            value={query}
-            onChange={(event) => reset(setQuery)(event.target.value)}
-            placeholder={placeholder}
-            aria-label={placeholder}
-            className="pl-9"
+    <>
+      <FilterBar>
+        <SearchField
+          value={query}
+          onChange={reset(setQuery)}
+          placeholder={placeholder}
+        />
+
+        <div className="flex items-center gap-1.5 flex-wrap">
+          <FilterPill
+            active={license === "all"}
+            onClick={() => reset(setLicense)("all")}
+            count={catalog.total}
+          >
+            All
+          </FilterPill>
+          <FilterPill
+            active={license === "open-source"}
+            onClick={() => reset(setLicense)("open-source")}
+            count={catalog.licenseCounts.openSource}
+          >
+            Open Source
+          </FilterPill>
+          <FilterPill
+            active={license === "proprietary"}
+            onClick={() => reset(setLicense)("proprietary")}
+            count={catalog.licenseCounts.proprietary}
+          >
+            Proprietary
+          </FilterPill>
+        </div>
+
+        <div className="flex items-center gap-2 flex-wrap">
+          <FilterSelect
+            label="Filter by model type"
+            value={type}
+            onChange={reset(setType)}
+            options={typeOptions}
+          />
+          <FilterSelect
+            label="Filter by certification"
+            value={certification}
+            onChange={reset(setCertification)}
+            options={certificationOptions}
+          />
+          <FilterSelect
+            label="Sort models"
+            value={sort}
+            onChange={reset(setSort)}
+            options={sortOptions}
           />
         </div>
-        <Select
-          aria-label="Filter by model type"
-          value={type}
-          onValueChange={reset(setType)}
-          options={typeOptions}
-          className="w-full sm:w-[150px]"
-        />
-        <Select
-          aria-label="Filter by certification"
-          value={certification}
-          onValueChange={reset(setCertification)}
-          options={certificationOptions}
-          className="w-full sm:w-[170px]"
-        />
-        <Select
-          aria-label="Sort models"
-          value={sort}
-          onValueChange={reset(setSort)}
-          options={sortOptions}
-          className="w-full sm:w-[170px]"
-        />
-      </div>
 
-      <LicenseTabs
-        value={license}
-        counts={catalog.licenseCounts}
-        onChange={reset(setLicense)}
-      />
+        <ResultCount>
+          Showing {filtered.length} {noun}
+          {filtered.length === 1 ? "" : "s"}
+        </ResultCount>
+      </FilterBar>
 
-      {visible.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {visible.map((model) => (
-            <ModelCard key={model.id} model={model} segment={segment} />
-          ))}
-        </div>
-      ) : (
-        <div className="text-center py-16">
-          <Search className="w-10 h-10 mx-auto mb-4 text-muted-foreground/50" />
-          <p className="font-medium text-foreground">No models found</p>
-          <p className="text-sm text-muted-foreground">
-            Try adjusting your search or filters.
-          </p>
-        </div>
-      )}
+      <CatalogGrid>
+        {visible.length > 0 ? (
+          <>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {visible.map((model, index) => {
+                const { color, tint } = licenseColors[model.licenseType];
+                const chips = [
+                  model.parameters,
+                  // A zero context window means "unknown" and is left off.
+                  model.contextWindow
+                    ? `${formatCompact(model.contextWindow)} ctx`
+                    : null,
+                ].filter(Boolean) as string[];
 
-      <Pagination
-        page={currentPage}
-        totalPages={totalPages}
-        onPageChange={setPage}
-      />
-    </div>
+                return (
+                  <EntityCard
+                    key={model.id}
+                    href={`/${segment}/${model.id}`}
+                    color={color}
+                    tint={tint}
+                    rank={String(
+                      (currentPage - 1) * PAGE_SIZE + index + 1,
+                    ).padStart(2, "0")}
+                    label={model.companyName}
+                    title={model.name}
+                    body={model.shortDescription}
+                    chips={chips}
+                    tile={
+                      <span className="text-base font-extrabold tracking-[-0.02em]">
+                        {initials(model.companyName)}
+                      </span>
+                    }
+                    footerLeft={`${licenseLabel[model.licenseType]} · ${model.type}`}
+                  />
+                );
+              })}
+            </div>
+            <Pagination
+              page={currentPage}
+              totalPages={totalPages}
+              onPageChange={setPage}
+            />
+          </>
+        ) : (
+          <EmptyState
+            title={`No ${noun}s match`}
+            description={`Try a different term, or reset the filters to see all ${catalog.total} ${noun}s.`}
+            onReset={resetAll}
+          />
+        )}
+      </CatalogGrid>
+    </>
   );
 }

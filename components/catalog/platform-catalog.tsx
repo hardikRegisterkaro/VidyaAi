@@ -1,16 +1,34 @@
 "use client";
 
-import { Search } from "lucide-react";
 import { useMemo, useState } from "react";
 
-import { PlatformCard } from "@/components/catalog/cards";
-import { LicenseTabs } from "@/components/catalog/license-tabs";
+import {
+  CatalogGrid,
+  EmptyState,
+  EntityCard,
+} from "@/components/catalog/entity-card";
+import {
+  FilterBar,
+  FilterPill,
+  FilterSelect,
+  ResultCount,
+  SearchField,
+} from "@/components/catalog/filter-bar";
 import { Pagination } from "@/components/catalog/pagination";
-import { Input } from "@/components/ui/input";
-import { Select } from "@/components/ui/select";
+import { initials } from "@/lib/utils";
 import type { Catalog, LicenseType, PlatformSummary } from "@/lib/types";
 
-const PAGE_SIZE = 10;
+const PAGE_SIZE = 9;
+
+const licenseColors: Record<LicenseType, { color: string; tint: string }> = {
+  "open-source": { color: "#189a5b", tint: "#e7f6ee" },
+  proprietary: { color: "#e3760f", tint: "#fdefe3" },
+};
+
+const licenseLabel: Record<LicenseType, string> = {
+  "open-source": "Open Source",
+  proprietary: "Proprietary",
+};
 
 const certificationOptions = [
   { value: "all", label: "All" },
@@ -29,7 +47,7 @@ export function PlatformCatalog({
 }: {
   catalog: Catalog<PlatformSummary>;
 }) {
-  const [license, setLicense] = useState<LicenseType>("open-source");
+  const [license, setLicense] = useState<LicenseType | "all">("all");
   const [query, setQuery] = useState("");
   const [certification, setCertification] = useState("all");
   const [sort, setSort] = useState("name_asc");
@@ -39,7 +57,7 @@ export function PlatformCatalog({
     const q = query.trim().toLowerCase();
 
     const result = catalog.items.filter((platform) => {
-      if (platform.licenseType !== license) return false;
+      if (license !== "all" && platform.licenseType !== license) return false;
       if (certification === "certified" && !platform.vidyaAiCertified) {
         return false;
       }
@@ -48,8 +66,7 @@ export function PlatformCatalog({
       }
       if (
         q &&
-        !platform.name.toLowerCase().includes(q) &&
-        !platform.companyName.toLowerCase().includes(q)
+        !`${platform.name} ${platform.companyName}`.toLowerCase().includes(q)
       ) {
         return false;
       }
@@ -75,67 +92,120 @@ export function PlatformCatalog({
     currentPage * PAGE_SIZE,
   );
 
-  const reset = <T,>(setter: (value: T) => void) => (value: T) => {
-    setter(value);
+  const reset =
+    <T,>(setter: (value: T) => void) =>
+    (value: T) => {
+      setter(value);
+      setPage(1);
+    };
+
+  const resetAll = () => {
+    setQuery("");
+    setCertification("all");
+    setLicense("all");
     setPage(1);
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="flex flex-col sm:flex-row gap-3 mb-6">
-        <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-          <Input
-            value={query}
-            onChange={(event) => reset(setQuery)(event.target.value)}
-            placeholder="Search by platform or company…"
-            aria-label="Search by platform or company"
-            className="pl-9"
+    <>
+      <FilterBar>
+        <SearchField
+          value={query}
+          onChange={reset(setQuery)}
+          placeholder="Search by platform or company..."
+        />
+
+        <div className="flex items-center gap-1.5 flex-wrap">
+          <FilterPill
+            active={license === "all"}
+            onClick={() => reset(setLicense)("all")}
+            count={catalog.total}
+          >
+            All
+          </FilterPill>
+          <FilterPill
+            active={license === "open-source"}
+            onClick={() => reset(setLicense)("open-source")}
+            count={catalog.licenseCounts.openSource}
+          >
+            Open Source
+          </FilterPill>
+          <FilterPill
+            active={license === "proprietary"}
+            onClick={() => reset(setLicense)("proprietary")}
+            count={catalog.licenseCounts.proprietary}
+          >
+            Proprietary
+          </FilterPill>
+        </div>
+
+        <div className="flex items-center gap-2 flex-wrap">
+          <FilterSelect
+            label="Filter by certification"
+            value={certification}
+            onChange={reset(setCertification)}
+            options={certificationOptions}
+          />
+          <FilterSelect
+            label="Sort platforms"
+            value={sort}
+            onChange={reset(setSort)}
+            options={sortOptions}
           />
         </div>
-        <Select
-          aria-label="Filter by certification"
-          value={certification}
-          onValueChange={reset(setCertification)}
-          options={certificationOptions}
-          className="w-full sm:w-[170px]"
-        />
-        <Select
-          aria-label="Sort platforms"
-          value={sort}
-          onValueChange={reset(setSort)}
-          options={sortOptions}
-          className="w-full sm:w-[170px]"
-        />
-      </div>
 
-      <LicenseTabs
-        value={license}
-        counts={catalog.licenseCounts}
-        onChange={reset(setLicense)}
-      />
+        <ResultCount>
+          Showing {filtered.length} platform{filtered.length === 1 ? "" : "s"}
+        </ResultCount>
+      </FilterBar>
 
-      {visible.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {visible.map((platform) => (
-            <PlatformCard key={platform.id} platform={platform} />
-          ))}
-        </div>
-      ) : (
-        <div className="text-center py-16">
-          <Search className="w-10 h-10 mx-auto mb-4 text-muted-foreground/50" />
-          <p className="font-medium text-foreground">No platforms found</p>
-          <p className="text-sm text-muted-foreground">
-            Try adjusting your search or filters.
-          </p>
-        </div>
-      )}
+      <CatalogGrid>
+        {visible.length > 0 ? (
+          <>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {visible.map((platform, index) => {
+                const { color, tint } = licenseColors[platform.licenseType];
 
-      <Pagination
-        page={currentPage}
-        totalPages={totalPages}
-        onPageChange={setPage}
-      />
-    </div>
+                return (
+                  <EntityCard
+                    key={platform.id}
+                    href={`/ai-platforms/${platform.id}`}
+                    color={color}
+                    tint={tint}
+                    rank={String(
+                      (currentPage - 1) * PAGE_SIZE + index + 1,
+                    ).padStart(2, "0")}
+                    label={platform.companyName}
+                    title={platform.name}
+                    body={platform.shortDescription}
+                    chips={platform.features.slice(0, 3)}
+                    tile={
+                      <span className="text-base font-extrabold tracking-[-0.02em]">
+                        {initials(platform.name)}
+                      </span>
+                    }
+                    footerLeft={
+                      platform.targetAudience ??
+                      licenseLabel[platform.licenseType]
+                    }
+                  />
+                );
+              })}
+            </div>
+            <Pagination
+              page={currentPage}
+              totalPages={totalPages}
+              onPageChange={setPage}
+            />
+          </>
+        ) : (
+          <EmptyState
+            title="No platforms match"
+            description={`Try a different term, or reset the filters to see all ${catalog.total} platforms.`}
+            onReset={resetAll}
+          />
+        )}
+      </CatalogGrid>
+    </>
   );
 }

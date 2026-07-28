@@ -1,14 +1,25 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Bot, Brain, Building2, Cpu, Mail } from "lucide-react";
+import {
+  ArrowRight,
+  Bot,
+  Brain,
+  Building2,
+  Cpu,
+  Mail,
+  MapPin,
+} from "lucide-react";
 
 import { buttonClasses } from "@/components/ui/button";
-
-const SUPPORT_EMAIL = "hello@vidyaaibank.com";
+import { getContactConfig } from "@/lib/data";
 
 const exploreLinks = [
   { href: "/ai-agents", label: "AI Agents", Icon: Bot },
-  { href: "/large-language-models", label: "Large Language Models", Icon: Brain },
+  {
+    href: "/large-language-models",
+    label: "Large Language Models",
+    Icon: Brain,
+  },
   { href: "/small-language-models", label: "Small Language Models", Icon: Cpu },
   { href: "/ai-platforms", label: "AI Platforms", Icon: Building2 },
 ];
@@ -26,13 +37,18 @@ const serviceLinks = [
 ];
 
 export function SiteFooter() {
+  // Single source of truth — the contact page renders the same values.
+  const { email, address } = getContactConfig().support;
+
   return (
     <footer className="bg-primary text-primary-foreground mt-auto">
       {/* Conversion band, pinned above the footer on every route. */}
       <div className="border-b border-primary-foreground/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
-            <h3 className="font-bold text-lg">Ready to deploy enterprise AI?</h3>
+            <h3 className="font-bold text-lg">
+              Ready to deploy enterprise AI?
+            </h3>
             <p className="text-primary-foreground/60 text-sm">
               Get a personalized demo from our solutions team.
             </p>
@@ -67,13 +83,24 @@ export function SiteFooter() {
               The enterprise marketplace for AI products — discover, evaluate,
               and deploy AI Agents, LLMs, SLMs, and AI Platforms.
             </p>
-            <a
-              href={`mailto:${SUPPORT_EMAIL}`}
-              className="inline-flex items-center gap-2 text-sm text-primary-foreground/70 hover:text-accent transition-colors"
-            >
-              <Mail className="w-4 h-4" />
-              <span>{SUPPORT_EMAIL}</span>
-            </a>
+            <div className="flex flex-col gap-3">
+              <a
+                href={`mailto:${email}`}
+                className="inline-flex items-center gap-2 text-sm text-primary-foreground/70 hover:text-accent transition-colors"
+              >
+                <Mail className="w-4 h-4 shrink-0" />
+                <span>{email}</span>
+              </a>
+              <a
+                href={`https://maps.google.com/?q=${encodeURIComponent(address)}`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-start gap-2 text-sm text-primary-foreground/70 hover:text-accent transition-colors max-w-xs"
+              >
+                <MapPin className="w-4 h-4 shrink-0 mt-0.5" />
+                <span className="leading-relaxed">{address}</span>
+              </a>
+            </div>
           </div>
 
           <div>

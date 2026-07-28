@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
 import { ChevronDown, CircleHelp } from "lucide-react";
 
-import {
-  Breadcrumb,
-  BreadcrumbJsonLd,
-} from "@/components/catalog/breadcrumb";
+import { Breadcrumb, BreadcrumbJsonLd } from "@/components/catalog/breadcrumb";
 import { getFaqs } from "@/lib/data";
 
 export const metadata: Metadata = {

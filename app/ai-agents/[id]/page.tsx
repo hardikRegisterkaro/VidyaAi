@@ -3,15 +3,21 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Users } from "lucide-react";
 
-import {
-  Breadcrumb,
-  BreadcrumbJsonLd,
-} from "@/components/catalog/breadcrumb";
-import { categoryIcon } from "@/components/catalog/cards";
+import { Breadcrumb, BreadcrumbJsonLd } from "@/components/catalog/breadcrumb";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { getAgentSolutions, listAgents } from "@/lib/data";
 import { initials } from "@/lib/utils";
+
+/** Emoji shown beside a use case; anything unmapped falls back to the robot. */
+const categoryEmoji: Record<string, string> = {
+  Finance: "💰",
+  Legal: "⚖️",
+};
+
+function categoryIcon(category: string): string {
+  return categoryEmoji[category] ?? "🤖";
+}
 
 type Params = { params: Promise<{ id: string }> };
 

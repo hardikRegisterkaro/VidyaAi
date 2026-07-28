@@ -136,6 +136,40 @@ export function getFaqs(): FaqItem[] {
 
 /* ---------------------------------------------------------------- search */
 
+/** Compact row for the hero's type-ahead; small enough to ship to the client. */
+export interface QuickSuggestion {
+  label: string;
+  /** Uppercase category tag shown on the right of the row. */
+  meta: string;
+  href: string;
+}
+
+/** Every catalog entry, flattened for client-side type-ahead in the hero. */
+export function getQuickSuggestions(): QuickSuggestion[] {
+  return [
+    ...db.agents.items.map((a) => ({
+      label: a.departmentName,
+      meta: "AGENTS",
+      href: `/ai-agents/${a.id}`,
+    })),
+    ...db.llms.items.map((m) => ({
+      label: m.name,
+      meta: "LLMS",
+      href: `/large-language-models/${m.id}`,
+    })),
+    ...db.slms.items.map((m) => ({
+      label: m.name,
+      meta: "SLMS",
+      href: `/small-language-models/${m.id}`,
+    })),
+    ...db.platforms.items.map((p) => ({
+      label: p.name,
+      meta: "PLATFORMS",
+      href: `/ai-platforms/${p.id}`,
+    })),
+  ];
+}
+
 export type SearchKind = "agent" | "llm" | "slm" | "platform";
 
 export interface SearchHit {

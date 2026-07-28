@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
-import { ShieldCheck, Users } from "lucide-react";
 
 import { AgentCatalog } from "@/components/catalog/agent-catalog";
-import {
-  Breadcrumb,
-  BreadcrumbJsonLd,
-} from "@/components/catalog/breadcrumb";
-import { PageHero } from "@/components/catalog/page-hero";
+import { BreadcrumbJsonLd } from "@/components/catalog/breadcrumb";
+import { CatalogHero, HeroStat } from "@/components/catalog/catalog-hero";
 import { getAgentCategories, getAgentCounts, listAgents } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -18,44 +14,39 @@ export const metadata: Metadata = {
 const crumbs = [{ label: "AI Agents" }];
 
 export default function AiAgentsPage() {
-  const agents = listAgents();
   const counts = getAgentCounts();
-  const categories = getAgentCategories();
 
   return (
-    <div className="min-h-screen bg-background pb-24">
+    <div className="font-display bg-canvas">
       <BreadcrumbJsonLd items={crumbs} />
-      <Breadcrumb items={crumbs} />
-
-      <PageHero
+      <CatalogHero
         title="AI Agents"
-        count={`${counts.totalUseCases} use cases`}
+        countLabel={`${counts.totalUseCases} use cases`}
         description="Autonomous AI agents for enterprise use cases. Browse by category to find vendor solutions tailored to your industry."
         meta={
           <>
-            <div className="flex items-center gap-1.5 text-muted-foreground">
-              <Users className="w-4 h-4" />
-              <span>
-                <strong className="text-foreground">
-                  {counts.totalVendors}
-                </strong>{" "}
-                vendors
-              </span>
-            </div>
-            <div className="flex items-center gap-1.5 text-muted-foreground">
-              <ShieldCheck className="w-4 h-4" />
-              <span>
-                <strong className="text-foreground">
-                  {counts.totalCertified}
-                </strong>{" "}
-                certified
-              </span>
-            </div>
+            <HeroStat
+              icon={
+                <>
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                </>
+              }
+            >
+              {counts.totalVendors} vendors
+            </HeroStat>
+            <HeroStat
+              icon={
+                <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+              }
+            >
+              {counts.totalCertified} certified
+            </HeroStat>
           </>
         }
       />
-
-      <AgentCatalog agents={agents} categories={categories} />
+      <AgentCatalog agents={listAgents()} categories={getAgentCategories()} />
     </div>
   );
 }

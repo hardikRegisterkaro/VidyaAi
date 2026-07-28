@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
 
-import {
-  Breadcrumb,
-  BreadcrumbJsonLd,
-} from "@/components/catalog/breadcrumb";
+import { BreadcrumbJsonLd } from "@/components/catalog/breadcrumb";
+import { CatalogHero, HeroStat } from "@/components/catalog/catalog-hero";
 import { ModelCatalog } from "@/components/catalog/model-catalog";
-import { PageHero } from "@/components/catalog/page-hero";
 import { getModelCatalog } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -20,20 +17,43 @@ export default function LargeLanguageModelsPage() {
   const catalog = getModelCatalog("llm");
 
   return (
-    <div className="min-h-screen bg-background pb-24">
+    <div className="font-display bg-canvas">
       <BreadcrumbJsonLd items={crumbs} />
-      <Breadcrumb items={crumbs} />
-
-      <PageHero
+      <CatalogHero
         title="Large Language Models"
-        count={`${catalog.total} models`}
+        countLabel={`${catalog.total} models`}
         description="Frontier foundation models for complex reasoning, code generation, and multimodal tasks."
+        meta={
+          <>
+            <HeroStat
+              icon={
+                <>
+                  <path d="m12 2 10 5-10 5L2 7z" />
+                  <path d="m2 12 10 5 10-5" />
+                  <path d="m2 17 10 5 10-5" />
+                </>
+              }
+            >
+              {catalog.licenseCounts.openSource} open source
+            </HeroStat>
+            <HeroStat
+              icon={
+                <>
+                  <rect x="3" y="11" width="18" height="11" rx="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </>
+              }
+            >
+              {catalog.licenseCounts.proprietary} proprietary
+            </HeroStat>
+          </>
+        }
       />
-
       <ModelCatalog
         catalog={catalog}
         segment="large-language-models"
-        placeholder="Search by model or company…"
+        placeholder="Search by model or company..."
+        noun="model"
       />
     </div>
   );

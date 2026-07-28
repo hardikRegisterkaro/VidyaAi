@@ -1,12 +1,49 @@
 "use client";
 
-import { Filter, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 
-import { AgentCard, categoryFilterEmoji } from "@/components/catalog/cards";
-import { Input } from "@/components/ui/input";
-import { cn } from "@/lib/utils";
+import {
+  CatalogGrid,
+  EmptyState,
+  EntityCard,
+} from "@/components/catalog/entity-card";
+import {
+  FilterBar,
+  FilterPill,
+  ResultCount,
+  SearchField,
+} from "@/components/catalog/filter-bar";
 import type { AgentUseCase } from "@/lib/types";
+
+/** Accent + tint per use-case category, straight from the design file. */
+const categoryColors: Record<string, { color: string; tint: string }> = {
+  General: { color: "#2f6bf6", tint: "#eaf1ff" },
+  "Customer Support": { color: "#7c5cf0", tint: "#f0ecfd" },
+  Legal: { color: "#189a5b", tint: "#e7f6ee" },
+  Finance: { color: "#e3760f", tint: "#fdefe3" },
+};
+
+const fallbackColor = { color: "#2f6bf6", tint: "#eaf1ff" };
+
+const agentIcon = (
+  <svg
+    width="23"
+    height="23"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden
+  >
+    <rect x="3" y="11" width="18" height="10" rx="2" />
+    <circle cx="12" cy="5" r="2" />
+    <path d="M12 7v4" />
+    <path d="M8 16h.01" />
+    <path d="M16 16h.01" />
+  </svg>
+);
 
 export function AgentCatalog({
   agents,
@@ -24,9 +61,9 @@ export function AgentCatalog({
       if (category !== "All" && agent.category !== category) return false;
       if (
         q &&
-        !agent.departmentName.toLowerCase().includes(q) &&
-        !agent.shortDescription.toLowerCase().includes(q) &&
-        !agent.category.toLowerCase().includes(q)
+        !`${agent.departmentName} ${agent.shortDescription} ${agent.category}`
+          .toLowerCase()
+          .includes(q)
       ) {
         return false;
       }
@@ -34,65 +71,70 @@ export function AgentCatalog({
     });
   }, [agents, query, category]);
 
+  const resetAll = () => {
+    setQuery("");
+    setCategory("All");
+  };
+
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="flex flex-col sm:flex-row gap-4 mb-6">
-        <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-          <Input
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search use cases or vendors…"
-            aria-label="Search use cases or vendors"
-            className="pl-9"
-          />
-        </div>
-      </div>
+    <>
+      <FilterBar>
+        <SearchField
+          value={query}
+          onChange={setQuery}
+          placeholder="Search use cases or vendors..."
+        />
 
-      <div className="flex flex-wrap items-center gap-2 mb-6">
-        <Filter className="w-4 h-4 text-muted-foreground mr-1" />
-        {["All", ...categories].map((option) => {
-          const active = option === category;
-          const emoji = option === "All" ? "" : categoryFilterEmoji(option);
-          return (
-            <button
+        <div className="flex items-center gap-1.5 flex-wrap">
+          {["All", ...categories].map((option) => (
+            <FilterPill
               key={option}
-              type="button"
+              active={option === category}
               onClick={() => setCategory(option)}
-              className={cn(
-                "inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-medium border transition-all",
-                active
-                  ? "bg-primary text-primary-foreground border-primary"
-                  : "bg-background text-muted-foreground border-border hover:border-primary/40 hover:text-foreground",
-              )}
             >
-              {option !== "All" && <span>{emoji}</span>}
               {option}
-            </button>
-          );
-        })}
-      </div>
-
-      <p className="text-sm text-muted-foreground mb-4">
-        Showing <strong className="text-foreground">{filtered.length}</strong>{" "}
-        use case{filtered.length === 1 ? "" : "s"}
-      </p>
-
-      {filtered.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filtered.map((agent) => (
-            <AgentCard key={agent.id} agent={agent} />
+            </FilterPill>
           ))}
         </div>
-      ) : (
-        <div className="text-center py-16">
-          <Search className="w-10 h-10 mx-auto mb-4 text-muted-foreground/50" />
-          <p className="font-medium text-foreground">No use cases found</p>
-          <p className="text-sm text-muted-foreground">
-            Try adjusting your search or category filter.
-          </p>
-        </div>
-      )}
-    </div>
+
+        <ResultCount>
+          Showing {filtered.length} use case{filtered.length === 1 ? "" : "s"}
+        </ResultCount>
+      </FilterBar>
+
+      <CatalogGrid>
+        {filtered.length > 0 ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {filtered.map((agent, index) => {
+              const { color, tint } =
+                categoryColors[agent.category] ?? fallbackColor;
+
+              return (
+                <EntityCard
+                  key={agent.id}
+                  href={`/ai-agents/${agent.id}`}
+                  color={color}
+                  tint={tint}
+                  rank={String(index + 1).padStart(2, "0")}
+                  label={agent.category}
+                  title={agent.departmentName}
+                  body={agent.shortDescription}
+                  tile={agentIcon}
+                  footerLeft={`${agent.totalVendors} ${
+                    agent.totalVendors === 1 ? "Vendor" : "Vendors"
+                  }`}
+                />
+              );
+            })}
+          </div>
+        ) : (
+          <EmptyState
+            title="No use cases match"
+            description={`Try a different term, or reset the filters to see all ${agents.length} use cases.`}
+            onReset={resetAll}
+          />
+        )}
+      </CatalogGrid>
+    </>
   );
 }

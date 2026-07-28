@@ -212,7 +212,9 @@ export function ContactClient({ config }: { config: ContactConfig }) {
                             <Icon
                               className={cn(
                                 "w-4 h-4 shrink-0",
-                                active ? "text-accent" : "text-muted-foreground",
+                                active
+                                  ? "text-accent"
+                                  : "text-muted-foreground",
                               )}
                             />
                             <span
@@ -281,7 +283,9 @@ export function ContactClient({ config }: { config: ContactConfig }) {
                       rows={5}
                       required
                       defaultValue={
-                        contextName ? `I'd like to know more about ${contextName}.` : ""
+                        contextName
+                          ? `I'd like to know more about ${contextName}.`
+                          : ""
                       }
                       placeholder="Tell us about your use case, timeline, and any questions…"
                       className="mt-1.5 w-full border rounded-lg px-3 py-2.5 text-sm bg-background focus:outline-hidden focus:ring-2 focus:ring-ring resize-none"

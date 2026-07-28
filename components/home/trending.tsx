@@ -1,72 +1,283 @@
-import Link from "next/link";
-import { ArrowRight, Flame, TrendingUp } from "lucide-react";
+"use client";
 
-import { Badge } from "@/components/ui/badge";
-import { getTrending } from "@/lib/data";
+import Link from "next/link";
+import type { CSSProperties } from "react";
+import { useRef, useState } from "react";
+
+import { Reveal } from "@/components/reveal";
 import type { TrendingItem } from "@/lib/types";
 
-/** Human label and destination for each trending category. */
-const kinds: Record<
+/** Accent + tint per category, matching the category cards above. */
+const palette: Record<
   TrendingItem["category"],
-  { label: string; segment: string }
+  { color: string; tint: string }
 > = {
-  llm: { label: "LLM", segment: "large-language-models" },
-  slm: { label: "SLM", segment: "small-language-models" },
-  platform: { label: "Platform", segment: "ai-platforms" },
-  agent: { label: "Agent", segment: "ai-agents" },
+  agent: { color: "#2f6bf6", tint: "#eaf1ff" },
+  llm: { color: "#7c5cf0", tint: "#f0ecfd" },
+  slm: { color: "#189a5b", tint: "#e7f6ee" },
+  platform: { color: "#e3760f", tint: "#fdefe3" },
 };
 
-export function Trending() {
-  const items = getTrending();
+const meta: Record<
+  TrendingItem["category"],
+  { tag: string; plural: string; sentence: string; segment: string }
+> = {
+  agent: {
+    tag: "Agent",
+    plural: "Agents",
+    // Used mid-sentence, so ordinary nouns lowercase but acronyms keep their case.
+    sentence: "agents",
+    segment: "ai-agents",
+  },
+  llm: {
+    tag: "LLM",
+    plural: "LLMs",
+    sentence: "LLMs",
+    segment: "large-language-models",
+  },
+  slm: {
+    tag: "SLM",
+    plural: "SLMs",
+    sentence: "SLMs",
+    segment: "small-language-models",
+  },
+  platform: {
+    tag: "Platform",
+    plural: "Platforms",
+    sentence: "platforms",
+    segment: "ai-platforms",
+  },
+};
+
+/** The upward-trend glyph used in the heading and on every card footer. */
+function TrendGlyph({
+  size,
+  stroke,
+  width = 2.2,
+}: {
+  size: number;
+  stroke: string;
+  width?: number;
+}) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke={stroke}
+      strokeWidth={width}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
+      <path d="M22 7 13.5 15.5l-5-5L2 17" />
+      <path d="M16 7h6v6" />
+    </svg>
+  );
+}
+
+function RailButton({
+  label,
+  onClick,
+  children,
+}: {
+  label: string;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      className="grid place-items-center w-10 h-10 border border-[#dde5f0] bg-white cursor-pointer transition-all duration-200 hover:bg-[#f1f5fd] hover:border-[#b9cdf3]"
+    >
+      {children}
+    </button>
+  );
+}
+
+export function Trending({ items }: { items: TrendingItem[] }) {
+  const [active, setActive] = useState<TrendingItem["category"] | "all">("all");
+  const railRef = useRef<HTMLDivElement>(null);
+
   if (items.length === 0) return null;
 
+  // Only offer chips for categories that actually appear in the set.
+  const present = (["agent", "llm", "slm", "platform"] as const).filter(
+    (kind) => items.some((item) => item.category === kind),
+  );
+  const visible =
+    active === "all" ? items : items.filter((item) => item.category === active);
+
+  const resultLabel =
+    active === "all"
+      ? "Top-rated picks across all categories"
+      : `Top-rated ${meta[active].sentence}`;
+
+  const scrollRail = (direction: 1 | -1) =>
+    railRef.current?.scrollBy({ left: direction * 632, behavior: "smooth" });
+
+  /** Keeps the first and last card aligned with the 1240px content column. */
+  const railEdge = "max(40px, calc((100vw - 1240px) / 2 + 40px))";
+
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-12">
-      <div className="flex items-center gap-3 mb-10">
-        <div className="flex items-center gap-2">
-          <Flame className="w-6 h-6 text-orange-500" />
-          <h2 className="text-2xl sm:text-3xl font-bold text-foreground">
-            Trending Now
-          </h2>
-        </div>
-        <TrendingUp className="w-5 h-5 text-muted-foreground" />
-        <p className="text-muted-foreground text-sm hidden sm:block">
-          Top-rated picks across all categories
-        </p>
+    <section className="font-display bg-white pt-20 pb-[88px]">
+      <div className="max-w-[1240px] mx-auto px-5 sm:px-10">
+        <Reveal>
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 lg:gap-10">
+            <div>
+              <div className="flex items-center gap-2.5">
+                <TrendGlyph size={18} stroke="#2f6bf6" />
+                <h2 className="text-[26px] sm:text-[32px] leading-[1.1] tracking-[-0.03em] font-extrabold text-ink">
+                  Trending Now
+                </h2>
+              </div>
+              <p className="mt-2.5 text-sm font-medium text-ink-muted">
+                {resultLabel}
+              </p>
+            </div>
+
+            <div className="flex items-center gap-5">
+              <div className="flex items-center gap-1.5 flex-wrap">
+                {(["all", ...present] as const).map((key) => {
+                  const on = active === key;
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      onClick={() => setActive(key)}
+                      className={`px-4 py-2.5 border rounded-full text-[12.5px] font-bold cursor-pointer transition-all duration-200 ${
+                        on
+                          ? "bg-[#12305e] text-white border-[#12305e]"
+                          : "bg-white text-ink-soft border-[#dde5f0] hover:border-[#b9cdf3]"
+                      }`}
+                    >
+                      {key === "all" ? "All" : meta[key].plural}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="hidden sm:flex gap-2">
+                <RailButton
+                  label="Scroll trending list left"
+                  onClick={() => scrollRail(-1)}
+                >
+                  <svg
+                    width="17"
+                    height="17"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#12305e"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden
+                  >
+                    <path d="M19 12H5" />
+                    <path d="m12 19-7-7 7-7" />
+                  </svg>
+                </RailButton>
+                <RailButton
+                  label="Scroll trending list right"
+                  onClick={() => scrollRail(1)}
+                >
+                  <svg
+                    width="17"
+                    height="17"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#12305e"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden
+                  >
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </RailButton>
+              </div>
+            </div>
+          </div>
+        </Reveal>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {items.map((item) => {
-          const kind = kinds[item.category];
+      <div
+        ref={railRef}
+        className="no-scrollbar mt-[34px] flex gap-5 overflow-x-auto snap-x pt-1.5 pb-[30px]"
+        style={{
+          paddingLeft: railEdge,
+          paddingRight: railEdge,
+          // Snap alignment ignores padding, so without matching scroll-padding
+          // the rail snaps the first card flush to the viewport edge.
+          scrollPaddingLeft: railEdge,
+          scrollPaddingRight: railEdge,
+        }}
+      >
+        {visible.map((item, index) => {
+          const kind = meta[item.category];
+          const { color, tint } = palette[item.category];
+
           return (
             <Link
               key={`${item.category}-${item.id}`}
               href={`/${kind.segment}/${item.id}`}
-              className="group text-left w-full"
+              style={{ "--cc": color, "--cc-tint": tint } as CSSProperties}
+              className="group relative overflow-hidden flex-[0_0_306px] snap-start flex flex-col bg-white border border-[#e4e9f2] transition-[border-color,box-shadow,transform] duration-300 ease-out hover:border-[#c3d4f5] hover:shadow-[0_28px_54px_-26px_rgba(11,32,72,.34)] hover:-translate-y-1.5"
             >
-              <div className="rounded-xl border bg-card p-5 hover:shadow-md hover:border-primary/30 transition-all duration-200 flex flex-col gap-3 h-full">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-medium text-muted-foreground">
-                    Trending {kind.label}
+              <span
+                aria-hidden
+                className="absolute top-0 left-0 right-0 h-[3px] bg-[var(--cc)] origin-left scale-x-0 transition-transform duration-[450ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-x-100"
+              />
+
+              <div className="flex items-center justify-between gap-3 px-5 pt-5">
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="grid place-items-center shrink-0 w-10 h-10 text-base font-extrabold tracking-[-0.02em] bg-[var(--cc-tint)] text-[var(--cc)] transition-colors duration-300 group-hover:bg-[var(--cc)] group-hover:text-white">
+                    {item.companyName.charAt(0).toUpperCase()}
                   </span>
-                  <Badge variant="secondary" className="text-xs">
-                    Trending
-                  </Badge>
-                </div>
-                <div>
-                  <h3 className="font-bold text-foreground group-hover:text-primary transition-colors text-lg leading-tight">
-                    {item.name}
-                  </h3>
-                  <p className="text-sm text-muted-foreground mt-0.5">
-                    {item.companyName} · {item.shortDescription}
-                  </p>
-                </div>
-                <div className="flex items-center justify-between mt-auto pt-2 border-t">
-                  <span className="text-xs bg-muted px-2.5 py-1 rounded-full font-medium text-muted-foreground">
-                    {kind.label}
+                  <span className="min-w-0">
+                    <span className="block text-[14.5px] font-bold tracking-[-0.015em] text-ink truncate">
+                      {item.name}
+                    </span>
+                    <span className="block mt-0.5 text-[11.5px] font-semibold text-[#7a8ba5]">
+                      {item.companyName}
+                    </span>
                   </span>
-                  <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:translate-x-1 group-hover:text-primary transition-all" />
                 </div>
+                <span className="text-[30px] leading-[.9] font-extrabold tracking-[-0.05em] text-[#edf1f8] transition-[color,opacity] duration-300 group-hover:text-[var(--cc)] group-hover:opacity-[.24]">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+              </div>
+
+              <p className="px-5 pt-4 pb-5 text-[13.5px] leading-[1.6] text-ink-muted">
+                {item.shortDescription}
+              </p>
+
+              <div className="mt-auto flex items-center justify-between gap-3 px-5 py-[13px] border-t border-hairline-soft bg-[#fbfcfe]">
+                <span className="inline-flex items-center gap-[7px] text-[11px] font-extrabold tracking-[.07em] text-[#7a8ba5]">
+                  <TrendGlyph size={13} stroke={color} width={2.4} />
+                  TRENDING · {kind.tag.toUpperCase()}
+                </span>
+                <span className="grid place-items-center shrink-0 w-8 h-8 bg-white text-brand border border-[#dde5f0] transition-colors duration-300 group-hover:bg-[var(--cc)] group-hover:border-[var(--cc)] group-hover:text-white">
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="transition-transform duration-300 group-hover:translate-x-[3px]"
+                    aria-hidden
+                  >
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </span>
               </div>
             </Link>
           );
