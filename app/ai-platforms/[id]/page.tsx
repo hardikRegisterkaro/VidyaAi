@@ -1,10 +1,18 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ExternalLink } from "lucide-react";
+import type { ReactNode } from "react";
 
-import { DetailShell } from "@/components/detail/detail-shell";
-import { buttonClasses } from "@/components/ui/button";
-import { getPlatform, listPlatformIds } from "@/lib/data";
+import { DetailHero, HeroPill } from "@/components/detail/detail-hero";
+import {
+  DetailSection,
+  ProseCards,
+  SectionEyebrow,
+  ServiceCards,
+  SpecGrid,
+  toParagraphs,
+} from "@/components/detail/detail-sections";
+import { Reveal } from "@/components/reveal";
+import { getContactConfig, getPlatform, listPlatformIds } from "@/lib/data";
 import { initials } from "@/lib/utils";
 
 type Params = { params: Promise<{ id: string }> };
@@ -24,92 +32,117 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   };
 }
 
+const licenseLabel: Record<string, string> = {
+  "open-source": "Open Source",
+  proprietary: "Proprietary",
+};
+
 export default async function AiPlatformPage({ params }: Params) {
   const { id } = await params;
   const platform = getPlatform(id);
   if (!platform) notFound();
 
+  const paragraphs = toParagraphs(platform.longDescription);
+  const email = getContactConfig().support.email;
+
+  const specs = (
+    [
+      { label: "VENDOR", value: platform.companyName },
+      {
+        label: "LICENSE",
+        value: licenseLabel[platform.licenseType] ?? platform.licenseType,
+      },
+      platform.targetAudience
+        ? { label: "BUILT FOR", value: platform.targetAudience }
+        : null,
+      platform.features.length
+        ? { label: "CAPABILITIES", value: `${platform.features.length} listed` }
+        : null,
+    ] as ({ label: string; value: ReactNode } | null)[]
+  ).filter(Boolean) as { label: string; value: ReactNode }[];
+
   return (
-    <DetailShell
-      crumbs={[
-        { label: "AI Platforms", href: "/ai-platforms" },
-        { label: platform.name },
-      ]}
-      backHref="/ai-platforms"
-      backLabel="Back to AI Platforms"
-      shareTitle={`${platform.name} — AI Platform`}
-      sharePath={`/ai-platforms/${platform.id}`}
-      context={platform.name}
-    >
-      <div className="flex items-start gap-4 mb-3">
-        <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center text-primary font-bold text-lg shrink-0 border border-primary/10">
-          {initials(platform.name)}
-        </div>
-        <div className="flex-1 min-w-0">
-          <div className="flex flex-wrap items-center gap-2 mb-1">
-            <h1 className="text-2xl font-bold text-foreground">
-              {platform.name}
-            </h1>
-          </div>
-          <p className="text-muted-foreground text-sm">
-            {platform.companyName}
-          </p>
-        </div>
-      </div>
+    <div className="font-display bg-canvas">
+      <DetailHero
+        backHref="/ai-platforms"
+        backLabel="Back to AI Platforms"
+        crumbs={[
+          { label: "AI Platforms", href: "/ai-platforms" },
+          { label: platform.name },
+        ]}
+        tile={initials(platform.name)}
+        title={platform.name}
+        pills={
+          <>
+            <HeroPill dot>{platform.companyName}</HeroPill>
+            <HeroPill>
+              {licenseLabel[platform.licenseType] ?? platform.licenseType}
+            </HeroPill>
+            {platform.vidyaAiCertified && (
+              <HeroPill>VIDYA AI CERTIFIED</HeroPill>
+            )}
+          </>
+        }
+        lede={platform.shortDescription}
+        actions={
+          platform.website ? (
+            <a
+              href={platform.website}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2.5 px-[26px] py-[15px] rounded-[10px] bg-brand text-white text-[14.5px] font-bold shadow-[0_20px_40px_-16px_rgba(47,107,246,.85)] transition-[background,transform] duration-200 hover:bg-[#5b9bff] hover:-translate-y-0.5"
+            >
+              Visit Website
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden
+              >
+                <path d="M15 3h6v6" />
+                <path d="M10 14 21 3" />
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+              </svg>
+            </a>
+          ) : null
+        }
+      />
 
-      {(platform.longDescription || platform.shortDescription) && (
-        <div
-          className="text-sm text-muted-foreground leading-relaxed mb-4 [&_p]:mb-2 [&_ul]:list-disc [&_ul]:pl-5 [&_strong]:text-foreground"
-          dangerouslySetInnerHTML={{
-            __html:
-              platform.longDescription ?? `<p>${platform.shortDescription}</p>`,
-          }}
-        />
-      )}
-
-      {platform.targetAudience && (
-        <div className="flex flex-wrap gap-4 text-sm mb-4">
-          <div className="flex items-center gap-4">
-            <div className="flex flex-col">
-              <span className="text-xs text-muted-foreground uppercase tracking-wide">
-                Target Audience
-              </span>
-              <span className="font-semibold text-foreground capitalize">
-                {platform.targetAudience}
-              </span>
-            </div>
+      <DetailSection className="pt-14 pb-2">
+        <Reveal>
+          <SectionEyebrow>AT A GLANCE</SectionEyebrow>
+          <div className="mt-6">
+            <SpecGrid specs={specs} />
           </div>
-        </div>
-      )}
+        </Reveal>
+      </DetailSection>
 
       {platform.features.length > 0 && (
-        <div className="flex flex-wrap gap-2 mb-4">
-          {platform.features.map((feature) => (
-            <span
-              key={feature}
-              className="text-xs px-3 py-1 rounded-full bg-secondary text-secondary-foreground font-medium"
-            >
-              {feature}
-            </span>
-          ))}
-        </div>
+        <DetailSection className="pt-14 pb-2">
+          <Reveal>
+            <SectionEyebrow>CAPABILITIES</SectionEyebrow>
+            <div className="mt-6 flex flex-wrap gap-2.5">
+              {platform.features.map((feature) => (
+                <span
+                  key={feature}
+                  className="px-4 py-2.5 rounded-full bg-white border border-[rgba(18,48,94,.1)] text-[13px] font-bold text-ink-soft shadow-[0_10px_24px_-20px_rgba(8,30,70,.5)]"
+                >
+                  {feature}
+                </span>
+              ))}
+            </div>
+          </Reveal>
+        </DetailSection>
       )}
 
-      {platform.website && (
-        <a
-          href={platform.website}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={buttonClasses({
-            variant: "outline",
-            size: "sm",
-            className: "gap-2",
-          })}
-        >
-          <ExternalLink className="w-3.5 h-3.5" />
-          Visit Website
-        </a>
-      )}
-    </DetailShell>
+      <ProseCards eyebrow="ABOUT THIS PLATFORM" paragraphs={paragraphs} />
+
+      <ServiceCards email={email} />
+    </div>
   );
 }

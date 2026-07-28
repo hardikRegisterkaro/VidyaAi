@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { ModelDetailPage } from "@/components/detail/model-detail";
-import { getModel, listModelIds } from "@/lib/data";
+import { ModelDetailView } from "@/components/detail/model-detail";
+import { getContactConfig, getModel, listModelIds } from "@/lib/data";
 
 // Next.js 16 passes route params as a promise.
 type Params = { params: Promise<{ id: string }> };
@@ -27,5 +27,11 @@ export default async function LargeLanguageModelPage({ params }: Params) {
   const model = getModel("llm", id);
   if (!model) notFound();
 
-  return <ModelDetailPage model={model} kind="llm" />;
+  return (
+    <ModelDetailView
+      model={model}
+      kind="llm"
+      email={getContactConfig().support.email}
+    />
+  );
 }

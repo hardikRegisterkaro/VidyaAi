@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { Breadcrumb } from "@/components/catalog/breadcrumb";
+import { CatalogHero } from "@/components/catalog/catalog-hero";
 import { SearchResults } from "@/components/search/search-results";
 import { search } from "@/lib/data";
 
@@ -17,14 +17,24 @@ type Props = {
 export default async function SearchPage({ searchParams }: Props) {
   const { q = "" } = await searchParams;
   const hits = search(q);
+  const trimmed = q.trim();
 
   return (
-    <div className="min-h-screen bg-background">
-      <Breadcrumb items={[{ label: `Search: "${q}"` }]} />
-
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <SearchResults query={q} hits={hits} />
-      </div>
+    <div className="font-display bg-canvas">
+      <CatalogHero
+        title="Search"
+        countLabel={
+          trimmed
+            ? `${hits.length} result${hits.length === 1 ? "" : "s"}`
+            : "Catalog-wide"
+        }
+        description={
+          trimmed
+            ? `Matches for “${trimmed}” across agents, language models, and platforms.`
+            : "Search across AI Agents, Large and Small Language Models, and AI Platforms."
+        }
+      />
+      <SearchResults query={q} hits={hits} />
     </div>
   );
 }

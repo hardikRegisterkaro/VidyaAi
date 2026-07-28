@@ -1,23 +1,30 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Bot, Brain, Building2, Cpu, Search } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-import { Badge } from "@/components/ui/badge";
-import { cn } from "@/lib/utils";
-import type { SearchHit, SearchKind } from "@/lib/data";
+import { SearchField } from "@/components/catalog/filter-bar";
+import { CELL } from "@/components/interactive-grid";
+import { initials } from "@/lib/utils";
+import type { SearchHit } from "@/lib/data";
 
-/** Display order and presentation for each result group. */
-const groups: {
-  kind: SearchKind;
-  label: string;
-  Icon: typeof Bot;
-}[] = [
-  { kind: "agent", label: "AI Agents", Icon: Bot },
-  { kind: "llm", label: "Large Language Models", Icon: Brain },
-  { kind: "slm", label: "Small Language Models", Icon: Cpu },
-  { kind: "platform", label: "AI Platforms", Icon: Building2 },
+const lightGrid =
+  "linear-gradient(rgba(18,48,94,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(18,48,94,.045) 1px, transparent 1px)";
+
+/** Accent per result type, matching the catalog cards. */
+const accents: Record<string, { color: string; tint: string }> = {
+  "AI Agent": { color: "#2f6bf6", tint: "#eaf1ff" },
+  LLM: { color: "#7c5cf0", tint: "#f0ecfd" },
+  SLM: { color: "#189a5b", tint: "#e7f6ee" },
+  Platform: { color: "#e3760f", tint: "#fdefe3" },
+};
+
+const shortcuts = [
+  { label: "AI Agents", href: "/ai-agents" },
+  { label: "LLMs", href: "/large-language-models" },
+  { label: "SLMs", href: "/small-language-models" },
+  { label: "AI Platforms", href: "/ai-platforms" },
 ];
 
 /** Wraps every case-insensitive occurrence of `query` in a <mark>. */
@@ -25,27 +32,25 @@ function Highlight({ text, query }: { text: string; query: string }) {
   const q = query.trim();
   if (!q) return <>{text}</>;
 
-  const parts = text.split(new RegExp(`(${escapeRegExp(q)})`, "ig"));
+  const parts = text.split(
+    new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "gi"),
+  );
   return (
     <>
-      {parts.map((part, index) =>
+      {parts.map((part, i) =>
         part.toLowerCase() === q.toLowerCase() ? (
           <mark
-            key={index}
-            className="bg-primary/20 text-primary font-semibold rounded-xs px-0.5"
+            key={i}
+            className="bg-[#dbe8ff] text-brand-strong rounded-[3px] px-0.5"
           >
             {part}
           </mark>
         ) : (
-          part
+          <span key={i}>{part}</span>
         ),
       )}
     </>
   );
-}
-
-function escapeRegExp(value: string) {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
 export function SearchResults({
@@ -55,118 +60,132 @@ export function SearchResults({
   query: string;
   hits: SearchHit[];
 }) {
-  const [activeKind, setActiveKind] = useState<SearchKind | "all">("all");
-
-  const present = groups.filter((group) =>
-    hits.some((hit) => hit.kind === group.kind),
-  );
-  const visible =
-    activeKind === "all" ? hits : hits.filter((h) => h.kind === activeKind);
-
-  if (!query) {
-    return (
-      <div className="text-center py-20">
-        <Search className="w-12 h-12 mx-auto mb-4 text-muted-foreground/40" />
-        <p className="font-semibold text-foreground">Start searching</p>
-        <p className="text-sm text-muted-foreground mt-1">
-          Enter a search term in the navigation bar to find AI agents, models,
-          and platforms.
-        </p>
-      </div>
-    );
-  }
+  const router = useRouter();
+  const [draft, setDraft] = useState(query);
+  const trimmed = query.trim();
 
   return (
-    <>
-      <div className="mb-8">
-        <div className="flex items-center gap-3 mb-1">
-          <div className="p-2 rounded-lg bg-primary/10">
-            <Search className="w-5 h-5 text-primary" />
+    <section className="relative overflow-hidden px-5 sm:px-10 pt-12 pb-[92px] min-h-[520px]">
+      <div
+        aria-hidden
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          backgroundImage: lightGrid,
+          backgroundSize: `${CELL}px ${CELL}px`,
+          maskImage:
+            "radial-gradient(120% 100% at 50% 0%, #000 28%, transparent 92%)",
+          WebkitMaskImage:
+            "radial-gradient(120% 100% at 50% 0%, #000 28%, transparent 92%)",
+        }}
+      />
+
+      <div className="relative max-w-[900px] mx-auto">
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            const next = draft.trim();
+            router.push(
+              next ? `/search?q=${encodeURIComponent(next)}` : "/search",
+            );
+          }}
+          className="flex gap-2.5 flex-wrap sm:flex-nowrap"
+        >
+          <SearchField
+            value={draft}
+            onChange={setDraft}
+            placeholder="Search agents, models, platforms..."
+          />
+          <button
+            type="submit"
+            className="h-11 px-6 rounded-[10px] bg-brand text-white text-[13.5px] font-bold cursor-pointer transition-colors duration-200 hover:bg-brand-strong"
+          >
+            Search
+          </button>
+        </form>
+
+        {hits.length > 0 ? (
+          <div className="mt-8 flex flex-col gap-3.5">
+            {hits.map((hit) => {
+              const accent = accents[hit.kindLabel] ?? accents["AI Agent"];
+              return (
+                <Link
+                  key={hit.href}
+                  href={hit.href}
+                  className="group relative overflow-hidden flex items-start gap-4 px-6 py-5 bg-white border border-[#e4e9f2] rounded-2xl transition-[border-color,box-shadow,transform] duration-300 hover:border-[#c3d4f5] hover:shadow-[0_26px_50px_-30px_rgba(11,32,72,.3)] hover:-translate-y-0.5"
+                >
+                  <span
+                    aria-hidden
+                    className="absolute top-0 left-0 right-0 h-[3px] origin-left scale-x-0 transition-transform duration-[450ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-x-100"
+                    style={{ background: accent.color }}
+                  />
+                  <span
+                    className="grid place-items-center shrink-0 w-11 h-11 rounded-xl text-[13px] font-extrabold transition-colors duration-300"
+                    style={{ background: accent.tint, color: accent.color }}
+                  >
+                    {initials(hit.name)}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="flex items-center gap-2.5 flex-wrap">
+                      <span className="text-[16.5px] font-bold tracking-[-0.02em] text-ink">
+                        <Highlight text={hit.name} query={query} />
+                      </span>
+                      <span
+                        className="px-2 py-0.5 rounded-full text-[10px] font-extrabold tracking-[.08em]"
+                        style={{ background: accent.tint, color: accent.color }}
+                      >
+                        {hit.kindLabel.toUpperCase()}
+                      </span>
+                    </span>
+                    <span className="block mt-0.5 text-[12.5px] font-semibold text-[#7a8ba5]">
+                      {hit.companyName}
+                    </span>
+                    <span className="block mt-2 text-sm leading-[1.62] text-ink-muted line-clamp-2">
+                      <Highlight text={hit.shortDescription} query={query} />
+                    </span>
+                  </span>
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke={accent.color}
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="shrink-0 mt-1 transition-transform duration-300 group-hover:translate-x-1"
+                    aria-hidden
+                  >
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </Link>
+              );
+            })}
           </div>
-          <h1 className="text-2xl font-bold text-foreground">
-            Results for &quot;<span className="text-primary">{query}</span>&quot;
-          </h1>
-        </div>
-        <p className="text-muted-foreground text-sm ml-12">
-          Found {hits.length} result{hits.length === 1 ? "" : "s"} across{" "}
-          {present.length} categor{present.length === 1 ? "y" : "ies"}
-        </p>
-      </div>
-
-      {/* Category chips only earn their space once results span more than one. */}
-      {present.length > 1 && (
-        <div className="flex items-center gap-2 flex-wrap mb-8">
-          {[{ kind: "all" as const, label: "All" }, ...present].map((chip) => (
-            <button
-              key={chip.kind}
-              type="button"
-              onClick={() => setActiveKind(chip.kind)}
-              className={cn(
-                "inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-medium border transition-all",
-                activeKind === chip.kind
-                  ? "bg-primary text-primary-foreground border-primary"
-                  : "bg-background text-muted-foreground border-border hover:border-primary/40 hover:text-foreground",
-              )}
-            >
-              {chip.label}
-            </button>
-          ))}
-        </div>
-      )}
-
-      {hits.length === 0 ? (
-        <div className="text-center py-20">
-          <Search className="w-12 h-12 mx-auto mb-4 text-muted-foreground/40" />
-          <p className="font-semibold text-foreground">No results found</p>
-          <p className="text-sm text-muted-foreground mt-1">
-            Try a different term, or browse the catalog by category.
-          </p>
-        </div>
-      ) : (
-        groups.map((group) => {
-          const groupHits = visible.filter((hit) => hit.kind === group.kind);
-          if (groupHits.length === 0) return null;
-
-          return (
-            <div key={group.kind} className="mb-10">
-              <div className="flex items-center gap-2 mb-4">
-                <span className="inline-flex items-center justify-center w-7 h-7 rounded-md bg-primary/10 text-primary">
-                  <group.Icon className="w-4 h-4" />
-                </span>
-                <h2 className="text-lg font-bold text-foreground">
-                  {group.label}
-                </h2>
-                <Badge variant="secondary" className="text-xs font-normal">
-                  {groupHits.length}
-                </Badge>
-              </div>
-
-              <div className="grid gap-3">
-                {groupHits.map((hit) => (
-                  <Link key={hit.href} href={hit.href} className="block group">
-                    <div className="rounded-xl border bg-card p-5 flex items-start justify-between gap-4 hover:shadow-md hover:border-primary/30 transition-all">
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-2 mb-1 flex-wrap">
-                          <p className="text-xs text-muted-foreground">
-                            {hit.kindLabel}
-                          </p>
-                        </div>
-                        <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors">
-                          <Highlight text={hit.name} query={query} />
-                        </h3>
-                        <p className="text-sm text-muted-foreground mt-1 line-clamp-2">
-                          {hit.companyName}
-                        </p>
-                      </div>
-                      <ArrowRight className="w-5 h-5 text-muted-foreground group-hover:translate-x-1 group-hover:text-primary transition-all shrink-0 mt-3" />
-                    </div>
-                  </Link>
-                ))}
-              </div>
+        ) : (
+          <div className="mt-8 p-[42px] border border-dashed border-[#cfdaea] bg-[#fbfcfe] rounded-2xl text-center">
+            <h3 className="text-[17px] font-bold tracking-[-0.01em] text-ink">
+              {trimmed ? "No results found" : "Start typing to search"}
+            </h3>
+            <p className="mt-2 text-[13.5px] leading-[1.6] text-ink-muted">
+              {trimmed
+                ? `Nothing matched “${trimmed}”. Try a broader term, or browse a category below.`
+                : "Search the full catalog, or jump straight into a category."}
+            </p>
+            <div className="mt-5 flex items-center justify-center gap-2 flex-wrap">
+              {shortcuts.map((shortcut) => (
+                <Link
+                  key={shortcut.href}
+                  href={shortcut.href}
+                  className="px-4 py-2.5 rounded-full bg-white border border-[#dde5f0] text-[12.5px] font-bold text-ink-soft transition-colors duration-200 hover:border-[#b9cdf3]"
+                >
+                  {shortcut.label}
+                </Link>
+              ))}
             </div>
-          );
-        })
-      )}
-    </>
+          </div>
+        )}
+      </div>
+    </section>
   );
 }

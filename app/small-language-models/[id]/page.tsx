@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { ModelDetailPage } from "@/components/detail/model-detail";
-import { getModel, listModelIds } from "@/lib/data";
+import { ModelDetailView } from "@/components/detail/model-detail";
+import { getContactConfig, getModel, listModelIds } from "@/lib/data";
 
 type Params = { params: Promise<{ id: string }> };
 
@@ -26,5 +26,11 @@ export default async function SmallLanguageModelPage({ params }: Params) {
   const model = getModel("slm", id);
   if (!model) notFound();
 
-  return <ModelDetailPage model={model} kind="slm" />;
+  return (
+    <ModelDetailView
+      model={model}
+      kind="slm"
+      email={getContactConfig().support.email}
+    />
+  );
 }

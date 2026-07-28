@@ -1,8 +1,9 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 
+import { CountUp } from "@/components/count-up";
 import { InteractiveGrid } from "@/components/interactive-grid";
 import type { QuickSuggestion } from "@/lib/data";
 import type { Stats } from "@/lib/types";
@@ -55,58 +56,6 @@ const trustSignals = [
     ),
   },
 ];
-
-/** Counts up to `value` once the strip scrolls into view. */
-function StatValue({
-  value,
-  suffix = "",
-  accent = false,
-}: {
-  value: number;
-  suffix?: string;
-  accent?: boolean;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        observer.disconnect();
-
-        const duration = 1100;
-        const start = performance.now();
-        const step = (now: number) => {
-          const p = Math.min(1, (now - start) / duration);
-          const eased = 1 - Math.pow(1 - p, 3);
-          node.textContent = `${Math.round(value * eased)}${suffix}`;
-          if (p < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-      },
-      { threshold: 0.4 },
-    );
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [value, suffix]);
-
-  return (
-    <div
-      ref={ref}
-      className={`text-[30px] sm:text-[32px] leading-none font-bold tracking-[-0.035em] tabular-nums ${
-        accent ? "text-brand-light" : "text-white"
-      }`}
-    >
-      {value}
-      {suffix}
-    </div>
-  );
-}
 
 export function Hero({
   stats,
@@ -355,10 +304,12 @@ export function Hero({
                 index > 0 ? "md:border-l md:border-white/[.08]" : ""
               }`}
             >
-              <StatValue
+              <CountUp
                 value={cell.value}
                 suffix={cell.suffix}
-                accent={cell.accent}
+                className={`text-[30px] sm:text-[32px] leading-none font-bold tracking-[-0.035em] tabular-nums ${
+                  cell.accent ? "text-brand-light" : "text-white"
+                }`}
               />
               <div className="text-[12px] font-medium sm:whitespace-nowrap text-[#cedef8]/55">
                 {cell.label}

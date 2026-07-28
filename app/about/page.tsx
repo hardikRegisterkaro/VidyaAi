@@ -1,256 +1,744 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  Award,
-  CircleHelp,
-  Eye,
-  Globe,
-  Target,
-  Zap,
-} from "lucide-react";
+import type { ReactNode } from "react";
 
-import { iconFor } from "@/components/contact/icon-registry";
-import { buttonClasses } from "@/components/ui/button";
-import { getAbout } from "@/lib/data";
+import { CountUp } from "@/components/count-up";
+import { CELL } from "@/components/interactive-grid";
+import { Reveal } from "@/components/reveal";
+import { getContactConfig, getStats } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "About Us | VIDYA AI BANK",
   description:
-    "VIDYA AI BANK helps organizations navigate the fast-moving AI landscape with confidence. We curate, benchmark, and certify the best AI solutions.",
+    "Vidya AI Bank is a curated marketplace for enterprise AI — discover, evaluate, and deploy AI Agents, language models, and platforms.",
 };
 
-/** Radial wash layered over the navy panels on this page. */
-const radialWash =
-  "radial-gradient(circle at 30% 40%, hsl(213, 94%, 52%) 0%, transparent 50%), radial-gradient(circle at 70% 80%, hsl(213, 94%, 52%) 0%, transparent 40%)";
+const lightGrid = (alpha: number) =>
+  `linear-gradient(rgba(18,48,94,${alpha}) 1px, transparent 1px), linear-gradient(90deg, rgba(18,48,94,${alpha}) 1px, transparent 1px)`;
+
+const darkGrid =
+  "linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px)";
+
+const Arrow = ({ stroke = "currentColor" }: { stroke?: string }) => (
+  <svg
+    width="17"
+    height="17"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={stroke}
+    strokeWidth="2.2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden
+  >
+    <path d="M5 12h14" />
+    <path d="m12 5 7 7-7 7" />
+  </svg>
+);
+
+/** Small-caps label with the short accent rule beside it. */
+function Eyebrow({ children, light }: { children: string; light?: boolean }) {
+  return (
+    <div className="flex items-center gap-2.5">
+      <span
+        className={`w-[22px] h-0.5 ${light ? "bg-[#7fb2ff]" : "bg-brand"}`}
+      />
+      <span
+        className={`text-[11px] font-extrabold tracking-[.16em] ${light ? "text-[#7fb2ff]" : "text-brand"}`}
+      >
+        {children}
+      </span>
+    </div>
+  );
+}
+
+/**
+ * White card shared by the mission/vision pair and the process steps —
+ * gradient tile, colour wash, and a top bar that wipes in on hover.
+ */
+function CapCard({
+  color,
+  dark,
+  tile,
+  badge,
+  children,
+  className,
+}: {
+  color: string;
+  dark: string;
+  tile: ReactNode;
+  /** Right-hand slot: a MISSION/VISION label, or the step rule. */
+  badge: ReactNode;
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <div
+      className={`group relative overflow-hidden rounded-2xl flex flex-col bg-white border border-[rgba(18,48,94,.09)] shadow-[0_22px_46px_-32px_rgba(8,30,70,.3)] transition-[transform,box-shadow,border-color] duration-[380ms] ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1.5 hover:border-[rgba(18,48,94,.16)] hover:shadow-[0_36px_70px_-34px_rgba(8,30,70,.42)] ${className ?? ""}`}
+    >
+      <span
+        aria-hidden
+        className="absolute inset-0 pointer-events-none opacity-55 transition-opacity duration-[400ms] group-hover:opacity-100"
+        style={{
+          background: `radial-gradient(120% 90% at 100% 0%, ${color}1a, transparent 62%)`,
+        }}
+      />
+      <span
+        aria-hidden
+        className="absolute top-0 left-0 right-0 h-[3px] origin-left scale-x-0 transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-x-100"
+        style={{ background: `linear-gradient(90deg, ${color}, ${dark})` }}
+      />
+
+      <div className="relative flex items-center justify-between gap-4">
+        <div
+          className="grid place-items-center w-[50px] h-[50px] rounded-[14px] transition-transform duration-[380ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-105"
+          style={{
+            background: `linear-gradient(150deg, ${color}, ${dark})`,
+            boxShadow: `0 14px 26px -12px ${color}, inset 0 1px 0 rgba(255,255,255,.4)`,
+          }}
+        >
+          {tile}
+        </div>
+        {badge}
+      </div>
+
+      {children}
+    </div>
+  );
+}
+
+const Rule = () => (
+  <span
+    aria-hidden
+    className="relative block h-px"
+    style={{
+      background:
+        "linear-gradient(90deg, rgba(18,48,94,.14), rgba(18,48,94,0))",
+    }}
+  />
+);
+
+const processSteps = [
+  {
+    color: "#2f6bf6",
+    dark: "#1a48c4",
+    title: "Curate the catalog",
+    body: "Every solution is filed under the use case it actually solves, described in the same structure, and kept current with its vendor.",
+    icon: (
+      <>
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-3.5-3.5" />
+      </>
+    ),
+  },
+  {
+    color: "#189a5b",
+    dark: "#0d6d40",
+    title: "Support the evaluation",
+    body: "Demos, security questions, and integration checks run through one team, so comparisons stay apples to apples.",
+    icon: (
+      <>
+        <path d="M9 12.5 11.2 15 15.5 9.5" />
+        <circle cx="12" cy="12" r="9.2" />
+      </>
+    ),
+  },
+  {
+    color: "#7c5cf0",
+    dark: "#5330cf",
+    title: "See it through deployment",
+    body: "Installation, maintenance, and team training are arranged alongside the vendor — the pilot does not end at the demo.",
+    icon: (
+      <>
+        <path d="M12 3v4" />
+        <rect x="4" y="7" width="16" height="13" rx="2" />
+        <path d="M9 13h6" />
+      </>
+    ),
+  },
+];
+
+const values = [
+  {
+    title: "Vendor-neutral",
+    body: "Placement is never sold. Listings are ordered by fit to the use case.",
+  },
+  {
+    title: "Claims traced back",
+    body: "Capabilities come from the vendor's own documentation, not our copywriting.",
+  },
+  {
+    title: "Security up front",
+    body: "Compliance posture and data residency are part of the listing, not an afterthought.",
+  },
+  {
+    title: "One point of contact",
+    body: "The same team stays with you from shortlist through rollout.",
+  },
+];
 
 export default function AboutPage() {
-  const about = getAbout();
+  const stats = getStats();
+  const { email } = getContactConfig().support;
 
-  const stats = [
-    { Icon: Zap, value: `${about.aiProductCount}`, label: "AI Products" },
-    { Icon: Target, value: `${about.totalCategories}`, label: "Categories" },
+  // Counts come from the live catalog rather than the mock's placeholders.
+  const statCells = [
     {
-      Icon: Award,
-      value: `${about.totalVendorSolutions}`,
-      label: "Vendors Evaluated",
+      value: stats.totalCategories,
+      suffix: "",
+      title: "Product categories",
+      body: "Agents, LLMs, SLMs, and platforms.",
     },
-    { Icon: Globe, value: "100%", label: "Free to Browse" },
+    {
+      value: stats.totalUseCases,
+      suffix: "+",
+      title: "Curated use cases",
+      body: "Each filed under a real business problem.",
+    },
+    {
+      value: 100,
+      suffix: "%",
+      title: "Vendor-verified listings",
+      body: "Reviewed with the vendor before publishing.",
+    },
+    {
+      value: 1,
+      suffix: "",
+      title: "Point of contact",
+      body: "From shortlist through rollout.",
+    },
   ];
 
-  const process = about.process
-    .filter((step) => step.is_active)
-    .sort((a, b) => a.display_order - b.display_order);
-
-  const values = about.values
-    .filter((value) => value.is_active)
-    .sort((a, b) => a.display_order - b.display_order);
-
   return (
-    <div className="min-h-screen bg-background">
-      <section className="hero-gradient py-20 relative overflow-hidden">
+    <div className="font-display bg-canvas">
+      {/* ------------------------------------------------------------ hero */}
+      <header
+        className="relative overflow-hidden px-5 sm:px-10 pt-20 pb-24"
+        style={{
+          background:
+            "linear-gradient(158deg, #061a40 0%, #0b2a60 46%, #114884 78%, #16589b 100%)",
+        }}
+      >
         <div
-          className="absolute inset-0 opacity-10"
-          style={{ backgroundImage: radialWash }}
           aria-hidden
+          className="absolute inset-0"
+          style={{
+            backgroundImage: darkGrid,
+            backgroundSize: `${CELL}px ${CELL}px`,
+            maskImage:
+              "radial-gradient(140% 130% at 25% 0%, #000 40%, transparent 100%)",
+            WebkitMaskImage:
+              "radial-gradient(140% 130% at 25% 0%, #000 40%, transparent 100%)",
+          }}
         />
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-          <div className="flex flex-col items-center text-center">
-            <Image
-              src="/logo.png"
-              alt="VIDYA AI BANK"
-              width={200}
-              height={80}
-              className="h-20 w-auto mb-8 drop-shadow-lg"
-            />
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-primary-foreground mb-5 tracking-tight leading-tight">
-              The Enterprise AI Marketplace
-              <br />
-              <span className="text-accent">Built on Trust</span>
-            </h1>
-            <p className="text-primary-foreground/70 text-lg max-w-2xl leading-relaxed mb-8">
-              VIDYA AI BANK helps organizations navigate the fast-moving AI
-              landscape with confidence. We curate, benchmark, and certify the
-              best AI solutions so you can move from evaluation to deployment —
-              faster and with fewer risks.
-            </p>
-            <div className="flex flex-wrap gap-3 justify-center">
-              <Link
-                href="/ai-agents"
-                className={buttonClasses({
-                  variant: "secondary",
-                  size: "lg",
-                  className: "gap-2",
-                })}
-              >
-                Explore Products <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/contact"
-                className={buttonClasses({
-                  variant: "outline",
-                  size: "lg",
-                  className:
-                    "bg-transparent border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground",
-                })}
-              >
-                Get in Touch
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+        <div
+          aria-hidden
+          className="absolute -top-[200px] right-[4%] w-[660px] h-[540px] animate-glow-drift"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(83,150,255,.22), transparent 66%)",
+          }}
+        />
+        <div
+          aria-hidden
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              "radial-gradient(120% 85% at 50% 40%, rgba(0,0,0,0) 42%, rgba(3,12,32,.42) 100%)",
+          }}
+        />
 
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10 mb-16">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {stats.map(({ Icon, value, label }) => (
-            <div
-              key={label}
-              className="rounded-xl border bg-card p-5 shadow-lg text-center hover:shadow-xl transition-shadow"
+        <div className="relative max-w-[1240px] mx-auto">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex items-center gap-2 flex-wrap pb-5 border-b border-white/[.12] animate-rise-in"
+          >
+            <Link
+              href="/"
+              className="text-[12.5px] font-semibold text-[#c6dcfa]/[.66] hover:text-white transition-colors"
             >
-              <Icon className="w-6 h-6 text-accent mx-auto mb-2" />
-              <div className="text-2xl font-bold text-foreground">{value}</div>
-              <div className="text-xs text-muted-foreground mt-1">{label}</div>
-            </div>
-          ))}
-        </div>
-      </section>
+              Home
+            </Link>
+            <svg
+              width="13"
+              height="13"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="rgba(190,212,244,.4)"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden
+            >
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+            <span className="text-[12.5px] font-bold text-white">About Us</span>
+          </nav>
 
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="rounded-2xl border bg-card p-8 relative overflow-hidden group hover:shadow-lg transition-shadow">
-            <div className="absolute top-0 left-0 w-1 h-full bg-primary rounded-l-2xl" />
-            <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-5">
-              <Target className="w-6 h-6 text-primary" />
-            </div>
-            <h2 className="text-xl font-bold text-foreground mb-3">
-              Our Mission
-            </h2>
-            <div
-              className="text-muted-foreground text-sm leading-relaxed [&_p]:mb-2 [&_p:last-child]:mb-0"
-              dangerouslySetInnerHTML={{ __html: about.mission }}
-            />
-          </div>
+          <div
+            className="mt-11 grid grid-cols-1 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,.75fr)] gap-10 lg:gap-16 items-end animate-rise-in"
+            style={{ animationDelay: "0.1s" }}
+          >
+            <div>
+              <span className="inline-flex items-center gap-2.5 pl-3 pr-[15px] py-[7px] rounded-full bg-white/[.09] border border-white/20 backdrop-blur-sm">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#7fb2ff] animate-blink" />
+                <span className="text-[11.5px] font-extrabold tracking-[.14em] text-[#e2eefe]/[.92]">
+                  ABOUT US
+                </span>
+              </span>
 
-          <div className="rounded-2xl border bg-card p-8 relative overflow-hidden group hover:shadow-lg transition-shadow">
-            <div className="absolute top-0 left-0 w-1 h-full bg-accent rounded-l-2xl" />
-            <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-5">
-              <Eye className="w-6 h-6 text-accent" />
-            </div>
-            <h2 className="text-xl font-bold text-foreground mb-3">
-              Our Vision
-            </h2>
-            <div
-              className="text-muted-foreground text-sm leading-relaxed [&_p]:mb-2 [&_p:last-child]:mb-0"
-              dangerouslySetInnerHTML={{ __html: about.vision }}
-            />
-          </div>
-        </div>
-      </section>
+              <h1
+                className="mt-[22px] text-[34px] sm:text-[46px] lg:text-[56px] leading-[.99] tracking-[-0.045em] font-bold text-white"
+                style={{ textShadow: "0 6px 30px rgba(4,16,44,.45)" }}
+              >
+                The enterprise front door to{" "}
+                <span
+                  style={{
+                    background: "linear-gradient(96deg, #ffffff, #a9cdff)",
+                    WebkitBackgroundClip: "text",
+                    backgroundClip: "text",
+                    WebkitTextFillColor: "transparent",
+                  }}
+                >
+                  applied AI
+                </span>
+              </h1>
 
-      <section className="bg-muted/40 py-16 mb-20">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <p className="text-sm font-semibold text-accent uppercase tracking-widest mb-2">
-              Our Process
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-bold text-foreground">
-              How We Work
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-            {process.map((step) => (
-              <div key={step.id} className="relative">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center shrink-0">
-                    <CircleHelp className="w-5 h-5" />
-                  </div>
-                  <div className="hidden md:block flex-1 h-px bg-border" />
+              <p className="mt-6 max-w-[660px] text-[17px] sm:text-[19px] leading-[1.62] text-[#d6e7ff]/[.84]">
+                Vidya AI Bank is a curated marketplace for enterprise AI. We
+                help teams discover, evaluate, and deploy AI Agents, language
+                models, and platforms — with the vendor detail procurement
+                actually needs.
+              </p>
+
+              <div className="mt-9 flex items-center gap-3 flex-wrap">
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-2.5 px-[26px] py-[15px] rounded-[10px] bg-brand text-white text-[14.5px] font-bold shadow-[0_20px_40px_-16px_rgba(47,107,246,.85)] transition-[background,transform,box-shadow] duration-200 hover:bg-[#5b9bff] hover:-translate-y-0.5"
+                >
+                  Talk to Our Team
+                  <Arrow />
+                </Link>
+                <Link
+                  href="/ai-agents"
+                  className="inline-flex items-center gap-2.5 px-6 py-[15px] rounded-[10px] bg-white/[.08] border border-white/[.22] text-[14.5px] font-bold text-[#e9f2ff]/[.94] backdrop-blur-sm transition-[background,transform] duration-200 hover:bg-white/[.18] hover:-translate-y-0.5"
+                >
+                  Browse the Catalog
+                </Link>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-px bg-white/[.12] border border-white/[.16] rounded-[14px] overflow-hidden backdrop-blur-md">
+              <div className="px-6 py-[22px] bg-white/[.06]">
+                <div className="text-[11px] font-extrabold tracking-[.14em] text-[#7fb2ff]">
+                  CATEGORIES
                 </div>
-                <h3 className="font-bold text-foreground mb-1">{step.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  {step.description}
-                </p>
+                <div className="mt-2 text-[15px] font-semibold text-white">
+                  AI Agents · LLMs · SLMs · Platforms
+                </div>
+              </div>
+              <div className="px-6 py-[22px] bg-white/[.06]">
+                <div className="text-[11px] font-extrabold tracking-[.14em] text-[#7fb2ff]">
+                  BUILT FOR
+                </div>
+                <div className="mt-2 text-[15px] font-semibold text-white">
+                  Enterprise buyers &amp; solution vendors
+                </div>
+              </div>
+              <div className="px-6 py-[22px] bg-white/[.06]">
+                <div className="text-[11px] font-extrabold tracking-[.14em] text-[#7fb2ff]">
+                  GET IN TOUCH
+                </div>
+                <a
+                  href={`mailto:${email}`}
+                  className="mt-2 inline-block text-[15px] font-semibold text-white hover:text-[#a9cdff] transition-colors break-all"
+                >
+                  {email}
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* ----------------------------------------------------------- stats */}
+      <section className="relative px-5 sm:px-10">
+        <div className="relative max-w-[1240px] mx-auto">
+          <div className="-mt-[54px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[rgba(18,48,94,.1)] border border-[rgba(18,48,94,.1)] rounded-2xl overflow-hidden shadow-[0_40px_80px_-44px_rgba(8,30,70,.45)]">
+            {statCells.map((cell) => (
+              <div
+                key={cell.title}
+                className="group relative overflow-hidden px-7 pt-[30px] pb-8 bg-white transition-colors duration-300 hover:bg-[#fbfcfe]"
+              >
+                <span
+                  aria-hidden
+                  className="absolute top-0 left-0 right-0 h-0.5 origin-left scale-x-0 transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-x-100"
+                  style={{
+                    background: "linear-gradient(90deg, #2f6bf6, #7cb0ff)",
+                  }}
+                />
+                <div className="flex items-baseline gap-[3px]">
+                  <CountUp
+                    value={cell.value}
+                    className="text-[44px] leading-none tracking-[-0.045em] font-extrabold text-[#0c1a30]"
+                  />
+                  {cell.suffix && (
+                    <span className="text-2xl font-extrabold tracking-[-0.03em] text-brand">
+                      {cell.suffix}
+                    </span>
+                  )}
+                </div>
+                <div className="mt-3.5 text-[14.5px] font-bold tracking-[-0.012em] text-[#12305e]">
+                  {cell.title}
+                </div>
+                <div className="mt-1.5 text-[13px] leading-[1.6] text-ink-muted">
+                  {cell.body}
+                </div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
-        <div className="text-center mb-12">
-          <p className="text-sm font-semibold text-accent uppercase tracking-widest mb-2">
-            What We Stand For
-          </p>
-          <h2 className="text-2xl sm:text-3xl font-bold text-foreground">
-            Our Values
-          </h2>
+      {/* -------------------------------------------------- mission/vision */}
+      <section className="relative px-5 sm:px-10 pt-[84px] pb-[88px]">
+        <div
+          aria-hidden
+          className="absolute inset-0 overflow-hidden pointer-events-none"
+        >
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundImage: lightGrid(0.045),
+              backgroundSize: `${CELL}px ${CELL}px`,
+              maskImage:
+                "radial-gradient(120% 100% at 50% 0%, #000 28%, transparent 92%)",
+              WebkitMaskImage:
+                "radial-gradient(120% 100% at 50% 0%, #000 28%, transparent 92%)",
+            }}
+          />
+          <div
+            className="absolute -top-[120px] left-1/2 -translate-x-1/2 w-[960px] h-[480px]"
+            style={{
+              background:
+                "radial-gradient(ellipse, rgba(47,107,246,.13), transparent 68%)",
+            }}
+          />
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {values.map((value) => {
-            const Icon = iconFor(value.icon);
-            return (
-              <div
-                key={value.id}
-                className="rounded-2xl border bg-card p-6 hover:shadow-lg transition-all group"
-              >
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
-                  <Icon className="w-6 h-6 text-primary" />
-                </div>
-                <h3 className="font-bold text-foreground mb-2">
-                  {value.title}
-                </h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">
-                  {value.description}
-                </p>
+
+        <div className="relative max-w-[1240px] mx-auto">
+          <Reveal>
+            <div className="flex items-end justify-between gap-12 flex-wrap">
+              <div>
+                <Eyebrow>WHY WE EXIST</Eyebrow>
+                <h2 className="mt-3.5 text-[30px] sm:text-[38px] leading-[1.06] tracking-[-0.034em] font-extrabold text-ink">
+                  Mission &amp; vision
+                </h2>
               </div>
-            );
-          })}
+              <p className="max-w-[360px] text-[15px] leading-[1.6] text-ink-muted">
+                Every vendor claims to do everything. Buyers are left comparing
+                marketing pages instead of capabilities.
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
+            <CapCard
+              color="#2f6bf6"
+              dark="#1a48c4"
+              className="px-9 pt-[38px] pb-10"
+              tile={
+                <svg
+                  width="23"
+                  height="23"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#fff"
+                  strokeWidth="1.85"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden
+                >
+                  <circle cx="12" cy="12" r="9" />
+                  <circle cx="12" cy="12" r="4.2" />
+                  <circle cx="12" cy="12" r="1" />
+                </svg>
+              }
+              badge={
+                <span className="text-[11px] font-extrabold tracking-[.16em] text-brand">
+                  MISSION
+                </span>
+              }
+            >
+              <h3 className="relative mt-[26px] text-[24px] sm:text-[27px] leading-[1.12] tracking-[-0.032em] font-extrabold text-[#0c1a30]">
+                Make enterprise AI legible
+              </h3>
+              <p className="relative mt-4 text-[18px] leading-[1.52] tracking-[-0.016em] font-semibold text-[#16304f]">
+                Organise the market the way enterprises actually evaluate it.
+              </p>
+              <span className="relative my-[22px] block">
+                <Rule />
+              </span>
+              <p className="relative text-[15.5px] leading-[1.8] text-[#47597a]">
+                We file solutions by use case, by deployment reality, and by the
+                integrations that decide whether a pilot ever reaches
+                production. Each listing follows the same structure, so two
+                solutions can be read side by side without translation.
+              </p>
+            </CapCard>
+
+            <CapCard
+              color="#7c5cf0"
+              dark="#5330cf"
+              className="px-9 pt-[38px] pb-10"
+              tile={
+                <svg
+                  width="23"
+                  height="23"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#fff"
+                  strokeWidth="1.85"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden
+                >
+                  <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              }
+              badge={
+                <span className="text-[11px] font-extrabold tracking-[.16em] text-[#7c5cf0]">
+                  VISION
+                </span>
+              }
+            >
+              <h3 className="relative mt-[26px] text-[24px] sm:text-[27px] leading-[1.12] tracking-[-0.032em] font-extrabold text-[#0c1a30]">
+                A shortlist you can defend
+              </h3>
+              <p className="relative mt-4 text-[18px] leading-[1.52] tracking-[-0.016em] font-semibold text-[#16304f]">
+                Buying AI should feel like buying infrastructure — evidenced,
+                not persuaded.
+              </p>
+              <span className="relative my-[22px] block">
+                <Rule />
+              </span>
+              <p className="relative text-[15.5px] leading-[1.8] text-[#47597a]">
+                We want every AI decision to rest on capability, security
+                posture, and fit — documented in one place. Vendors reach buyers
+                who already know their problem; buyers reach production without
+                a procurement detour.
+              </p>
+            </CapCard>
+          </div>
         </div>
       </section>
 
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
-        <div className="rounded-2xl bg-primary p-10 sm:p-14 text-center relative overflow-hidden">
-          <div
-            className="absolute inset-0 opacity-10"
-            style={{
-              backgroundImage:
-                "radial-gradient(circle at 50% 50%, hsl(213, 94%, 52%) 0%, transparent 60%)",
-            }}
-            aria-hidden
-          />
-          <div className="relative">
-            <h2 className="text-2xl sm:text-3xl font-bold text-primary-foreground mb-4">
-              Ready to Find Your AI Solution?
-            </h2>
-            <p className="text-primary-foreground/70 max-w-lg mx-auto mb-8">
-              Browse our curated marketplace or talk to our team about your
-              specific enterprise AI needs.
-            </p>
-            <div className="flex flex-wrap gap-3 justify-center">
-              <Link
-                href="/ai-agents"
-                className={buttonClasses({
-                  variant: "secondary",
-                  size: "lg",
-                  className: "gap-2",
-                })}
-              >
-                Browse Marketplace <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/contact"
-                className={buttonClasses({
-                  variant: "outline",
-                  size: "lg",
-                  className:
-                    "bg-transparent border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground",
-                })}
-              >
-                Contact Us
-              </Link>
+      {/* --------------------------------------------------------- process */}
+      <section className="relative overflow-hidden bg-white px-5 sm:px-10 pt-20 pb-[88px] border-y border-[#e8edf5]">
+        <div
+          aria-hidden
+          className="absolute inset-0"
+          style={{
+            backgroundImage: lightGrid(0.038),
+            backgroundSize: `${CELL}px ${CELL}px`,
+            maskImage:
+              "radial-gradient(110% 100% at 50% 0%, #000 32%, transparent 90%)",
+            WebkitMaskImage:
+              "radial-gradient(110% 100% at 50% 0%, #000 32%, transparent 90%)",
+          }}
+        />
+
+        <div className="relative max-w-[1240px] mx-auto">
+          <Reveal>
+            <div className="flex items-end justify-between gap-12 flex-wrap">
+              <div>
+                <Eyebrow>HOW WE WORK</Eyebrow>
+                <h2 className="mt-3.5 text-[30px] sm:text-[38px] leading-[1.06] tracking-[-0.034em] font-extrabold text-ink">
+                  From first search to signed deployment
+                </h2>
+              </div>
+              <p className="max-w-[340px] text-[15px] leading-[1.6] text-ink-muted">
+                Three stages, one team throughout.
+              </p>
             </div>
+          </Reveal>
+
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+            {processSteps.map((step, index) => (
+              <CapCard
+                key={step.title}
+                color={step.color}
+                dark={step.dark}
+                className="px-[30px] pt-8 pb-[34px]"
+                tile={
+                  <svg
+                    width="23"
+                    height="23"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#fff"
+                    strokeWidth="1.85"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden
+                  >
+                    {step.icon}
+                  </svg>
+                }
+                badge={
+                  <span
+                    aria-hidden
+                    className="w-[34px] h-px opacity-30 transition-[width,opacity] duration-[400ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:w-[52px] group-hover:opacity-70"
+                    style={{ background: step.color }}
+                  />
+                }
+              >
+                <div className="relative mt-6 flex items-center gap-[11px]">
+                  <span className="text-[11.5px] font-extrabold tracking-[.14em] text-[#93a4bf]">
+                    STEP {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="flex-1 h-px bg-[rgba(18,48,94,.1)]" />
+                </div>
+                <h3 className="relative mt-3 text-[18.5px] leading-[1.22] tracking-[-0.028em] font-bold text-[#0c1a30]">
+                  {step.title}
+                </h3>
+                <span className="relative mt-4 block">
+                  <Rule />
+                </span>
+                <p className="relative mt-4 text-[15px] leading-[1.74] text-[#48597a]">
+                  {step.body}
+                </p>
+              </CapCard>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------------ mid banner */}
+      <section className="relative px-5 sm:px-10 py-[76px]">
+        <Reveal>
+          <div
+            className="relative overflow-hidden max-w-[1240px] mx-auto rounded-[18px] shadow-[0_44px_88px_-44px_rgba(8,30,70,.55)]"
+            style={{
+              background:
+                "linear-gradient(150deg, #0a2450 0%, #123c7c 58%, #17559a 100%)",
+            }}
+          >
+            <div
+              aria-hidden
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                backgroundImage: darkGrid,
+                backgroundSize: "60px 60px",
+                maskImage:
+                  "radial-gradient(90% 100% at 10% 0%, #000, transparent 74%)",
+                WebkitMaskImage:
+                  "radial-gradient(90% 100% at 10% 0%, #000, transparent 74%)",
+              }}
+            />
+            <div
+              aria-hidden
+              className="absolute -top-[160px] -right-10 w-[520px] h-[460px] pointer-events-none animate-glow-drift"
+              style={{
+                background:
+                  "radial-gradient(circle, rgba(91,155,255,.3), transparent 66%)",
+              }}
+            />
+
+            <div className="relative grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto] gap-10 lg:gap-14 items-center px-7 sm:px-12 py-12">
+              <div>
+                <span className="inline-flex items-center gap-2.5 pl-3 pr-[15px] py-[7px] rounded-full bg-white/10 border border-white/[.22]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#7fb2ff] animate-blink" />
+                  <span className="text-[11px] font-extrabold tracking-[.14em] text-[#e2eefe]/[.92]">
+                    FOR VENDORS
+                  </span>
+                </span>
+                <h2 className="mt-5 text-[26px] sm:text-[34px] leading-[1.1] tracking-[-0.034em] font-extrabold text-white">
+                  List your solution where buyers are already looking
+                </h2>
+                <p className="mt-3.5 max-w-[620px] text-base leading-[1.68] text-[#d6e7ff]/[.82]">
+                  Publish a structured listing, reach teams with a defined use
+                  case, and let our team carry the evaluation with you.
+                </p>
+              </div>
+
+              <div className="flex flex-col gap-3">
+                <Link
+                  href="/contact?tab=vendor"
+                  className="inline-flex items-center justify-between gap-[18px] px-6 py-4 rounded-[10px] bg-white text-ink text-[14.5px] font-bold whitespace-nowrap transition-[transform,box-shadow] duration-[250ms] ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-0.5 hover:shadow-[0_22px_42px_-18px_rgba(0,0,0,.55)]"
+                >
+                  Become a Vendor
+                  <Arrow stroke="#2f6bf6" />
+                </Link>
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center justify-between gap-[18px] px-6 py-4 rounded-[10px] bg-white/[.08] border border-white/[.24] text-[#e9f2ff]/[.94] text-[14.5px] font-bold whitespace-nowrap backdrop-blur-sm transition-[background,transform] duration-200 hover:bg-white/[.18] hover:-translate-y-0.5"
+                >
+                  Ask a Question
+                  <Arrow />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* ---------------------------------------------------------- values */}
+      <section
+        className="relative overflow-hidden px-5 sm:px-10 py-[84px]"
+        style={{
+          background: "linear-gradient(155deg, #08214d, #0f3a78 62%, #14508f)",
+        }}
+      >
+        <div
+          aria-hidden
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            backgroundImage: darkGrid,
+            backgroundSize: `${CELL}px ${CELL}px`,
+            maskImage:
+              "radial-gradient(120% 110% at 15% 0%, #000 45%, transparent 100%)",
+            WebkitMaskImage:
+              "radial-gradient(120% 110% at 15% 0%, #000 45%, transparent 100%)",
+          }}
+        />
+        <div
+          aria-hidden
+          className="absolute -top-[180px] right-[6%] w-[600px] h-[480px] animate-glow-drift"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(91,155,255,.24), transparent 66%)",
+          }}
+        />
+
+        <div className="relative max-w-[1240px] mx-auto">
+          <Reveal>
+            <div className="max-w-[620px]">
+              <Eyebrow light>CORE VALUES</Eyebrow>
+              <h2 className="mt-4 text-[30px] sm:text-[38px] leading-[1.08] tracking-[-0.034em] font-extrabold text-white">
+                What we stand for
+              </h2>
+            </div>
+          </Reveal>
+
+          <div className="mt-11 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-white/[.14] border border-white/[.16] rounded-[14px] overflow-hidden">
+            {values.map((value, index) => (
+              <div
+                key={value.title}
+                className="group px-[26px] pt-[30px] pb-8 bg-white/[.05] transition-colors duration-300 hover:bg-white/[.09]"
+              >
+                <span className="text-xs font-extrabold tracking-[.12em] text-[#7fb2ff] transition-colors duration-300 group-hover:text-white">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-4 text-[17.5px] tracking-[-0.026em] font-bold text-white">
+                  {value.title}
+                </h3>
+                <p className="mt-2.5 text-[14.5px] leading-[1.7] text-[#cee1fc]/[.72]">
+                  {value.body}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

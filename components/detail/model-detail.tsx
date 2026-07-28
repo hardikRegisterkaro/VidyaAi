@@ -1,8 +1,15 @@
-import { ExternalLink, Image, Layers, Mic, Type } from "lucide-react";
+import type { ReactNode } from "react";
 
-import { DetailShell } from "@/components/detail/detail-shell";
-import { Badge } from "@/components/ui/badge";
-import { buttonClasses } from "@/components/ui/button";
+import { DetailHero, HeroPill } from "@/components/detail/detail-hero";
+import {
+  DetailSection,
+  ProseCards,
+  SectionEyebrow,
+  ServiceCards,
+  SpecGrid,
+  toParagraphs,
+} from "@/components/detail/detail-sections";
+import { Reveal } from "@/components/reveal";
 import { formatNumber, initials } from "@/lib/utils";
 import type { ModelDetail, ModelKind } from "@/lib/types";
 
@@ -11,121 +18,105 @@ const kinds: Record<ModelKind, { segment: string; label: string }> = {
   slm: { segment: "small-language-models", label: "Small Language Models" },
 };
 
-/** Colour + glyph per modality, keyed on the API's lowercase `type`. */
-const typeStyles: Record<string, { className: string; Icon: typeof Type }> = {
-  text: { className: "bg-blue-100 text-blue-700", Icon: Type },
-  multimodal: { className: "bg-emerald-100 text-emerald-700", Icon: Layers },
-  voice: { className: "bg-amber-100 text-amber-700", Icon: Mic },
-  image: { className: "bg-violet-100 text-violet-700", Icon: Image },
+const licenseLabel: Record<string, string> = {
+  "open-source": "Open Source",
+  proprietary: "Proprietary",
 };
 
-function Metric({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="flex flex-col">
-      <span className="text-xs text-muted-foreground uppercase tracking-wide">
-        {label}
-      </span>
-      <span className="font-semibold text-foreground capitalize">{value}</span>
-    </div>
-  );
-}
-
-export function ModelDetailPage({
+export function ModelDetailView({
   model,
   kind,
+  email,
 }: {
   model: ModelDetail;
   kind: ModelKind;
+  email: string;
 }) {
   const { segment, label } = kinds[kind];
-  const typeStyle = typeStyles[model.type?.toLowerCase()] ?? typeStyles.text;
-  const TypeIcon = typeStyle.Icon;
+  const paragraphs = toParagraphs(model.longDescription);
 
-  const metrics = [
-    ...(model.parameters
-      ? [{ label: "Parameters", value: model.parameters }]
-      : []),
-    // A zero context window is missing data rather than a real value.
-    ...(model.contextWindow
-      ? [
-          {
-            label: "Context Window",
+  // Only specs the record actually carries; a zero context window means unknown.
+  const specs = (
+    [
+      model.parameters
+        ? { label: "PARAMETERS", value: model.parameters }
+        : null,
+      model.contextWindow
+        ? {
+            label: "CONTEXT WINDOW",
             value: `${formatNumber(model.contextWindow)} tokens`,
-          },
-        ]
-      : []),
-    { label: "License", value: model.licenseType.replace("-", " ") },
-  ];
+          }
+        : null,
+      {
+        label: "LICENSE",
+        value: licenseLabel[model.licenseType] ?? model.licenseType,
+      },
+      {
+        label: "MODALITY",
+        value: <span className="capitalize">{model.type}</span>,
+      },
+    ] as ({ label: string; value: ReactNode } | null)[]
+  ).filter(Boolean) as { label: string; value: ReactNode }[];
 
   return (
-    <DetailShell
-      crumbs={[
-        { label, href: `/${segment}` },
-        { label: model.name },
-      ]}
-      backHref={`/${segment}`}
-      backLabel={`Back to ${label}`}
-      shareTitle={`${model.name} — ${label}`}
-      sharePath={`/${segment}/${model.id}`}
-      context={model.name}
-    >
-      <div className="flex items-start gap-4 mb-3">
-        {/* Model avatars key off the vendor, e.g. ZhipuAI → "ZH". */}
-        <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center text-primary font-bold text-lg shrink-0 border border-primary/10">
-          {initials(model.companyName)}
-        </div>
-        <div className="flex-1 min-w-0">
-          <div className="flex flex-wrap items-center gap-2 mb-1">
-            <h1 className="text-2xl font-bold text-foreground">{model.name}</h1>
-            <span
-              className={`inline-flex items-center gap-1 text-xs font-medium px-2.5 py-0.5 rounded-full ${typeStyle.className}`}
+    <div className="font-display bg-canvas">
+      <DetailHero
+        backHref={`/${segment}`}
+        backLabel={`Back to ${label}`}
+        crumbs={[{ label, href: `/${segment}` }, { label: model.name }]}
+        tile={initials(model.companyName)}
+        title={model.name}
+        pills={
+          <>
+            <HeroPill dot>{model.companyName}</HeroPill>
+            <HeroPill>
+              {licenseLabel[model.licenseType] ?? model.licenseType}
+            </HeroPill>
+            {model.vidyaAiCertified && <HeroPill>VIDYA AI CERTIFIED</HeroPill>}
+          </>
+        }
+        lede={model.shortDescription}
+        actions={
+          model.website ? (
+            <a
+              href={model.website}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2.5 px-[26px] py-[15px] rounded-[10px] bg-brand text-white text-[14.5px] font-bold shadow-[0_20px_40px_-16px_rgba(47,107,246,.85)] transition-[background,transform] duration-200 hover:bg-[#5b9bff] hover:-translate-y-0.5"
             >
-              <TypeIcon className="w-3 h-3" />
-              {model.type}
-            </span>
-            <Badge variant="secondary" className="text-xs font-semibold">
-              {model.licenseType === "open-source"
-                ? "Open Source"
-                : "Proprietary"}
-            </Badge>
+              Visit Website
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden
+              >
+                <path d="M15 3h6v6" />
+                <path d="M10 14 21 3" />
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+              </svg>
+            </a>
+          ) : null
+        }
+      />
+
+      <DetailSection className="pt-14 pb-2">
+        <Reveal>
+          <SectionEyebrow>SPECIFICATIONS</SectionEyebrow>
+          <div className="mt-6">
+            <SpecGrid specs={specs} />
           </div>
-          <p className="text-muted-foreground text-sm">{model.companyName}</p>
-        </div>
-      </div>
+        </Reveal>
+      </DetailSection>
 
-      {(model.longDescription || model.shortDescription) && (
-        <div
-          className="text-sm text-muted-foreground leading-relaxed mb-4 [&_p]:mb-2 [&_ul]:list-disc [&_ul]:pl-5 [&_strong]:text-foreground"
-          dangerouslySetInnerHTML={{
-            __html: model.longDescription || `<p>${model.shortDescription}</p>`,
-          }}
-        />
-      )}
+      <ProseCards eyebrow="ABOUT THIS MODEL" paragraphs={paragraphs} />
 
-      <div className="flex flex-wrap gap-4 text-sm mb-4">
-        {metrics.map((metric, index) => (
-          <div key={metric.label} className="flex items-center gap-4">
-            {index > 0 && <div className="w-px h-8 bg-border" />}
-            <Metric label={metric.label} value={metric.value} />
-          </div>
-        ))}
-      </div>
-
-      {model.website && (
-        <a
-          href={model.website}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={buttonClasses({
-            variant: "outline",
-            size: "sm",
-            className: "gap-2",
-          })}
-        >
-          <ExternalLink className="w-3.5 h-3.5" />
-          Visit Website
-        </a>
-      )}
-    </DetailShell>
+      <ServiceCards email={email} />
+    </div>
   );
 }
