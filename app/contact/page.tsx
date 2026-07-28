@@ -73,7 +73,6 @@ export default async function ContactPage({
 
       <ContactCards
         email={config.support.email}
-        phone={config.support.phone}
         address={config.support.address}
       />
 
