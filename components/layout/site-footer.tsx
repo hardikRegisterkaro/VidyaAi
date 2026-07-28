@@ -28,6 +28,7 @@ const companyLinks = [
   { href: "/about", label: "About Us" },
   { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },
+  { href: "/privacy-policy", label: "Privacy Policy" },
 ];
 
 const serviceLinks = [
@@ -182,6 +183,12 @@ export function SiteFooter() {
               className="hover:text-primary-foreground/70 transition-colors"
             >
               FAQ
+            </Link>
+            <Link
+              href="/privacy-policy"
+              className="hover:text-primary-foreground/70 transition-colors"
+            >
+              Privacy
             </Link>
             <Link
               href="/contact"

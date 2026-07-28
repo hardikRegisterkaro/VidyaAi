@@ -12,7 +12,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/ai-platforms", 0.9, "weekly"],
     ["/compare", 0.7, "weekly"],
     ["/contact", 0.6, "monthly"],
+    ["/about", 0.6, "monthly"],
+    ["/faq", 0.5, "monthly"],
     ["/search", 0.5, "weekly"],
+    ["/privacy-policy", 0.3, "monthly"],
   ];
 
   return routes.map(([path, priority, changeFrequency]) => ({
