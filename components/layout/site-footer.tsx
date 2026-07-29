@@ -31,12 +31,6 @@ const companyLinks = [
   { href: "/privacy-policy", label: "Privacy Policy" },
 ];
 
-const serviceLinks = [
-  { href: "/contact?enquiry=demo", label: "Request a Demo" },
-  { href: "/contact?enquiry=installation", label: "Installation & Support" },
-  { href: "/contact?enquiry=training", label: "Training Programs" },
-];
-
 export function SiteFooter() {
   // Single source of truth — the contact page renders the same values.
   const { email, address } = getContactConfig().support;
@@ -65,8 +59,10 @@ export function SiteFooter() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
-          <div className="col-span-2">
+        {/* Three even columns since Services was removed — spanning the brand
+            block across two left a void where that column used to sit. */}
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-8">
+          <div className="col-span-2 md:col-span-1">
             <Link
               href="/"
               className="inline-block mb-4"
@@ -129,24 +125,6 @@ export function SiteFooter() {
             </h4>
             <ul className="space-y-2.5">
               {companyLinks.map(({ href, label }) => (
-                <li key={href}>
-                  <Link
-                    href={href}
-                    className="text-sm text-primary-foreground/70 hover:text-primary-foreground transition-colors text-left"
-                  >
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-semibold text-xs uppercase tracking-widest text-primary-foreground/50 mb-4">
-              Services
-            </h4>
-            <ul className="space-y-2.5">
-              {serviceLinks.map(({ href, label }) => (
                 <li key={href}>
                   <Link
                     href={href}
