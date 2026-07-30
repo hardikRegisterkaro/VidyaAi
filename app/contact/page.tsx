@@ -37,7 +37,7 @@ export default async function ContactPage({
         className="relative overflow-hidden px-5 sm:px-10 pt-24 pb-[108px]"
         style={{
           background:
-            "linear-gradient(152deg, #08204d 0%, #0d2f6b 58%, #14508f 100%)",
+            "linear-gradient(152deg, #241408 0%, #4a2e17 52%, #7d5423 100%)",
         }}
       >
         <div
@@ -55,7 +55,7 @@ export default async function ContactPage({
           className="absolute -top-[200px] right-[10%] w-[640px] h-[520px] animate-glow-drift"
           style={{
             background:
-              "radial-gradient(circle, rgba(83,150,255,.22), transparent 66%)",
+              "radial-gradient(circle, rgba(199,154,85,.22), transparent 66%)",
           }}
         />
         <div className="relative max-w-[1240px] mx-auto text-center">
@@ -63,7 +63,7 @@ export default async function ContactPage({
             {isVendor ? config.vendor.title : config.support.heading}
           </h1>
           <p
-            className="mt-4 mx-auto max-w-[620px] text-[16.5px] leading-[1.6] text-[#e2ecfc]/[.78] animate-rise-in"
+            className="mt-4 mx-auto max-w-[620px] text-[16.5px] leading-[1.6] text-[#f3ebdd]/[.78] animate-rise-in"
             style={{ animationDelay: "0.1s" }}
           >
             {isVendor ? config.vendor.subtitle : config.support.subheading}

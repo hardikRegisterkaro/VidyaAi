@@ -1,72 +1,65 @@
 @import "tailwindcss";
 
 /*
- * Design tokens ported 1:1 from the production vidyaaibank.com stylesheet.
- * The original ships Tailwind v3 + shadcn (HSL triplets behind `hsl(var(--x))`);
- * this project is Tailwind v4, so the same names are registered in `@theme`
- * and every utility class carried over from the original markup resolves
- * unchanged (`bg-primary`, `text-muted-foreground`, `border-border`, ...).
+ * Design tokens. Palette is derived from the DSHI VIDYAAI logo — dark brown
+ * #593b27 and gold #b18642 — and replaces the earlier navy/blue scheme
+ * throughout. The shadcn-shaped names below are kept because the header,
+ * footer, and button/badge primitives resolve against them.
  */
 @theme {
-  --color-background: hsl(0 0% 100%);
-  --color-foreground: hsl(222 47% 11%);
+  --color-background: #ffffff;
+  --color-foreground: #2e1d12;
 
-  --color-card: hsl(0 0% 100%);
-  --color-card-foreground: hsl(222 47% 11%);
+  --color-card: #ffffff;
+  --color-card-foreground: #2e1d12;
 
-  --color-popover: hsl(0 0% 100%);
-  --color-popover-foreground: hsl(222 47% 11%);
+  --color-popover: #ffffff;
+  --color-popover-foreground: #2e1d12;
 
-  --color-primary: hsl(222 72% 22%);
-  --color-primary-foreground: hsl(210 40% 98%);
+  /* Primary is the deep logo brown; used for solid dark surfaces. */
+  --color-primary: #3e2714;
+  --color-primary-foreground: #fdfbf7;
 
-  --color-secondary: hsl(214 32% 91%);
-  --color-secondary-foreground: hsl(222 47% 11%);
+  --color-secondary: #f0e9de;
+  --color-secondary-foreground: #2e1d12;
 
-  --color-muted: hsl(214 32% 96%);
-  --color-muted-foreground: hsl(215 16% 47%);
+  --color-muted: #f7f2ea;
+  --color-muted-foreground: #6f5b46;
 
-  --color-accent: hsl(213 94% 52%);
-  --color-accent-foreground: hsl(0 0% 100%);
+  /* Accent is the bronze-gold that carries actions and links. */
+  --color-accent: #8a6127;
+  --color-accent-foreground: #ffffff;
 
   --color-destructive: hsl(0 84% 60%);
-  --color-destructive-foreground: hsl(210 40% 98%);
+  --color-destructive-foreground: #fdfbf7;
 
-  --color-border: hsl(214 32% 87%);
-  --color-input: hsl(214 32% 87%);
-  --color-ring: hsl(222 72% 22%);
+  --color-border: #e8e0d5;
+  --color-input: #e8e0d5;
+  --color-ring: #8a6127;
 
-  --color-navy: hsl(222 72% 22%);
-  --color-navy-light: hsl(222 60% 30%);
-  --color-blue-accent: hsl(213 94% 52%);
-  --color-slate: hsl(215 16% 47%);
-
-  --font-sans: var(--font-inter), Inter, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", sans-serif;
-
-  /*
-   * Redesign ("Client redesign with blue style", claude.ai/design). Currently
-   * scoped to the homepage hero and category sections; the rest of the site
-   * still runs on the tokens above. Palette and display face come straight
-   * from the design file.
-   */
-  --font-display: var(--font-jakarta), "Plus Jakarta Sans", system-ui,
+  --font-sans:
+    var(--font-inter), Inter, -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
 
-  --color-brand: #2f6bf6;
-  --color-brand-strong: #1d4fd0;
-  --color-brand-light: #6ba7ff;
-  --color-ink: #0e1c33;
-  --color-ink-soft: #33507f;
-  --color-ink-muted: #5a6b85;
-  --color-hairline: #e4e9f2;
-  --color-hairline-soft: #eef2f8;
-  --color-canvas: #f7f9fc;
+  /* Display face used across every page. */
+  --font-display:
+    var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+
+  --color-brand: #8a6127;
+  --color-brand-strong: #7c5522;
+  --color-brand-light: #d4af6a;
+  --color-ink: #2e1d12;
+  --color-ink-soft: #6b4f35;
+  --color-ink-muted: #6f5b46;
+  --color-hairline: #e8e0d5;
+  --color-hairline-soft: #f2ece3;
+  --color-canvas: #faf7f2;
 
   --animate-rise-in: riseIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
   --animate-fade-in: fadeIn 0.9s ease both;
   --animate-glow-drift: glowDrift 17s ease-in-out infinite alternate;
-  --animate-glow-drift-slow: glowDrift 23s ease-in-out infinite alternate-reverse;
+  --animate-glow-drift-slow: glowDrift 23s ease-in-out infinite
+    alternate-reverse;
   --animate-blink: blink 1.9s ease-in-out infinite;
   --animate-wipe-in: wipeIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.9s both;
   --animate-nudge: nudge 2.4s ease-in-out infinite;
@@ -164,7 +157,7 @@
 
 /* Verbatim from the production stylesheet. */
 .hero-gradient {
-  background: linear-gradient(135deg, #0d214f, #1d3672 50%, #1b5398);
+  background: linear-gradient(135deg, #241408, #4a2e17 50%, #7d5423);
 }
 
 /* Scroll-reveal: sections start offset, then settle once intersected. */

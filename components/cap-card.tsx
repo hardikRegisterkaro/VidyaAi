@@ -23,7 +23,7 @@ export function CapCard({
 }) {
   return (
     <div
-      className={`group relative overflow-hidden rounded-2xl flex flex-col bg-white border border-[rgba(18,48,94,.09)] shadow-[0_22px_46px_-32px_rgba(8,30,70,.3)] transition-[transform,box-shadow,border-color] duration-[380ms] ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1.5 hover:border-[rgba(18,48,94,.16)] hover:shadow-[0_36px_70px_-34px_rgba(8,30,70,.42)] ${className ?? ""}`}
+      className={`group relative overflow-hidden rounded-2xl flex flex-col bg-white border border-[rgba(89,59,39,.09)] shadow-[0_22px_46px_-32px_rgba(46,29,18,.3)] transition-[transform,box-shadow,border-color] duration-[380ms] ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1.5 hover:border-[rgba(89,59,39,.16)] hover:shadow-[0_36px_70px_-34px_rgba(46,29,18,.42)] ${className ?? ""}`}
     >
       <span
         aria-hidden
@@ -63,7 +63,7 @@ export const CapRule = () => (
     className="relative block h-px"
     style={{
       background:
-        "linear-gradient(90deg, rgba(18,48,94,.14), rgba(18,48,94,0))",
+        "linear-gradient(90deg, rgba(89,59,39,.14), rgba(89,59,39,0))",
     }}
   />
 );
@@ -79,7 +79,7 @@ export const CapTint = ({ color }: { color: string }) => (
 
 /** Rotating accent palette for lists whose length is not known ahead of time. */
 export const capAccents = [
-  { color: "#2f6bf6", dark: "#1a48c4" },
-  { color: "#189a5b", dark: "#0d6d40" },
-  { color: "#7c5cf0", dark: "#5330cf" },
+  { color: "#8a6127", dark: "#7c5522" },
+  { color: "#6e7a46", dark: "#566034" },
+  { color: "#8a5a3c", dark: "#6b4229" },
 ];

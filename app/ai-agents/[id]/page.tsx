@@ -33,7 +33,7 @@ const Chevron = () => (
     height="13"
     viewBox="0 0 24 24"
     fill="none"
-    stroke="rgba(190,212,244,.4)"
+    stroke="rgba(223,208,187,.4)"
     strokeWidth="2"
     strokeLinecap="round"
     strokeLinejoin="round"
@@ -77,7 +77,7 @@ function StatRow({
         height="17"
         viewBox="0 0 24 24"
         fill="none"
-        stroke="#8fbcff"
+        stroke="#dcbe84"
         strokeWidth="1.9"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -86,7 +86,7 @@ function StatRow({
       >
         {icon}
       </svg>
-      <span className="flex-1 text-[11px] font-bold tracking-[.1em] text-[#c6dcfa]/[.72]">
+      <span className="flex-1 text-[11px] font-bold tracking-[.1em] text-[#e5d8c4]/[.72]">
         {label}
       </span>
       <span className="text-[15px] font-extrabold tracking-[-0.02em] whitespace-nowrap text-white">
@@ -117,7 +117,7 @@ export default async function AgentUseCasePage({ params }: Params) {
         className="relative overflow-hidden px-5 sm:px-10 pt-16 pb-14"
         style={{
           background:
-            "linear-gradient(152deg, #08204d 0%, #0d2f6b 58%, #14508f 100%)",
+            "linear-gradient(152deg, #241408 0%, #4a2e17 52%, #7d5423 100%)",
         }}
       >
         <div
@@ -137,7 +137,7 @@ export default async function AgentUseCasePage({ params }: Params) {
           className="absolute -top-[200px] right-[4%] w-[660px] h-[540px] animate-glow-drift"
           style={{
             background:
-              "radial-gradient(circle, rgba(83,150,255,.24), transparent 66%)",
+              "radial-gradient(circle, rgba(199,154,85,.24), transparent 66%)",
           }}
         />
 
@@ -145,7 +145,7 @@ export default async function AgentUseCasePage({ params }: Params) {
           <div className="flex items-center gap-4 sm:gap-[18px] flex-wrap pb-5 border-b border-white/[.12] animate-rise-in">
             <Link
               href="/ai-agents"
-              className="inline-flex items-center gap-2.5 pl-3 pr-[15px] py-2 border border-white/[.24] bg-white/[.08] text-[12.5px] font-bold text-[#e2eefe]/[.92] transition-[background,border-color,color] duration-[250ms] hover:bg-white/[.16] hover:border-white/50 hover:text-white"
+              className="inline-flex items-center gap-2.5 pl-3 pr-[15px] py-2 border border-white/[.24] bg-white/[.08] text-[12.5px] font-bold text-[#f5ede0]/[.92] transition-[background,border-color,color] duration-[250ms] hover:bg-white/[.16] hover:border-white/50 hover:text-white"
             >
               <svg
                 width="14"
@@ -170,14 +170,14 @@ export default async function AgentUseCasePage({ params }: Params) {
             >
               <Link
                 href="/"
-                className="text-[12.5px] font-semibold text-[#bed4f4]/60 hover:text-white transition-colors"
+                className="text-[12.5px] font-semibold text-[#dfd0bb]/60 hover:text-white transition-colors"
               >
                 Home
               </Link>
               <Chevron />
               <Link
                 href="/ai-agents"
-                className="text-[12.5px] font-semibold text-[#bed4f4]/60 hover:text-white transition-colors"
+                className="text-[12.5px] font-semibold text-[#dfd0bb]/60 hover:text-white transition-colors"
               >
                 AI Agents
               </Link>
@@ -200,7 +200,7 @@ export default async function AgentUseCasePage({ params }: Params) {
                     height="14"
                     viewBox="0 0 24 24"
                     fill="none"
-                    stroke="#8fbcff"
+                    stroke="#dcbe84"
                     strokeWidth="1.9"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -208,11 +208,11 @@ export default async function AgentUseCasePage({ params }: Params) {
                   >
                     <BotGlyph />
                   </svg>
-                  <span className="text-xs font-bold tracking-[.06em] uppercase text-[#e2eefe]/[.92]">
+                  <span className="text-xs font-bold tracking-[.06em] uppercase text-[#f5ede0]/[.92]">
                     {agent.category}
                   </span>
                 </span>
-                <span className="text-[11.5px] font-bold tracking-[.12em] text-[#cee2fc]/[.88]">
+                <span className="text-[11.5px] font-bold tracking-[.12em] text-[#e8dcc9]/[.88]">
                   AI AGENT USE CASE
                 </span>
               </div>
@@ -224,7 +224,7 @@ export default async function AgentUseCasePage({ params }: Params) {
                     <br />
                     <span
                       style={{
-                        background: "linear-gradient(96deg, #ffffff, #a9cdff)",
+                        background: "linear-gradient(96deg, #ffffff, #e3c994)",
                         WebkitBackgroundClip: "text",
                         backgroundClip: "text",
                         WebkitTextFillColor: "transparent",
@@ -236,7 +236,7 @@ export default async function AgentUseCasePage({ params }: Params) {
                 )}
               </h1>
 
-              <p className="mt-5 max-w-[560px] text-[16.5px] leading-[1.62] text-[#cee0fa]/[.74]">
+              <p className="mt-5 max-w-[560px] text-[16.5px] leading-[1.62] text-[#e8dcc9]/[.74]">
                 {agent.shortDescription}
               </p>
 
@@ -251,7 +251,7 @@ export default async function AgentUseCasePage({ params }: Params) {
                     height="16"
                     viewBox="0 0 24 24"
                     fill="none"
-                    stroke="#2f6bf6"
+                    stroke="#8a6127"
                     strokeWidth="2.2"
                     strokeLinecap="round"
                     strokeLinejoin="round"

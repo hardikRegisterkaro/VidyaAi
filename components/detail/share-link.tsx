@@ -25,7 +25,7 @@ export function ShareLink() {
     <button
       type="button"
       onClick={copy}
-      className="inline-flex items-center gap-2 px-[15px] py-2.5 rounded-[10px] bg-white/[.07] border border-white/[.18] text-xs font-bold text-[#e2eefe]/[.92] cursor-pointer backdrop-blur-sm transition-colors duration-[220ms] hover:bg-white/[.18]"
+      className="inline-flex items-center gap-2 px-[15px] py-2.5 rounded-[10px] bg-white/[.07] border border-white/[.18] text-xs font-bold text-[#f5ede0]/[.92] cursor-pointer backdrop-blur-sm transition-colors duration-[220ms] hover:bg-white/[.18]"
     >
       {copied ? (
         <svg

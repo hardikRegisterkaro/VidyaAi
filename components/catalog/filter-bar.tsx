@@ -5,7 +5,7 @@ import { useState } from "react";
 /** Frosted control strip that pins below the site header as results scroll. */
 export function FilterBar({ children }: { children: React.ReactNode }) {
   return (
-    <section className="sticky top-14 z-40 border-b border-[#e8edf5] bg-white/[.92] px-5 sm:px-10 py-4 backdrop-blur-md backdrop-saturate-150">
+    <section className="sticky top-[76px] z-40 border-b border-[#ede6db] bg-white/[.92] px-5 sm:px-10 py-4 backdrop-blur-md backdrop-saturate-150">
       <div className="max-w-[1240px] mx-auto flex items-center gap-3 sm:gap-4 flex-wrap">
         {children}
       </div>
@@ -28,8 +28,8 @@ export function SearchField({
     <div
       className={`flex items-center gap-2.5 flex-1 min-w-[240px] h-11 px-4 rounded-[10px] border transition-[border-color,box-shadow,background] duration-[250ms] ${
         focused
-          ? "bg-white border-brand shadow-[0_0_0_4px_rgba(47,107,246,.14)]"
-          : "bg-[#f2f5fa] border-[#e0e7f2]"
+          ? "bg-white border-brand shadow-[0_0_0_4px_rgba(160,114,47,.14)]"
+          : "bg-[#f7f2ea] border-[#e6ddd0]"
       }`}
     >
       <svg
@@ -37,7 +37,7 @@ export function SearchField({
         height="16"
         viewBox="0 0 24 24"
         fill="none"
-        stroke="#7a8ba5"
+        stroke="#79654f"
         strokeWidth="2"
         strokeLinecap="round"
         aria-hidden
@@ -52,7 +52,7 @@ export function SearchField({
         onBlur={() => setFocused(false)}
         placeholder={placeholder}
         aria-label={placeholder.replace(/\.\.\.$/, "")}
-        className="flex-1 min-w-0 border-0 outline-none bg-transparent text-ink text-sm font-medium placeholder:text-[#7a8ba5]"
+        className="flex-1 min-w-0 border-0 outline-none bg-transparent text-ink text-sm font-medium placeholder:text-[#79654f]"
       />
     </div>
   );
@@ -77,13 +77,13 @@ export function FilterPill({
       aria-pressed={active}
       className={`inline-flex items-center gap-1.5 px-[15px] py-[9px] border rounded-full text-[12.5px] font-bold cursor-pointer transition-all duration-200 ${
         active
-          ? "bg-[#12305e] text-white border-[#12305e]"
-          : "bg-white text-ink-soft border-[#dde5f0] hover:border-[#b9cdf3]"
+          ? "bg-[#3f2917] text-white border-[#3f2917]"
+          : "bg-white text-ink-soft border-[#e3d9cb] hover:border-[#c9ae85]"
       }`}
     >
       {children}
       {count !== undefined && (
-        <span className={active ? "text-white/60" : "text-[#9aabc4]"}>
+        <span className={active ? "text-white/60" : "text-[#867460]"}>
           {count}
         </span>
       )}
@@ -108,7 +108,7 @@ export function FilterSelect({
         aria-label={label}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="h-11 appearance-none rounded-[10px] border border-[#e0e7f2] bg-[#f2f5fa] pl-4 pr-9 text-[13px] font-semibold text-ink-soft outline-none transition-[border-color,box-shadow] duration-200 focus:border-brand focus:shadow-[0_0_0_4px_rgba(47,107,246,.14)]"
+        className="h-11 appearance-none rounded-[10px] border border-[#e6ddd0] bg-[#f7f2ea] pl-4 pr-9 text-[13px] font-semibold text-ink-soft outline-none transition-[border-color,box-shadow] duration-200 focus:border-brand focus:shadow-[0_0_0_4px_rgba(160,114,47,.14)]"
       >
         {options.map((option) => (
           <option key={option.value} value={option.value}>
@@ -121,7 +121,7 @@ export function FilterSelect({
         height="15"
         viewBox="0 0 24 24"
         fill="none"
-        stroke="#7a8ba5"
+        stroke="#79654f"
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -136,7 +136,7 @@ export function FilterSelect({
 
 export function ResultCount({ children }: { children: React.ReactNode }) {
   return (
-    <div className="text-[12.5px] font-semibold whitespace-nowrap text-[#7a8ba5]">
+    <div className="text-[12.5px] font-semibold whitespace-nowrap text-[#79654f]">
       {children}
     </div>
   );

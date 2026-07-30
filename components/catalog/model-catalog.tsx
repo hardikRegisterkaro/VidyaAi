@@ -22,8 +22,8 @@ const PAGE_SIZE = 9;
 
 /** Licence is the primary axis on these pages, so it drives the card accent. */
 const licenseColors: Record<LicenseType, { color: string; tint: string }> = {
-  "open-source": { color: "#189a5b", tint: "#e7f6ee" },
-  proprietary: { color: "#7c5cf0", tint: "#f0ecfd" },
+  "open-source": { color: "#6e7a46", tint: "#eef0e0" },
+  proprietary: { color: "#8a5a3c", tint: "#f3e7dc" },
 };
 
 const licenseLabel: Record<LicenseType, string> = {

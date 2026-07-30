@@ -100,7 +100,7 @@ export async function POST(request: Request) {
 ${rows
   .map(
     ([k, v]) =>
-      `<tr><td style="border:1px solid #e4e9f2;background:#f7f9fc;font-weight:700">${escapeHtml(k)}</td><td style="border:1px solid #e4e9f2">${escapeHtml(v).replace(/\n/g, "<br>")}</td></tr>`,
+      `<tr><td style="border:1px solid #e8e0d5;background:#faf7f2;font-weight:700">${escapeHtml(k)}</td><td style="border:1px solid #e8e0d5">${escapeHtml(v).replace(/\n/g, "<br>")}</td></tr>`,
   )
   .join("\n")}
 </table>`;

@@ -106,10 +106,10 @@ export function Hero({
       id="top"
       // Just under a full viewport: enough to own the screen, while letting the
       // next section peek in as a scroll cue rather than leaving dead air.
-      className="font-display relative min-h-[620px] lg:min-h-[calc(90vh-3.5rem)] flex flex-col px-5 sm:px-10 pt-14"
+      className="font-display relative min-h-[620px] lg:min-h-[calc(90vh-4.75rem)] flex flex-col px-5 sm:px-10 pt-14"
       style={{
         background:
-          "linear-gradient(152deg, #08204d 0%, #0d2f6b 52%, #14508f 100%)",
+          "linear-gradient(152deg, #241408 0%, #4a2e17 52%, #7d5423 100%)",
       }}
     >
       {/*
@@ -121,14 +121,14 @@ export function Hero({
           className="absolute -top-[180px] left-[8%] w-[720px] h-[620px] blur-[10px] animate-glow-drift"
           style={{
             background:
-              "radial-gradient(circle, rgba(83,150,255,.22), transparent 66%)",
+              "radial-gradient(circle, rgba(199,154,85,.22), transparent 66%)",
           }}
         />
         <div
           className="absolute -bottom-[240px] -right-[60px] w-[660px] h-[560px] animate-glow-drift-slow"
           style={{
             background:
-              "radial-gradient(circle, rgba(43,232,255,.1), transparent 68%)",
+              "radial-gradient(circle, rgba(230,200,120,.1), transparent 68%)",
           }}
         />
       </InteractiveGrid>
@@ -137,7 +137,7 @@ export function Hero({
       <div className="relative z-10 max-w-[1240px] w-full mx-auto flex-1 flex flex-col">
         <div className="flex-1 flex flex-col items-center justify-center text-center pt-6 pb-11">
           <div className="inline-flex items-center gap-2.5 pl-3 pr-3.5 py-1.5 rounded-full bg-white/[.07] border border-white/[.14] backdrop-blur-sm animate-rise-in">
-            <span className="w-[6px] h-[6px] rounded-full bg-[#57a0ff] animate-blink" />
+            <span className="w-[6px] h-[6px] rounded-full bg-[#cba05c] animate-blink" />
             <span className="text-[11.5px] font-semibold tracking-[.06em] uppercase whitespace-nowrap text-white/75">
               The Enterprise AI Marketplace
             </span>
@@ -174,14 +174,14 @@ export function Hero({
                 className="absolute left-0 right-0 -bottom-[.02em] h-[3px] rounded-full origin-center animate-wipe-in"
                 style={{
                   background:
-                    "linear-gradient(90deg, rgba(107,167,255,0), #6ba7ff, rgba(107,167,255,0))",
+                    "linear-gradient(90deg, rgba(212,175,106,0), #d4af6a, rgba(212,175,106,0))",
                 }}
               />
             </span>
           </h1>
 
           <p
-            className="mt-6 max-w-[520px] text-[15.5px] sm:text-base leading-[1.65] text-[#dce8fb]/70 animate-rise-in"
+            className="mt-6 max-w-[520px] text-[15.5px] sm:text-base leading-[1.65] text-[#eee3d2]/70 animate-rise-in"
             style={{ animationDelay: "0.5s" }}
           >
             The definitive marketplace for enterprise AI — agents, foundation
@@ -204,7 +204,7 @@ export function Hero({
               }}
               className={`flex items-center gap-3 pl-[18px] pr-1.5 py-1.5 rounded-[14px] border backdrop-blur-sm transition-[background,border-color,box-shadow] duration-300 ${
                 focused
-                  ? "bg-white/[.13] border-[rgba(160,200,255,.55)] shadow-[0_0_0_4px_rgba(90,150,255,.14)]"
+                  ? "bg-white/[.13] border-[rgba(221,193,150,.55)] shadow-[0_0_0_4px_rgba(199,154,85,.14)]"
                   : "bg-white/[.07] border-white/[.16]"
               }`}
             >
@@ -240,8 +240,8 @@ export function Hero({
             </form>
 
             {showSuggest && (
-              <div className="absolute top-[calc(100%+10px)] left-0 right-0 z-20 p-2 rounded-xl bg-white border border-[#e4e9f2] shadow-[0_24px_60px_-18px_rgba(4,20,50,.5)] animate-rise-in">
-                <div className="px-3 pt-2 pb-2.5 text-[10.5px] font-bold tracking-[.12em] text-[#93a3bb]">
+              <div className="absolute top-[calc(100%+10px)] left-0 right-0 z-20 p-2 rounded-xl bg-white border border-[#e8e0d5] shadow-[0_24px_60px_-18px_rgba(30,19,11,.5)] animate-rise-in">
+                <div className="px-3 pt-2 pb-2.5 text-[10.5px] font-bold tracking-[.12em] text-[#7d6a55]">
                   {trimmed ? "MATCHING LISTINGS" : "BROWSE BY CATEGORY"}
                 </div>
                 <div className="flex flex-col">
@@ -250,12 +250,12 @@ export function Hero({
                       key={row.href}
                       type="button"
                       onMouseDown={() => router.push(row.href)}
-                      className="flex items-center justify-between gap-3 px-3 py-[11px] rounded-lg text-left cursor-pointer transition-colors duration-150 hover:bg-[#f1f5fd]"
+                      className="flex items-center justify-between gap-3 px-3 py-[11px] rounded-lg text-left cursor-pointer transition-colors duration-150 hover:bg-[#f7f1e8]"
                     >
                       <span className="text-sm font-semibold text-ink">
                         {row.label}
                       </span>
-                      <span className="text-[11px] font-bold tracking-[.06em] text-[#93a3bb]">
+                      <span className="text-[11px] font-bold tracking-[.06em] text-[#7d6a55]">
                         {row.meta}
                       </span>
                     </button>
@@ -276,7 +276,7 @@ export function Hero({
                   height="14"
                   viewBox="0 0 24 24"
                   fill="none"
-                  stroke="#6ba7ff"
+                  stroke="#d4af6a"
                   strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -285,7 +285,7 @@ export function Hero({
                 >
                   {signal.path}
                 </svg>
-                <span className="text-[12.5px] font-medium text-[#d6e5fa]/70">
+                <span className="text-[12.5px] font-medium text-[#eadfcd]/70">
                   {signal.label}
                 </span>
               </div>
@@ -294,7 +294,7 @@ export function Hero({
         </div>
 
         <div
-          className="grid grid-cols-2 md:grid-cols-[repeat(4,1fr)_auto] items-stretch border-t border-white/[.1] animate-fade-in"
+          className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-[repeat(4,1fr)_auto] items-stretch border-t border-white/[.1] animate-fade-in"
           style={{ animationDelay: "0.92s" }}
         >
           {statCells.map((cell, index) => (
@@ -311,7 +311,7 @@ export function Hero({
                   cell.accent ? "text-brand-light" : "text-white"
                 }`}
               />
-              <div className="text-[12px] font-medium sm:whitespace-nowrap text-[#cedef8]/55">
+              <div className="text-[12px] font-medium sm:whitespace-nowrap text-[#e7dac6]/55">
                 {cell.label}
               </div>
             </div>
@@ -320,7 +320,7 @@ export function Hero({
           <button
             type="button"
             onClick={scrollToCategories}
-            className="hidden md:flex items-center gap-2.5 pl-7 pr-1 py-6 border-l border-white/[.08] text-[#d6e5fa]/45 text-[10.5px] font-semibold tracking-[.16em] whitespace-nowrap cursor-pointer transition-colors duration-[250ms] hover:text-white"
+            className="hidden lg:flex items-center gap-2.5 pl-7 pr-1 py-6 border-l border-white/[.08] text-[#eadfcd]/45 text-[10.5px] font-semibold tracking-[.16em] whitespace-nowrap cursor-pointer transition-colors duration-[250ms] hover:text-white"
           >
             SCROLL
             <span className="grid place-items-center w-[28px] h-[28px] rounded-full border border-white/[.18] animate-nudge">

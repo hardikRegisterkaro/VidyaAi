@@ -34,7 +34,7 @@ const darkGrid =
   "linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px)";
 
 const lightGrid =
-  "linear-gradient(rgba(18,48,94,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(18,48,94,.045) 1px, transparent 1px)";
+  "linear-gradient(rgba(89,59,39,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(89,59,39,.045) 1px, transparent 1px)";
 
 const Chevron = () => (
   <svg
@@ -42,7 +42,7 @@ const Chevron = () => (
     height="13"
     viewBox="0 0 24 24"
     fill="none"
-    stroke="rgba(190,212,244,.4)"
+    stroke="rgba(223,208,187,.4)"
     strokeWidth="2"
     strokeLinecap="round"
     strokeLinejoin="round"
@@ -133,7 +133,7 @@ export default async function VendorSolutionPage({ params }: Params) {
         className="relative overflow-hidden px-5 sm:px-10 pt-16 pb-20"
         style={{
           background:
-            "linear-gradient(158deg, #061a40 0%, #0b2a60 46%, #114884 78%, #16589b 100%)",
+            "linear-gradient(158deg, #1f1207 0%, #3a2312 46%, #6a4520 78%, #8a5c28 100%)",
         }}
       >
         <div
@@ -153,7 +153,7 @@ export default async function VendorSolutionPage({ params }: Params) {
           className="absolute -top-[200px] right-[4%] w-[660px] h-[540px] animate-glow-drift"
           style={{
             background:
-              "radial-gradient(circle, rgba(83,150,255,.24), transparent 66%)",
+              "radial-gradient(circle, rgba(199,154,85,.24), transparent 66%)",
           }}
         />
 
@@ -162,7 +162,7 @@ export default async function VendorSolutionPage({ params }: Params) {
             <div className="flex items-center gap-4 flex-wrap">
               <Link
                 href={`/ai-agents/${id}`}
-                className="inline-flex items-center gap-2.5 pl-3 pr-[15px] py-2 border border-white/[.24] bg-white/[.08] text-[12.5px] font-bold text-[#e2eefe]/[.92] transition-[background,border-color,color] duration-[250ms] hover:bg-white/[.16] hover:border-white/50 hover:text-white"
+                className="inline-flex items-center gap-2.5 pl-3 pr-[15px] py-2 border border-white/[.24] bg-white/[.08] text-[12.5px] font-bold text-[#f5ede0]/[.92] transition-[background,border-color,color] duration-[250ms] hover:bg-white/[.16] hover:border-white/50 hover:text-white"
               >
                 <svg
                   width="14"
@@ -186,14 +186,14 @@ export default async function VendorSolutionPage({ params }: Params) {
               >
                 <Link
                   href="/ai-agents"
-                  className="text-[12.5px] font-semibold text-[#bed4f4]/60 hover:text-white transition-colors"
+                  className="text-[12.5px] font-semibold text-[#dfd0bb]/60 hover:text-white transition-colors"
                 >
                   AI Agents
                 </Link>
                 <Chevron />
                 <Link
                   href={`/ai-agents/${id}`}
-                  className="text-[12.5px] font-semibold text-[#bed4f4]/60 hover:text-white transition-colors"
+                  className="text-[12.5px] font-semibold text-[#dfd0bb]/60 hover:text-white transition-colors"
                 >
                   {parent.agentName}
                 </Link>
@@ -212,12 +212,12 @@ export default async function VendorSolutionPage({ params }: Params) {
             style={{ animationDelay: "0.1s" }}
           >
             <div className="flex items-center gap-6 flex-wrap">
-              <span className="relative grid place-items-center shrink-0 w-[92px] h-[92px] rounded-[20px] bg-linear-to-br from-white/20 to-white/5 border border-white/30 shadow-[inset_0_1px_0_rgba(255,255,255,.4),0_26px_50px_-22px_rgba(4,16,44,.9)] backdrop-blur-sm">
+              <span className="relative grid place-items-center shrink-0 w-[92px] h-[92px] rounded-[20px] bg-linear-to-br from-white/20 to-white/5 border border-white/30 shadow-[inset_0_1px_0_rgba(255,255,255,.4),0_26px_50px_-22px_rgba(28,17,10,.9)] backdrop-blur-sm">
                 <span
                   aria-hidden
                   className="absolute inset-[5px] rounded-[15px] shadow-[inset_0_1px_0_rgba(255,255,255,.35)]"
                   style={{
-                    background: "linear-gradient(150deg, #5b9bff, #1a48c4)",
+                    background: "linear-gradient(150deg, #c79a55, #7c5522)",
                   }}
                 />
                 <span className="relative text-[29px] font-extrabold tracking-[-0.03em] text-white">
@@ -235,7 +235,7 @@ export default async function VendorSolutionPage({ params }: Params) {
                       <span
                         style={{
                           background:
-                            "linear-gradient(96deg, #ffffff, #a9cdff)",
+                            "linear-gradient(96deg, #ffffff, #e3c994)",
                           WebkitBackgroundClip: "text",
                           backgroundClip: "text",
                           WebkitTextFillColor: "transparent",
@@ -247,22 +247,22 @@ export default async function VendorSolutionPage({ params }: Params) {
                   )}
                 </h1>
                 <span className="mt-4 inline-flex items-center gap-2.5 pl-3 pr-[15px] py-[7px] rounded-full bg-white/[.09] border border-white/20 backdrop-blur-sm">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#7fb2ff] animate-blink" />
-                  <span className="text-xs font-bold tracking-[.1em] text-[#e2eefe]/[.92]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#d9b678] animate-blink" />
+                  <span className="text-xs font-bold tracking-[.1em] text-[#f5ede0]/[.92]">
                     {parent.agentName} · {parent.categoryName}
                   </span>
                 </span>
               </div>
             </div>
 
-            <p className="mt-8 max-w-[830px] text-[20px] sm:text-[24px] lg:text-[27px] leading-[1.38] tracking-[-0.026em] font-semibold text-[#e9f2ff]/95">
+            <p className="mt-8 max-w-[830px] text-[20px] sm:text-[24px] lg:text-[27px] leading-[1.38] tracking-[-0.026em] font-semibold text-[#f7f0e4]/95">
               {solution.shortDescription}
             </p>
 
             <div className="mt-7 flex items-center gap-3 flex-wrap">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2.5 px-[26px] py-[15px] rounded-[10px] bg-brand text-white text-[14.5px] font-bold shadow-[0_20px_40px_-16px_rgba(47,107,246,.85)] transition-[background,transform] duration-200 hover:bg-[#5b9bff] hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2.5 px-[26px] py-[15px] rounded-[10px] bg-brand text-white text-[14.5px] font-bold shadow-[0_20px_40px_-16px_rgba(160,114,47,.85)] transition-[background,transform] duration-200 hover:bg-[#c79a55] hover:-translate-y-0.5"
               >
                 Request Demo
                 <svg
@@ -285,7 +285,7 @@ export default async function VendorSolutionPage({ params }: Params) {
                   href={solution.website}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2.5 px-6 py-[15px] rounded-[10px] bg-white/[.08] border border-white/[.22] text-[14.5px] font-bold text-[#e9f2ff]/[.94] backdrop-blur-sm transition-[background,transform] duration-200 hover:bg-white/[.18] hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-2.5 px-6 py-[15px] rounded-[10px] bg-white/[.08] border border-white/[.22] text-[14.5px] font-bold text-[#f7f0e4]/[.94] backdrop-blur-sm transition-[background,transform] duration-200 hover:bg-white/[.18] hover:-translate-y-0.5"
                 >
                   Visit Website
                   <svg
@@ -332,7 +332,7 @@ export default async function VendorSolutionPage({ params }: Params) {
               className="absolute -top-[160px] left-1/2 -translate-x-1/2 w-[980px] h-[500px]"
               style={{
                 background:
-                  "radial-gradient(ellipse, rgba(47,107,246,.15), transparent 68%)",
+                  "radial-gradient(ellipse, rgba(160,114,47,.15), transparent 68%)",
               }}
             />
           </div>
@@ -367,7 +367,7 @@ export default async function VendorSolutionPage({ params }: Params) {
                       <span className="relative mt-6 block">
                         <CapRule />
                       </span>
-                      <p className="relative mt-4 text-[15px] leading-[1.74] text-[#48597a]">
+                      <p className="relative mt-4 text-[15px] leading-[1.74] text-[#6e5a44]">
                         {text}
                       </p>
                     </CapCard>
@@ -376,11 +376,11 @@ export default async function VendorSolutionPage({ params }: Params) {
               </div>
             ) : (
               /* One or two paragraphs read better as prose than as lone cards. */
-              <div className="mt-7 max-w-[900px] rounded-2xl bg-white border border-[rgba(18,48,94,.09)] shadow-[0_22px_46px_-32px_rgba(8,30,70,.3)] px-8 py-9 flex flex-col gap-4">
+              <div className="mt-7 max-w-[900px] rounded-2xl bg-white border border-[rgba(89,59,39,.09)] shadow-[0_22px_46px_-32px_rgba(46,29,18,.3)] px-8 py-9 flex flex-col gap-4">
                 {capabilities.map((text, index) => (
                   <p
                     key={index}
-                    className="text-[15.5px] leading-[1.8] text-[#47597a]"
+                    className="text-[15.5px] leading-[1.8] text-[#6e5a44]"
                   >
                     {text}
                   </p>
@@ -392,7 +392,7 @@ export default async function VendorSolutionPage({ params }: Params) {
       )}
 
       {/* -------------------------------------------------------- services */}
-      <section className="relative overflow-hidden bg-white px-5 sm:px-10 pt-[78px] pb-[92px] border-t border-[#e8edf5]">
+      <section className="relative overflow-hidden bg-white px-5 sm:px-10 pt-[78px] pb-[92px] border-t border-[#ede6db]">
         <div
           aria-hidden
           className="absolute inset-0"
@@ -451,7 +451,7 @@ export default async function VendorSolutionPage({ params }: Params) {
                     <span className="relative mt-4 block">
                       <CapRule />
                     </span>
-                    <p className="relative mt-4 text-[15px] leading-[1.74] text-[#48597a]">
+                    <p className="relative mt-4 text-[15px] leading-[1.74] text-[#6e5a44]">
                       {card.body}
                     </p>
                   </CapCard>

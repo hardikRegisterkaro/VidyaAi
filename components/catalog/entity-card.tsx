@@ -41,7 +41,7 @@ export function EntityCard({
       href={href}
       {...tiltHandlers<HTMLAnchorElement>()}
       style={{ "--cc": color, "--cc-tint": tint } as CSSProperties}
-      className="group relative overflow-hidden flex flex-col min-h-[288px] p-[26px] bg-white border border-[#e4e9f2] transition-[border-color,box-shadow,transform] duration-300 ease-out hover:border-[#c3d4f5] hover:shadow-[0_28px_54px_-26px_rgba(11,32,72,.34)] hover:z-[2]"
+      className="group relative overflow-hidden flex flex-col min-h-[288px] p-[26px] bg-white border border-[#e8e0d5] transition-[border-color,box-shadow,transform] duration-300 ease-out hover:border-[#d5bf9b] hover:shadow-[0_28px_54px_-26px_rgba(52,33,20,.34)] hover:z-[2]"
     >
       <span
         aria-hidden
@@ -52,12 +52,15 @@ export function EntityCard({
         <div className="grid place-items-center w-[50px] h-[50px] shrink-0 bg-[var(--cc-tint)] text-[var(--cc)] transition-colors duration-300 group-hover:bg-[var(--cc)] group-hover:text-white">
           {tile}
         </div>
-        <span className="text-[46px] leading-[.9] font-extrabold tracking-[-0.05em] text-[#edf1f8] transition-[color,opacity] duration-300 group-hover:text-[var(--cc)] group-hover:opacity-[.24]">
+        <span
+          aria-hidden
+          className="text-[46px] leading-[.9] font-extrabold tracking-[-0.05em] text-[#f0e9de] transition-[color,opacity] duration-300 group-hover:text-[var(--cc)] group-hover:opacity-[.24]"
+        >
           {rank}
         </span>
       </div>
 
-      <div className="mt-5 text-[11px] font-extrabold tracking-[.12em] text-[#7a8ba5] truncate">
+      <div className="mt-5 text-[11px] font-extrabold tracking-[.12em] text-[#79654f] truncate">
         {label}
       </div>
       <h3 className="mt-2 text-[19px] font-bold tracking-[-0.02em] text-ink line-clamp-2">
@@ -73,7 +76,7 @@ export function EntityCard({
             {chips.map((chip) => (
               <span
                 key={chip}
-                className="px-2 py-0.5 rounded-md border border-[#e4e9f2] bg-[#f7f9fc] text-[11px] font-semibold text-ink-soft"
+                className="px-2 py-0.5 rounded-md border border-[#e8e0d5] bg-[#faf7f2] text-[11px] font-semibold text-ink-soft"
               >
                 {chip}
               </span>
@@ -86,7 +89,7 @@ export function EntityCard({
         <span className="text-[11.5px] font-bold tracking-[.02em] text-ink-soft truncate">
           {footerLeft}
         </span>
-        <span className="grid place-items-center shrink-0 w-[34px] h-[34px] bg-white text-brand border border-[#dde5f0] transition-colors duration-300 group-hover:bg-[var(--cc)] group-hover:border-[var(--cc)] group-hover:text-white">
+        <span className="grid place-items-center shrink-0 w-[34px] h-[34px] bg-white text-brand border border-[#e3d9cb] transition-colors duration-300 group-hover:bg-[var(--cc)] group-hover:border-[var(--cc)] group-hover:text-white">
           <svg
             width="16"
             height="16"
@@ -119,7 +122,7 @@ export function EmptyState({
   onReset: () => void;
 }) {
   return (
-    <div className="max-w-[560px] mx-auto mt-2 p-[38px] border border-dashed border-[#cfdaea] bg-[#fbfcfe] text-center">
+    <div className="max-w-[560px] mx-auto mt-2 p-[38px] border border-dashed border-[#dccfbc] bg-[#fdfbf7] text-center">
       <h3 className="text-[17px] font-bold tracking-[-0.01em] text-ink">
         {title}
       </h3>

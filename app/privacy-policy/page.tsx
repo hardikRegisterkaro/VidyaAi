@@ -20,7 +20,7 @@ const darkGrid =
   "linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px)";
 
 const lightGrid =
-  "linear-gradient(rgba(18,48,94,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(18,48,94,.045) 1px, transparent 1px)";
+  "linear-gradient(rgba(89,59,39,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(89,59,39,.045) 1px, transparent 1px)";
 
 type Block =
   | { kind: "p"; text: string }
@@ -227,7 +227,7 @@ export default function PrivacyPolicyPage() {
         className="relative overflow-hidden px-5 sm:px-10 pt-16 pb-[88px]"
         style={{
           background:
-            "linear-gradient(158deg, #061a40 0%, #0b2a60 46%, #114884 78%, #16589b 100%)",
+            "linear-gradient(158deg, #1f1207 0%, #3a2312 46%, #6a4520 78%, #8a5c28 100%)",
         }}
       >
         <div
@@ -247,7 +247,7 @@ export default function PrivacyPolicyPage() {
           className="absolute -top-[200px] right-[4%] w-[660px] h-[540px] animate-glow-drift"
           style={{
             background:
-              "radial-gradient(circle, rgba(83,150,255,.22), transparent 66%)",
+              "radial-gradient(circle, rgba(199,154,85,.22), transparent 66%)",
           }}
         />
 
@@ -259,7 +259,7 @@ export default function PrivacyPolicyPage() {
             >
               <Link
                 href="/"
-                className="text-[12.5px] font-semibold text-[#c6dcfa]/[.66] hover:text-white transition-colors"
+                className="text-[12.5px] font-semibold text-[#e5d8c4]/[.66] hover:text-white transition-colors"
               >
                 Home
               </Link>
@@ -268,7 +268,7 @@ export default function PrivacyPolicyPage() {
                 height="13"
                 viewBox="0 0 24 24"
                 fill="none"
-                stroke="rgba(190,212,244,.4)"
+                stroke="rgba(223,208,187,.4)"
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -276,7 +276,7 @@ export default function PrivacyPolicyPage() {
               >
                 <path d="m9 18 6-6-6-6" />
               </svg>
-              <span className="text-[12.5px] font-semibold text-[#c6dcfa]/[.66]">
+              <span className="text-[12.5px] font-semibold text-[#e5d8c4]/[.66]">
                 Legal
               </span>
               <svg
@@ -284,7 +284,7 @@ export default function PrivacyPolicyPage() {
                 height="13"
                 viewBox="0 0 24 24"
                 fill="none"
-                stroke="rgba(190,212,244,.4)"
+                stroke="rgba(223,208,187,.4)"
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -306,20 +306,20 @@ export default function PrivacyPolicyPage() {
           >
             <div>
               <span className="inline-flex items-center gap-2.5 pl-3 pr-[15px] py-[7px] rounded-full bg-white/[.09] border border-white/20 backdrop-blur-sm">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#7fb2ff] animate-blink" />
-                <span className="text-[11.5px] font-extrabold tracking-[.14em] text-[#e2eefe]/[.92]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#d9b678] animate-blink" />
+                <span className="text-[11.5px] font-extrabold tracking-[.14em] text-[#f5ede0]/[.92]">
                   LEGAL
                 </span>
               </span>
 
               <h1
                 className="mt-[22px] text-[34px] sm:text-[46px] lg:text-[54px] leading-[.99] tracking-[-0.045em] font-bold text-white"
-                style={{ textShadow: "0 6px 30px rgba(4,16,44,.45)" }}
+                style={{ textShadow: "0 6px 30px rgba(28,17,10,.45)" }}
               >
                 Privacy{" "}
                 <span
                   style={{
-                    background: "linear-gradient(96deg, #ffffff, #a9cdff)",
+                    background: "linear-gradient(96deg, #ffffff, #e3c994)",
                     WebkitBackgroundClip: "text",
                     backgroundClip: "text",
                     WebkitTextFillColor: "transparent",
@@ -329,7 +329,7 @@ export default function PrivacyPolicyPage() {
                 </span>
               </h1>
 
-              <p className="mt-6 max-w-[640px] text-[17px] sm:text-[18.5px] leading-[1.62] text-[#d6e7ff]/[.84]">
+              <p className="mt-6 max-w-[640px] text-[17px] sm:text-[18.5px] leading-[1.62] text-[#ede1cc]/[.84]">
                 How Vidya AI Bank collects, uses, and protects information when
                 you browse the catalog, request a demo, or list a solution as a
                 vendor.
@@ -338,7 +338,7 @@ export default function PrivacyPolicyPage() {
 
             <div className="flex flex-col gap-px bg-white/[.12] border border-white/[.16] rounded-[14px] overflow-hidden backdrop-blur-md">
               <div className="px-6 py-5 bg-white/[.06]">
-                <div className="text-[11px] font-extrabold tracking-[.14em] text-[#7fb2ff]">
+                <div className="text-[11px] font-extrabold tracking-[.14em] text-[#d9b678]">
                   LAST UPDATED
                 </div>
                 <div className="mt-2 text-[15px] font-semibold text-white">
@@ -346,7 +346,7 @@ export default function PrivacyPolicyPage() {
                 </div>
               </div>
               <div className="px-6 py-5 bg-white/[.06]">
-                <div className="text-[11px] font-extrabold tracking-[.14em] text-[#7fb2ff]">
+                <div className="text-[11px] font-extrabold tracking-[.14em] text-[#d9b678]">
                   APPLIES TO
                 </div>
                 <div className="mt-2 text-[15px] font-semibold text-white">
@@ -354,12 +354,12 @@ export default function PrivacyPolicyPage() {
                 </div>
               </div>
               <div className="px-6 py-5 bg-white/[.06]">
-                <div className="text-[11px] font-extrabold tracking-[.14em] text-[#7fb2ff]">
+                <div className="text-[11px] font-extrabold tracking-[.14em] text-[#d9b678]">
                   PRIVACY CONTACT
                 </div>
                 <a
                   href={`mailto:${email}`}
-                  className="mt-2 inline-block text-[15px] font-semibold text-white hover:text-[#a9cdff] transition-colors break-all"
+                  className="mt-2 inline-block text-[15px] font-semibold text-white hover:text-[#e3c994] transition-colors break-all"
                 >
                   {email}
                 </a>
@@ -390,7 +390,7 @@ export default function PrivacyPolicyPage() {
             className="absolute -top-[140px] left-1/2 -translate-x-1/2 w-[960px] h-[480px]"
             style={{
               background:
-                "radial-gradient(ellipse, rgba(47,107,246,.13), transparent 68%)",
+                "radial-gradient(ellipse, rgba(160,114,47,.13), transparent 68%)",
             }}
           />
         </div>
@@ -401,13 +401,13 @@ export default function PrivacyPolicyPage() {
           <div className="flex flex-col gap-5">
             {/* Summary card overlaps the hero, as in the design. */}
             <Reveal>
-              <div className="-mt-11 rounded-2xl bg-white/[.96] border border-[rgba(18,48,94,.1)] shadow-[0_44px_88px_-44px_rgba(8,30,70,.45)] overflow-hidden">
-                <div className="flex items-center gap-3.5 px-6 sm:px-[34px] py-[22px] border-b border-hairline-soft bg-[#fbfcfe]">
+              <div className="-mt-11 rounded-2xl bg-white/[.96] border border-[rgba(89,59,39,.1)] shadow-[0_44px_88px_-44px_rgba(46,29,18,.45)] overflow-hidden">
+                <div className="flex items-center gap-3.5 px-6 sm:px-[34px] py-[22px] border-b border-hairline-soft bg-[#fdfbf7]">
                   <span
                     className="grid place-items-center w-10 h-10 rounded-[11px]"
                     style={{
-                      background: "linear-gradient(150deg, #2f6bf6, #1a48c4)",
-                      boxShadow: "0 12px 24px -12px #2f6bf6",
+                      background: "linear-gradient(150deg, #8a6127, #7c5522)",
+                      boxShadow: "0 12px 24px -12px #8a6127",
                     }}
                   >
                     <svg
@@ -428,7 +428,7 @@ export default function PrivacyPolicyPage() {
                     <div className="text-[11px] font-extrabold tracking-[.14em] text-brand">
                       SUMMARY
                     </div>
-                    <div className="mt-1 text-[15px] font-bold tracking-[-0.02em] text-[#0c1a30]">
+                    <div className="mt-1 text-[15px] font-bold tracking-[-0.02em] text-[#2e1d12]">
                       The short version
                     </div>
                   </div>
@@ -436,10 +436,10 @@ export default function PrivacyPolicyPage() {
                 <div className="px-6 sm:px-[34px] pt-[30px] pb-[34px] grid grid-cols-1 md:grid-cols-3 gap-[22px]">
                   {summary.map((item) => (
                     <div key={item.title}>
-                      <div className="text-[14.5px] font-bold text-[#12305e]">
+                      <div className="text-[14.5px] font-bold text-[#3f2917]">
                         {item.title}
                       </div>
-                      <p className="mt-2 text-[14.5px] leading-[1.72] text-[#47597a]">
+                      <p className="mt-2 text-[14.5px] leading-[1.72] text-[#6e5a44]">
                         {item.body}
                       </p>
                     </div>
@@ -452,24 +452,24 @@ export default function PrivacyPolicyPage() {
               <section
                 key={section.id}
                 id={section.id}
-                className="group relative overflow-hidden rounded-2xl px-6 sm:px-[34px] pt-[34px] pb-9 bg-white border border-[rgba(18,48,94,.09)] shadow-[0_22px_46px_-32px_rgba(8,30,70,.3)] transition-[border-color,box-shadow] duration-300 hover:border-[#c3d4f5] scroll-mt-24"
+                className="group relative overflow-hidden rounded-2xl px-6 sm:px-[34px] pt-[34px] pb-9 bg-white border border-[rgba(89,59,39,.09)] shadow-[0_22px_46px_-32px_rgba(46,29,18,.3)] transition-[border-color,box-shadow] duration-300 hover:border-[#d5bf9b] scroll-mt-24"
               >
                 <span
                   aria-hidden
                   className="absolute top-0 left-0 right-0 h-[3px] origin-left scale-x-0 transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-x-100"
                   style={{
-                    background: "linear-gradient(90deg, #2f6bf6, #7cb0ff)",
+                    background: "linear-gradient(90deg, #8a6127, #d7b372)",
                   }}
                 />
 
                 <div className="flex items-center gap-3">
-                  <span className="text-[11.5px] font-extrabold tracking-[.14em] text-[#93a4bf]">
+                  <span className="text-[11.5px] font-extrabold tracking-[.14em] text-[#7d6a55]">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <span className="flex-1 h-px bg-[rgba(18,48,94,.1)]" />
+                  <span className="flex-1 h-px bg-[rgba(89,59,39,.1)]" />
                 </div>
 
-                <h2 className="mt-3.5 text-[22px] sm:text-[25px] leading-[1.16] tracking-[-0.03em] font-extrabold text-[#0c1a30]">
+                <h2 className="mt-3.5 text-[22px] sm:text-[25px] leading-[1.16] tracking-[-0.03em] font-extrabold text-[#2e1d12]">
                   {section.title}
                 </h2>
 
@@ -478,7 +478,7 @@ export default function PrivacyPolicyPage() {
                     return (
                       <p
                         key={i}
-                        className="mt-3.5 text-base leading-[1.8] text-[#47597a]"
+                        className="mt-3.5 text-base leading-[1.8] text-[#6e5a44]"
                       >
                         {block.text}
                       </p>
@@ -494,9 +494,9 @@ export default function PrivacyPolicyPage() {
                               aria-hidden
                               className="mt-2.5 w-1.5 h-1.5 rounded-full bg-brand shrink-0"
                             />
-                            <span className="text-base leading-[1.8] text-[#47597a]">
+                            <span className="text-base leading-[1.8] text-[#6e5a44]">
                               {item.lead && (
-                                <strong className="font-bold text-[#12305e]">
+                                <strong className="font-bold text-[#3f2917]">
                                   {item.lead}{" "}
                                 </strong>
                               )}
@@ -517,7 +517,7 @@ export default function PrivacyPolicyPage() {
                             height="17"
                             viewBox="0 0 24 24"
                             fill="none"
-                            stroke="#189a5b"
+                            stroke="#6e7a46"
                             strokeWidth="2.4"
                             strokeLinecap="round"
                             strokeLinejoin="round"
@@ -526,7 +526,7 @@ export default function PrivacyPolicyPage() {
                           >
                             <path d="M20 6 9 17l-5-5" />
                           </svg>
-                          <span className="text-base leading-[1.8] text-[#47597a]">
+                          <span className="text-base leading-[1.8] text-[#6e5a44]">
                             {text}
                           </span>
                         </li>
@@ -545,7 +545,7 @@ export default function PrivacyPolicyPage() {
                     </a>
                     <Link
                       href="/contact"
-                      className="inline-flex items-center px-5 py-3 rounded-[10px] bg-white border border-[#dde5f0] text-[13.5px] font-bold text-ink-soft transition-colors duration-200 hover:border-[#b9cdf3]"
+                      className="inline-flex items-center px-5 py-3 rounded-[10px] bg-white border border-[#e3d9cb] text-[13.5px] font-bold text-ink-soft transition-colors duration-200 hover:border-[#c9ae85]"
                     >
                       Contact form
                     </Link>
@@ -554,7 +554,7 @@ export default function PrivacyPolicyPage() {
               </section>
             ))}
 
-            <p className="mt-1 text-[13px] leading-[1.7] text-[#7a8ba5]">
+            <p className="mt-1 text-[13px] leading-[1.7] text-[#79654f]">
               This policy is provided for general information and is not legal
               advice. Vidya AI Bank is an AI solutions marketplace and not a
               financial institution.

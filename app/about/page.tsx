@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 const lightGrid = (alpha: number) =>
-  `linear-gradient(rgba(18,48,94,${alpha}) 1px, transparent 1px), linear-gradient(90deg, rgba(18,48,94,${alpha}) 1px, transparent 1px)`;
+  `linear-gradient(rgba(89,59,39,${alpha}) 1px, transparent 1px), linear-gradient(90deg, rgba(89,59,39,${alpha}) 1px, transparent 1px)`;
 
 const darkGrid =
   "linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px)";
@@ -41,10 +41,10 @@ function Eyebrow({ children, light }: { children: string; light?: boolean }) {
   return (
     <div className="flex items-center gap-2.5">
       <span
-        className={`w-[22px] h-0.5 ${light ? "bg-[#7fb2ff]" : "bg-brand"}`}
+        className={`w-[22px] h-0.5 ${light ? "bg-[#d9b678]" : "bg-brand"}`}
       />
       <span
-        className={`text-[11px] font-extrabold tracking-[.16em] ${light ? "text-[#7fb2ff]" : "text-brand"}`}
+        className={`text-[11px] font-extrabold tracking-[.16em] ${light ? "text-[#d9b678]" : "text-brand"}`}
       >
         {children}
       </span>
@@ -74,7 +74,7 @@ function CapCard({
 }) {
   return (
     <div
-      className={`group relative overflow-hidden rounded-2xl flex flex-col bg-white border border-[rgba(18,48,94,.09)] shadow-[0_22px_46px_-32px_rgba(8,30,70,.3)] transition-[transform,box-shadow,border-color] duration-[380ms] ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1.5 hover:border-[rgba(18,48,94,.16)] hover:shadow-[0_36px_70px_-34px_rgba(8,30,70,.42)] ${className ?? ""}`}
+      className={`group relative overflow-hidden rounded-2xl flex flex-col bg-white border border-[rgba(89,59,39,.09)] shadow-[0_22px_46px_-32px_rgba(46,29,18,.3)] transition-[transform,box-shadow,border-color] duration-[380ms] ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1.5 hover:border-[rgba(89,59,39,.16)] hover:shadow-[0_36px_70px_-34px_rgba(46,29,18,.42)] ${className ?? ""}`}
     >
       <span
         aria-hidden
@@ -113,15 +113,15 @@ const Rule = () => (
     className="relative block h-px"
     style={{
       background:
-        "linear-gradient(90deg, rgba(18,48,94,.14), rgba(18,48,94,0))",
+        "linear-gradient(90deg, rgba(89,59,39,.14), rgba(89,59,39,0))",
     }}
   />
 );
 
 const processSteps = [
   {
-    color: "#2f6bf6",
-    dark: "#1a48c4",
+    color: "#8a6127",
+    dark: "#7c5522",
     title: "Curate the catalog",
     body: "Every solution is filed under the use case it actually solves, described in the same structure, and kept current with its vendor.",
     icon: (
@@ -132,8 +132,8 @@ const processSteps = [
     ),
   },
   {
-    color: "#189a5b",
-    dark: "#0d6d40",
+    color: "#6e7a46",
+    dark: "#566034",
     title: "Support the evaluation",
     body: "Demos, security questions, and integration checks run through one team, so comparisons stay apples to apples.",
     icon: (
@@ -144,8 +144,8 @@ const processSteps = [
     ),
   },
   {
-    color: "#7c5cf0",
-    dark: "#5330cf",
+    color: "#8a5a3c",
+    dark: "#6b4229",
     title: "See it through deployment",
     body: "Installation, maintenance, and team training are arranged alongside the vendor — the pilot does not end at the demo.",
     icon: (
@@ -216,7 +216,7 @@ export default function AboutPage() {
         className="relative overflow-hidden px-5 sm:px-10 pt-20 pb-24"
         style={{
           background:
-            "linear-gradient(158deg, #061a40 0%, #0b2a60 46%, #114884 78%, #16589b 100%)",
+            "linear-gradient(158deg, #1f1207 0%, #3a2312 46%, #6a4520 78%, #8a5c28 100%)",
         }}
       >
         <div
@@ -236,7 +236,7 @@ export default function AboutPage() {
           className="absolute -top-[200px] right-[4%] w-[660px] h-[540px] animate-glow-drift"
           style={{
             background:
-              "radial-gradient(circle, rgba(83,150,255,.22), transparent 66%)",
+              "radial-gradient(circle, rgba(199,154,85,.22), transparent 66%)",
           }}
         />
         <div
@@ -244,7 +244,7 @@ export default function AboutPage() {
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              "radial-gradient(120% 85% at 50% 40%, rgba(0,0,0,0) 42%, rgba(3,12,32,.42) 100%)",
+              "radial-gradient(120% 85% at 50% 40%, rgba(0,0,0,0) 42%, rgba(24,15,9,.42) 100%)",
           }}
         />
 
@@ -255,7 +255,7 @@ export default function AboutPage() {
           >
             <Link
               href="/"
-              className="text-[12.5px] font-semibold text-[#c6dcfa]/[.66] hover:text-white transition-colors"
+              className="text-[12.5px] font-semibold text-[#e5d8c4]/[.66] hover:text-white transition-colors"
             >
               Home
             </Link>
@@ -264,7 +264,7 @@ export default function AboutPage() {
               height="13"
               viewBox="0 0 24 24"
               fill="none"
-              stroke="rgba(190,212,244,.4)"
+              stroke="rgba(223,208,187,.4)"
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -281,20 +281,20 @@ export default function AboutPage() {
           >
             <div>
               <span className="inline-flex items-center gap-2.5 pl-3 pr-[15px] py-[7px] rounded-full bg-white/[.09] border border-white/20 backdrop-blur-sm">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#7fb2ff] animate-blink" />
-                <span className="text-[11.5px] font-extrabold tracking-[.14em] text-[#e2eefe]/[.92]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#d9b678] animate-blink" />
+                <span className="text-[11.5px] font-extrabold tracking-[.14em] text-[#f5ede0]/[.92]">
                   ABOUT US
                 </span>
               </span>
 
               <h1
                 className="mt-[22px] text-[34px] sm:text-[46px] lg:text-[56px] leading-[.99] tracking-[-0.045em] font-bold text-white"
-                style={{ textShadow: "0 6px 30px rgba(4,16,44,.45)" }}
+                style={{ textShadow: "0 6px 30px rgba(28,17,10,.45)" }}
               >
                 The enterprise front door to{" "}
                 <span
                   style={{
-                    background: "linear-gradient(96deg, #ffffff, #a9cdff)",
+                    background: "linear-gradient(96deg, #ffffff, #e3c994)",
                     WebkitBackgroundClip: "text",
                     backgroundClip: "text",
                     WebkitTextFillColor: "transparent",
@@ -304,7 +304,7 @@ export default function AboutPage() {
                 </span>
               </h1>
 
-              <p className="mt-6 max-w-[660px] text-[17px] sm:text-[19px] leading-[1.62] text-[#d6e7ff]/[.84]">
+              <p className="mt-6 max-w-[660px] text-[17px] sm:text-[19px] leading-[1.62] text-[#ede1cc]/[.84]">
                 Vidya AI Bank is a curated marketplace for enterprise AI. We
                 help teams discover, evaluate, and deploy AI Agents, language
                 models, and platforms — with the vendor detail procurement
@@ -314,14 +314,14 @@ export default function AboutPage() {
               <div className="mt-9 flex items-center gap-3 flex-wrap">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2.5 px-[26px] py-[15px] rounded-[10px] bg-brand text-white text-[14.5px] font-bold shadow-[0_20px_40px_-16px_rgba(47,107,246,.85)] transition-[background,transform,box-shadow] duration-200 hover:bg-[#5b9bff] hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-2.5 px-[26px] py-[15px] rounded-[10px] bg-brand text-white text-[14.5px] font-bold shadow-[0_20px_40px_-16px_rgba(160,114,47,.85)] transition-[background,transform,box-shadow] duration-200 hover:bg-[#c79a55] hover:-translate-y-0.5"
                 >
                   Talk to Our Team
                   <Arrow />
                 </Link>
                 <Link
                   href="/ai-agents"
-                  className="inline-flex items-center gap-2.5 px-6 py-[15px] rounded-[10px] bg-white/[.08] border border-white/[.22] text-[14.5px] font-bold text-[#e9f2ff]/[.94] backdrop-blur-sm transition-[background,transform] duration-200 hover:bg-white/[.18] hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-2.5 px-6 py-[15px] rounded-[10px] bg-white/[.08] border border-white/[.22] text-[14.5px] font-bold text-[#f7f0e4]/[.94] backdrop-blur-sm transition-[background,transform] duration-200 hover:bg-white/[.18] hover:-translate-y-0.5"
                 >
                   Browse the Catalog
                 </Link>
@@ -330,7 +330,7 @@ export default function AboutPage() {
 
             <div className="flex flex-col gap-px bg-white/[.12] border border-white/[.16] rounded-[14px] overflow-hidden backdrop-blur-md">
               <div className="px-6 py-[22px] bg-white/[.06]">
-                <div className="text-[11px] font-extrabold tracking-[.14em] text-[#7fb2ff]">
+                <div className="text-[11px] font-extrabold tracking-[.14em] text-[#d9b678]">
                   CATEGORIES
                 </div>
                 <div className="mt-2 text-[15px] font-semibold text-white">
@@ -338,7 +338,7 @@ export default function AboutPage() {
                 </div>
               </div>
               <div className="px-6 py-[22px] bg-white/[.06]">
-                <div className="text-[11px] font-extrabold tracking-[.14em] text-[#7fb2ff]">
+                <div className="text-[11px] font-extrabold tracking-[.14em] text-[#d9b678]">
                   BUILT FOR
                 </div>
                 <div className="mt-2 text-[15px] font-semibold text-white">
@@ -346,12 +346,12 @@ export default function AboutPage() {
                 </div>
               </div>
               <div className="px-6 py-[22px] bg-white/[.06]">
-                <div className="text-[11px] font-extrabold tracking-[.14em] text-[#7fb2ff]">
+                <div className="text-[11px] font-extrabold tracking-[.14em] text-[#d9b678]">
                   GET IN TOUCH
                 </div>
                 <a
                   href={`mailto:${email}`}
-                  className="mt-2 inline-block text-[15px] font-semibold text-white hover:text-[#a9cdff] transition-colors break-all"
+                  className="mt-2 inline-block text-[15px] font-semibold text-white hover:text-[#e3c994] transition-colors break-all"
                 >
                   {email}
                 </a>
@@ -364,23 +364,23 @@ export default function AboutPage() {
       {/* ----------------------------------------------------------- stats */}
       <section className="relative px-5 sm:px-10">
         <div className="relative max-w-[1240px] mx-auto">
-          <div className="-mt-[54px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[rgba(18,48,94,.1)] border border-[rgba(18,48,94,.1)] rounded-2xl overflow-hidden shadow-[0_40px_80px_-44px_rgba(8,30,70,.45)]">
+          <div className="-mt-[54px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[rgba(89,59,39,.1)] border border-[rgba(89,59,39,.1)] rounded-2xl overflow-hidden shadow-[0_40px_80px_-44px_rgba(46,29,18,.45)]">
             {statCells.map((cell) => (
               <div
                 key={cell.title}
-                className="group relative overflow-hidden px-7 pt-[30px] pb-8 bg-white transition-colors duration-300 hover:bg-[#fbfcfe]"
+                className="group relative overflow-hidden px-7 pt-[30px] pb-8 bg-white transition-colors duration-300 hover:bg-[#fdfbf7]"
               >
                 <span
                   aria-hidden
                   className="absolute top-0 left-0 right-0 h-0.5 origin-left scale-x-0 transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-x-100"
                   style={{
-                    background: "linear-gradient(90deg, #2f6bf6, #7cb0ff)",
+                    background: "linear-gradient(90deg, #8a6127, #d7b372)",
                   }}
                 />
                 <div className="flex items-baseline gap-[3px]">
                   <CountUp
                     value={cell.value}
-                    className="text-[44px] leading-none tracking-[-0.045em] font-extrabold text-[#0c1a30]"
+                    className="text-[44px] leading-none tracking-[-0.045em] font-extrabold text-[#2e1d12]"
                   />
                   {cell.suffix && (
                     <span className="text-2xl font-extrabold tracking-[-0.03em] text-brand">
@@ -388,7 +388,7 @@ export default function AboutPage() {
                     </span>
                   )}
                 </div>
-                <div className="mt-3.5 text-[14.5px] font-bold tracking-[-0.012em] text-[#12305e]">
+                <div className="mt-3.5 text-[14.5px] font-bold tracking-[-0.012em] text-[#3f2917]">
                   {cell.title}
                 </div>
                 <div className="mt-1.5 text-[13px] leading-[1.6] text-ink-muted">
@@ -421,7 +421,7 @@ export default function AboutPage() {
             className="absolute -top-[120px] left-1/2 -translate-x-1/2 w-[960px] h-[480px]"
             style={{
               background:
-                "radial-gradient(ellipse, rgba(47,107,246,.13), transparent 68%)",
+                "radial-gradient(ellipse, rgba(160,114,47,.13), transparent 68%)",
             }}
           />
         </div>
@@ -444,8 +444,8 @@ export default function AboutPage() {
 
           <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
             <CapCard
-              color="#2f6bf6"
-              dark="#1a48c4"
+              color="#8a6127"
+              dark="#7c5522"
               className="px-9 pt-[38px] pb-10"
               tile={
                 <svg
@@ -470,16 +470,16 @@ export default function AboutPage() {
                 </span>
               }
             >
-              <h3 className="relative mt-[26px] text-[24px] sm:text-[27px] leading-[1.12] tracking-[-0.032em] font-extrabold text-[#0c1a30]">
+              <h3 className="relative mt-[26px] text-[24px] sm:text-[27px] leading-[1.12] tracking-[-0.032em] font-extrabold text-[#2e1d12]">
                 Make enterprise AI legible
               </h3>
-              <p className="relative mt-4 text-[18px] leading-[1.52] tracking-[-0.016em] font-semibold text-[#16304f]">
+              <p className="relative mt-4 text-[18px] leading-[1.52] tracking-[-0.016em] font-semibold text-[#4a3320]">
                 Organise the market the way enterprises actually evaluate it.
               </p>
               <span className="relative my-[22px] block">
                 <Rule />
               </span>
-              <p className="relative text-[15.5px] leading-[1.8] text-[#47597a]">
+              <p className="relative text-[15.5px] leading-[1.8] text-[#6e5a44]">
                 We file solutions by use case, by deployment reality, and by the
                 integrations that decide whether a pilot ever reaches
                 production. Each listing follows the same structure, so two
@@ -488,8 +488,8 @@ export default function AboutPage() {
             </CapCard>
 
             <CapCard
-              color="#7c5cf0"
-              dark="#5330cf"
+              color="#8a5a3c"
+              dark="#6b4229"
               className="px-9 pt-[38px] pb-10"
               tile={
                 <svg
@@ -508,22 +508,22 @@ export default function AboutPage() {
                 </svg>
               }
               badge={
-                <span className="text-[11px] font-extrabold tracking-[.16em] text-[#7c5cf0]">
+                <span className="text-[11px] font-extrabold tracking-[.16em] text-[#8a5a3c]">
                   VISION
                 </span>
               }
             >
-              <h3 className="relative mt-[26px] text-[24px] sm:text-[27px] leading-[1.12] tracking-[-0.032em] font-extrabold text-[#0c1a30]">
+              <h3 className="relative mt-[26px] text-[24px] sm:text-[27px] leading-[1.12] tracking-[-0.032em] font-extrabold text-[#2e1d12]">
                 A shortlist you can defend
               </h3>
-              <p className="relative mt-4 text-[18px] leading-[1.52] tracking-[-0.016em] font-semibold text-[#16304f]">
+              <p className="relative mt-4 text-[18px] leading-[1.52] tracking-[-0.016em] font-semibold text-[#4a3320]">
                 Buying AI should feel like buying infrastructure — evidenced,
                 not persuaded.
               </p>
               <span className="relative my-[22px] block">
                 <Rule />
               </span>
-              <p className="relative text-[15.5px] leading-[1.8] text-[#47597a]">
+              <p className="relative text-[15.5px] leading-[1.8] text-[#6e5a44]">
                 We want every AI decision to rest on capability, security
                 posture, and fit — documented in one place. Vendors reach buyers
                 who already know their problem; buyers reach production without
@@ -535,7 +535,7 @@ export default function AboutPage() {
       </section>
 
       {/* --------------------------------------------------------- process */}
-      <section className="relative overflow-hidden bg-white px-5 sm:px-10 pt-20 pb-[88px] border-y border-[#e8edf5]">
+      <section className="relative overflow-hidden bg-white px-5 sm:px-10 pt-20 pb-[88px] border-y border-[#ede6db]">
         <div
           aria-hidden
           className="absolute inset-0"
@@ -595,18 +595,18 @@ export default function AboutPage() {
                 }
               >
                 <div className="relative mt-6 flex items-center gap-[11px]">
-                  <span className="text-[11.5px] font-extrabold tracking-[.14em] text-[#93a4bf]">
+                  <span className="text-[11.5px] font-extrabold tracking-[.14em] text-[#7d6a55]">
                     STEP {String(index + 1).padStart(2, "0")}
                   </span>
-                  <span className="flex-1 h-px bg-[rgba(18,48,94,.1)]" />
+                  <span className="flex-1 h-px bg-[rgba(89,59,39,.1)]" />
                 </div>
-                <h3 className="relative mt-3 text-[18.5px] leading-[1.22] tracking-[-0.028em] font-bold text-[#0c1a30]">
+                <h3 className="relative mt-3 text-[18.5px] leading-[1.22] tracking-[-0.028em] font-bold text-[#2e1d12]">
                   {step.title}
                 </h3>
                 <span className="relative mt-4 block">
                   <Rule />
                 </span>
-                <p className="relative mt-4 text-[15px] leading-[1.74] text-[#48597a]">
+                <p className="relative mt-4 text-[15px] leading-[1.74] text-[#6e5a44]">
                   {step.body}
                 </p>
               </CapCard>
@@ -619,10 +619,10 @@ export default function AboutPage() {
       <section className="relative px-5 sm:px-10 py-[76px]">
         <Reveal>
           <div
-            className="relative overflow-hidden max-w-[1240px] mx-auto rounded-[18px] shadow-[0_44px_88px_-44px_rgba(8,30,70,.55)]"
+            className="relative overflow-hidden max-w-[1240px] mx-auto rounded-[18px] shadow-[0_44px_88px_-44px_rgba(46,29,18,.55)]"
             style={{
               background:
-                "linear-gradient(150deg, #0a2450 0%, #123c7c 58%, #17559a 100%)",
+                "linear-gradient(150deg, #241408 0%, #4a2e17 58%, #7d5423 100%)",
             }}
           >
             <div
@@ -642,22 +642,22 @@ export default function AboutPage() {
               className="absolute -top-[160px] -right-10 w-[520px] h-[460px] pointer-events-none animate-glow-drift"
               style={{
                 background:
-                  "radial-gradient(circle, rgba(91,155,255,.3), transparent 66%)",
+                  "radial-gradient(circle, rgba(201,157,88,.3), transparent 66%)",
               }}
             />
 
             <div className="relative grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto] gap-10 lg:gap-14 items-center px-7 sm:px-12 py-12">
               <div>
                 <span className="inline-flex items-center gap-2.5 pl-3 pr-[15px] py-[7px] rounded-full bg-white/10 border border-white/[.22]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#7fb2ff] animate-blink" />
-                  <span className="text-[11px] font-extrabold tracking-[.14em] text-[#e2eefe]/[.92]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#d9b678] animate-blink" />
+                  <span className="text-[11px] font-extrabold tracking-[.14em] text-[#f5ede0]/[.92]">
                     FOR VENDORS
                   </span>
                 </span>
                 <h2 className="mt-5 text-[26px] sm:text-[34px] leading-[1.1] tracking-[-0.034em] font-extrabold text-white">
                   List your solution where buyers are already looking
                 </h2>
-                <p className="mt-3.5 max-w-[620px] text-base leading-[1.68] text-[#d6e7ff]/[.82]">
+                <p className="mt-3.5 max-w-[620px] text-base leading-[1.68] text-[#ede1cc]/[.82]">
                   Publish a structured listing, reach teams with a defined use
                   case, and let our team carry the evaluation with you.
                 </p>
@@ -669,11 +669,11 @@ export default function AboutPage() {
                   className="inline-flex items-center justify-between gap-[18px] px-6 py-4 rounded-[10px] bg-white text-ink text-[14.5px] font-bold whitespace-nowrap transition-[transform,box-shadow] duration-[250ms] ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-0.5 hover:shadow-[0_22px_42px_-18px_rgba(0,0,0,.55)]"
                 >
                   Become a Vendor
-                  <Arrow stroke="#2f6bf6" />
+                  <Arrow stroke="#8a6127" />
                 </Link>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center justify-between gap-[18px] px-6 py-4 rounded-[10px] bg-white/[.08] border border-white/[.24] text-[#e9f2ff]/[.94] text-[14.5px] font-bold whitespace-nowrap backdrop-blur-sm transition-[background,transform] duration-200 hover:bg-white/[.18] hover:-translate-y-0.5"
+                  className="inline-flex items-center justify-between gap-[18px] px-6 py-4 rounded-[10px] bg-white/[.08] border border-white/[.24] text-[#f7f0e4]/[.94] text-[14.5px] font-bold whitespace-nowrap backdrop-blur-sm transition-[background,transform] duration-200 hover:bg-white/[.18] hover:-translate-y-0.5"
                 >
                   Ask a Question
                   <Arrow />
@@ -688,7 +688,7 @@ export default function AboutPage() {
       <section
         className="relative overflow-hidden px-5 sm:px-10 py-[84px]"
         style={{
-          background: "linear-gradient(155deg, #08214d, #0f3a78 62%, #14508f)",
+          background: "linear-gradient(155deg, #241408, #4a2e17 62%, #7d5423)",
         }}
       >
         <div
@@ -708,7 +708,7 @@ export default function AboutPage() {
           className="absolute -top-[180px] right-[6%] w-[600px] h-[480px] animate-glow-drift"
           style={{
             background:
-              "radial-gradient(circle, rgba(91,155,255,.24), transparent 66%)",
+              "radial-gradient(circle, rgba(201,157,88,.24), transparent 66%)",
           }}
         />
 
@@ -728,13 +728,13 @@ export default function AboutPage() {
                 key={value.title}
                 className="group px-[26px] pt-[30px] pb-8 bg-white/[.05] transition-colors duration-300 hover:bg-white/[.09]"
               >
-                <span className="text-xs font-extrabold tracking-[.12em] text-[#7fb2ff] transition-colors duration-300 group-hover:text-white">
+                <span className="text-xs font-extrabold tracking-[.12em] text-[#d9b678] transition-colors duration-300 group-hover:text-white">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <h3 className="mt-4 text-[17.5px] tracking-[-0.026em] font-bold text-white">
                   {value.title}
                 </h3>
-                <p className="mt-2.5 text-[14.5px] leading-[1.7] text-[#cee1fc]/[.72]">
+                <p className="mt-2.5 text-[14.5px] leading-[1.7] text-[#e8dcc9]/[.72]">
                   {value.body}
                 </p>
               </div>

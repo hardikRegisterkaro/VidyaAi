@@ -17,7 +17,7 @@ export function Newsletter() {
       className="font-display relative overflow-hidden text-white"
       style={{
         background:
-          "linear-gradient(152deg, #08204d 0%, #0d2f6b 52%, #14508f 100%)",
+          "linear-gradient(152deg, #241408 0%, #4a2e17 52%, #7d5423 100%)",
       }}
     >
       {/*
@@ -36,7 +36,7 @@ export function Newsletter() {
         <h2 className="text-[26px] sm:text-[32px] leading-[1.1] tracking-[-0.03em] font-bold mb-3">
           Stay Ahead in Enterprise AI
         </h2>
-        <p className="text-[#dce8fb]/70 mb-8 max-w-lg mx-auto leading-[1.65]">
+        <p className="text-[#eee3d2]/70 mb-8 max-w-lg mx-auto leading-[1.65]">
           Get the latest AI product listings, benchmark updates, and industry
           insights delivered to your inbox.
         </p>
@@ -55,7 +55,7 @@ export function Newsletter() {
             onChange={(event) => setEmail(event.target.value)}
             placeholder="Enter your email"
             aria-label="Email address"
-            className="flex-1 px-4 py-3 rounded-[14px] bg-white/[.07] border border-white/[.16] text-white placeholder:text-white/40 outline-hidden focus:border-[rgba(160,200,255,.55)] focus:ring-4 focus:ring-[rgba(90,150,255,.14)] text-sm backdrop-blur-sm transition-[background,border-color,box-shadow] duration-300"
+            className="flex-1 px-4 py-3 rounded-[14px] bg-white/[.07] border border-white/[.16] text-white placeholder:text-white/40 outline-hidden focus:border-[rgba(221,193,150,.55)] focus:ring-4 focus:ring-[rgba(199,154,85,.14)] text-sm backdrop-blur-sm transition-[background,border-color,box-shadow] duration-300"
           />
           <Button
             type="submit"

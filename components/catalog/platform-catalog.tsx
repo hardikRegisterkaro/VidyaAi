@@ -21,8 +21,8 @@ import type { Catalog, LicenseType, PlatformSummary } from "@/lib/types";
 const PAGE_SIZE = 9;
 
 const licenseColors: Record<LicenseType, { color: string; tint: string }> = {
-  "open-source": { color: "#189a5b", tint: "#e7f6ee" },
-  proprietary: { color: "#e3760f", tint: "#fdefe3" },
+  "open-source": { color: "#6e7a46", tint: "#eef0e0" },
+  proprietary: { color: "#b5772b", tint: "#faeedc" },
 };
 
 const licenseLabel: Record<LicenseType, string> = {

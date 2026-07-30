@@ -29,8 +29,8 @@ function buildCategories(stats: Stats): Category[] {
         "Autonomous agents that execute complex workflows across finance, HR, healthcare, legal, and more.",
       meta: `${stats.totalUseCases} Use Cases · ${stats.totalVendorSolutions} Vendors`,
       rank: "01",
-      color: "#2f6bf6",
-      tint: "#eaf1ff",
+      color: "#8a6127",
+      tint: "#f6ebd8",
       icon: (
         <>
           <rect x="3" y="11" width="18" height="10" rx="2" />
@@ -48,8 +48,8 @@ function buildCategories(stats: Stats): Category[] {
         "Frontier foundation models for reasoning, code generation, and content at enterprise scale.",
       meta: `${stats.totalLlms} Models · Open Source & Proprietary`,
       rank: "02",
-      color: "#7c5cf0",
-      tint: "#f0ecfd",
+      color: "#8a5a3c",
+      tint: "#f3e7dc",
       icon: (
         <>
           <path d="m12 2 10 5-10 5L2 7z" />
@@ -65,8 +65,8 @@ function buildCategories(stats: Stats): Category[] {
         "Efficient, edge-deployable models for high-volume, low-latency, and on-premise AI applications.",
       meta: `${stats.totalSlms} Models · Open Source & Proprietary`,
       rank: "03",
-      color: "#189a5b",
-      tint: "#e7f6ee",
+      color: "#6e7a46",
+      tint: "#eef0e0",
       icon: (
         <>
           <rect x="4" y="4" width="16" height="16" rx="2" />
@@ -89,8 +89,8 @@ function buildCategories(stats: Stats): Category[] {
         "End-to-end MLOps platforms for training, fine-tuning, deploying, and monitoring AI at scale.",
       meta: `${stats.totalAiPlatforms} Platforms`,
       rank: "04",
-      color: "#e3760f",
-      tint: "#fdefe3",
+      color: "#b5772b",
+      tint: "#faeedc",
       icon: (
         <>
           <rect x="2" y="3" width="20" height="8" rx="2" />
@@ -109,7 +109,7 @@ export function CategoryGrid({ stats }: { stats: Stats }) {
   return (
     <section
       id="categories"
-      className="font-display bg-white px-5 sm:px-10 pt-[84px] pb-[88px] border-b border-[#e8edf5] scroll-mt-16"
+      className="font-display bg-white px-5 sm:px-10 pt-[84px] pb-[88px] border-b border-[#ede6db] scroll-mt-16"
     >
       <div className="max-w-[1240px] mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 md:gap-12">
@@ -141,7 +141,7 @@ export function CategoryGrid({ stats }: { stats: Stats }) {
                   "--cc-tint": category.tint,
                 } as CSSProperties
               }
-              className="group relative overflow-hidden flex flex-col min-h-[296px] p-[26px] bg-white border border-[#e4e9f2] transition-[border-color,box-shadow,transform] duration-300 ease-out hover:border-[#c3d4f5] hover:shadow-[0_28px_54px_-26px_rgba(11,32,72,.34)] hover:z-[2]"
+              className="group relative overflow-hidden flex flex-col min-h-[296px] p-[26px] bg-white border border-[#e8e0d5] transition-[border-color,box-shadow,transform] duration-300 ease-out hover:border-[#d5bf9b] hover:shadow-[0_28px_54px_-26px_rgba(52,33,20,.34)] hover:z-[2]"
             >
               <span
                 aria-hidden
@@ -164,7 +164,10 @@ export function CategoryGrid({ stats }: { stats: Stats }) {
                     {category.icon}
                   </svg>
                 </div>
-                <span className="text-[46px] leading-[.9] font-extrabold tracking-[-0.05em] text-[#edf1f8] transition-[color,opacity] duration-300 group-hover:text-[var(--cc)] group-hover:opacity-[.24]">
+                <span
+                  aria-hidden
+                  className="text-[46px] leading-[.9] font-extrabold tracking-[-0.05em] text-[#f0e9de] transition-[color,opacity] duration-300 group-hover:text-[var(--cc)] group-hover:opacity-[.24]"
+                >
                   {category.rank}
                 </span>
               </div>
@@ -180,7 +183,7 @@ export function CategoryGrid({ stats }: { stats: Stats }) {
                 <span className="text-[11.5px] font-bold tracking-[.02em] text-ink-soft">
                   {category.meta}
                 </span>
-                <span className="grid place-items-center shrink-0 w-[34px] h-[34px] bg-white text-brand border border-[#dde5f0] transition-colors duration-300 group-hover:bg-[var(--cc)] group-hover:border-[var(--cc)] group-hover:text-white">
+                <span className="grid place-items-center shrink-0 w-[34px] h-[34px] bg-white text-brand border border-[#e3d9cb] transition-colors duration-300 group-hover:bg-[var(--cc)] group-hover:border-[var(--cc)] group-hover:text-white">
                   <svg
                     width="16"
                     height="16"

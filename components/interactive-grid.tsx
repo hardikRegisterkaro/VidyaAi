@@ -57,8 +57,8 @@ export function InteractiveGrid({
       if (!cell) return;
 
       cell.style.transition = "background .07s ease, box-shadow .07s ease";
-      cell.style.background = `rgba(130,185,255,${(0.12 * alpha).toFixed(3)})`;
-      cell.style.boxShadow = `inset 0 0 0 1px rgba(160,205,255,${(0.28 * alpha).toFixed(3)})`;
+      cell.style.background = `rgba(210,175,120,${(0.12 * alpha).toFixed(3)})`;
+      cell.style.boxShadow = `inset 0 0 0 1px rgba(221,196,155,${(0.28 * alpha).toFixed(3)})`;
 
       window.clearTimeout(timers.get(cell));
       timers.set(
@@ -90,7 +90,7 @@ export function InteractiveGrid({
         const at = `${px}px ${py}px`;
 
         if (spotRef.current) {
-          spotRef.current.style.background = `radial-gradient(circle 340px at ${at}, rgba(126,183,255,.15), rgba(126,183,255,0) 70%)`;
+          spotRef.current.style.background = `radial-gradient(circle 340px at ${at}, rgba(214,180,124,.15), rgba(214,180,124,0) 70%)`;
         }
         if (gridLitRef.current) {
           const litMask = `radial-gradient(circle 190px at ${at}, #000, transparent 74%)`;
@@ -207,7 +207,7 @@ export function InteractiveGrid({
         ref={gridLitRef}
         className="absolute inset-0"
         style={{
-          backgroundImage: GRID_LINES("rgba(154,203,255,.3)"),
+          backgroundImage: GRID_LINES("rgba(216,186,138,.3)"),
           backgroundSize: `${CELL}px ${CELL}px`,
           maskImage:
             "radial-gradient(circle 0px at 50% 50%, #000, transparent 74%)",

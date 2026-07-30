@@ -18,7 +18,7 @@ const Chevron = () => (
     height="13"
     viewBox="0 0 24 24"
     fill="none"
-    stroke="rgba(190,212,244,.4)"
+    stroke="rgba(223,208,187,.4)"
     strokeWidth="2"
     strokeLinecap="round"
     strokeLinejoin="round"
@@ -54,7 +54,7 @@ export function DetailHero({
       className="relative overflow-hidden px-5 sm:px-10 pt-16 pb-20"
       style={{
         background:
-          "linear-gradient(158deg, #061a40 0%, #0b2a60 46%, #114884 78%, #16589b 100%)",
+          "linear-gradient(158deg, #1f1207 0%, #3a2312 46%, #6a4520 78%, #8a5c28 100%)",
       }}
     >
       <div
@@ -74,7 +74,7 @@ export function DetailHero({
         className="absolute -top-[200px] right-[4%] w-[660px] h-[540px] animate-glow-drift"
         style={{
           background:
-            "radial-gradient(circle, rgba(83,150,255,.24), transparent 66%)",
+            "radial-gradient(circle, rgba(199,154,85,.24), transparent 66%)",
         }}
       />
 
@@ -83,7 +83,7 @@ export function DetailHero({
           <div className="flex items-center gap-4 flex-wrap">
             <Link
               href={backHref}
-              className="inline-flex items-center gap-2.5 pl-3 pr-[15px] py-2 border border-white/[.24] bg-white/[.08] text-[12.5px] font-bold text-[#e2eefe]/[.92] transition-[background,border-color,color] duration-[250ms] hover:bg-white/[.16] hover:border-white/50 hover:text-white"
+              className="inline-flex items-center gap-2.5 pl-3 pr-[15px] py-2 border border-white/[.24] bg-white/[.08] text-[12.5px] font-bold text-[#f5ede0]/[.92] transition-[background,border-color,color] duration-[250ms] hover:bg-white/[.16] hover:border-white/50 hover:text-white"
             >
               <svg
                 width="14"
@@ -108,7 +108,7 @@ export function DetailHero({
             >
               <Link
                 href="/"
-                className="text-[12.5px] font-semibold text-[#bed4f4]/60 hover:text-white transition-colors"
+                className="text-[12.5px] font-semibold text-[#dfd0bb]/60 hover:text-white transition-colors"
               >
                 Home
               </Link>
@@ -118,7 +118,7 @@ export function DetailHero({
                   {crumb.href ? (
                     <Link
                       href={crumb.href}
-                      className="text-[12.5px] font-semibold text-[#bed4f4]/60 hover:text-white transition-colors"
+                      className="text-[12.5px] font-semibold text-[#dfd0bb]/60 hover:text-white transition-colors"
                     >
                       {crumb.label}
                     </Link>
@@ -140,12 +140,12 @@ export function DetailHero({
           style={{ animationDelay: "0.1s" }}
         >
           <div className="flex items-center gap-6 flex-wrap">
-            <span className="relative grid place-items-center shrink-0 w-[92px] h-[92px] rounded-[20px] bg-linear-to-br from-white/20 to-white/5 border border-white/30 shadow-[inset_0_1px_0_rgba(255,255,255,.4),0_26px_50px_-22px_rgba(4,16,44,.9)] backdrop-blur-sm">
+            <span className="relative grid place-items-center shrink-0 w-[92px] h-[92px] rounded-[20px] bg-linear-to-br from-white/20 to-white/5 border border-white/30 shadow-[inset_0_1px_0_rgba(255,255,255,.4),0_26px_50px_-22px_rgba(28,17,10,.9)] backdrop-blur-sm">
               <span
                 aria-hidden
                 className="absolute inset-[5px] rounded-[15px] shadow-[inset_0_1px_0_rgba(255,255,255,.35)]"
                 style={{
-                  background: "linear-gradient(150deg, #5b9bff, #1a48c4)",
+                  background: "linear-gradient(150deg, #c79a55, #7c5522)",
                 }}
               />
               <span className="relative text-[29px] font-extrabold tracking-[-0.03em] text-white">
@@ -165,7 +165,7 @@ export function DetailHero({
             </div>
           </div>
 
-          <p className="mt-8 max-w-[830px] text-[18px] sm:text-[21px] leading-[1.45] tracking-[-0.02em] font-semibold text-[#e9f2ff]/95">
+          <p className="mt-8 max-w-[830px] text-[18px] sm:text-[21px] leading-[1.45] tracking-[-0.02em] font-semibold text-[#f7f0e4]/95">
             {lede}
           </p>
 
@@ -191,9 +191,9 @@ export function HeroPill({
   return (
     <span className="inline-flex items-center gap-2.5 pl-3 pr-[15px] py-[7px] rounded-full bg-white/[.09] border border-white/20 backdrop-blur-sm">
       {dot && (
-        <span className="w-1.5 h-1.5 rounded-full bg-[#7fb2ff] animate-blink" />
+        <span className="w-1.5 h-1.5 rounded-full bg-[#d9b678] animate-blink" />
       )}
-      <span className="text-xs font-bold tracking-[.06em] text-[#e2eefe]/[.92]">
+      <span className="text-xs font-bold tracking-[.06em] text-[#f5ede0]/[.92]">
         {children}
       </span>
     </span>

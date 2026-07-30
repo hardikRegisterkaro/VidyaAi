@@ -22,7 +22,7 @@ export function LegalActions() {
   };
 
   const button =
-    "inline-flex items-center gap-2 px-[15px] py-2.5 border-0 bg-white/[.07] text-xs font-bold text-[#e2eefe]/[.88] cursor-pointer transition-colors duration-[220ms] hover:bg-white/[.18]";
+    "inline-flex items-center gap-2 px-[15px] py-2.5 border-0 bg-white/[.07] text-xs font-bold text-[#f5ede0]/[.88] cursor-pointer transition-colors duration-[220ms] hover:bg-white/[.18]";
 
   return (
     <div className="flex items-center gap-px bg-white/[.14] border border-white/[.18] rounded-[10px] overflow-hidden backdrop-blur-sm">

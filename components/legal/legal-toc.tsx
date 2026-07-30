@@ -32,11 +32,11 @@ export function LegalToc({
   }, [items]);
 
   return (
-    <aside className="hidden lg:block sticky top-24 rounded-2xl bg-white/95 border border-[rgba(18,48,94,.1)] shadow-[0_28px_56px_-38px_rgba(8,30,70,.4)] backdrop-blur-md overflow-hidden">
+    <aside className="hidden lg:block sticky top-24 rounded-2xl bg-white/95 border border-[rgba(89,59,39,.1)] shadow-[0_28px_56px_-38px_rgba(46,29,18,.4)] backdrop-blur-md overflow-hidden">
       <div className="px-[22px] py-[18px] border-b border-hairline-soft">
         <span className="inline-flex items-center gap-2.5">
           <span className="w-[7px] h-[7px] rounded-full bg-brand animate-blink" />
-          <span className="text-[11px] font-extrabold tracking-[.14em] text-[#12305e]">
+          <span className="text-[11px] font-extrabold tracking-[.14em] text-[#3f2917]">
             ON THIS PAGE
           </span>
         </span>
@@ -52,11 +52,11 @@ export function LegalToc({
               aria-current={on ? "true" : undefined}
               className={`flex gap-2.5 px-[22px] py-[9px] border-l-2 text-[13.5px] font-semibold transition-[color,border-color,background] duration-200 ${
                 on
-                  ? "border-brand bg-[#f6f9ff] text-brand-strong"
-                  : "border-transparent text-ink-muted hover:bg-[#f6f9ff] hover:text-brand-strong"
+                  ? "border-brand bg-[#fbf6ee] text-brand-strong"
+                  : "border-transparent text-ink-muted hover:bg-[#fbf6ee] hover:text-brand-strong"
               }`}
             >
-              <span className={on ? "text-brand" : "text-[#a8b6cc]"}>
+              <span className={on ? "text-brand" : "text-[#bcac94]"}>
                 {String(index + 1).padStart(2, "0")}
               </span>
               {item.label}

@@ -6,7 +6,7 @@ import { CELL } from "@/components/interactive-grid";
 import type { FaqItem } from "@/lib/types";
 
 const lightGrid =
-  "linear-gradient(rgba(18,48,94,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(18,48,94,.045) 1px, transparent 1px)";
+  "linear-gradient(rgba(89,59,39,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(89,59,39,.045) 1px, transparent 1px)";
 
 /** Strips the CMS wrapper so answers render as plain paragraphs. */
 function toParagraphs(html: string): string[] {
@@ -50,15 +50,15 @@ export function FaqAccordion({ faqs }: { faqs: FaqItem[] }) {
               key={faq.id}
               className={`group relative overflow-hidden rounded-2xl bg-white border transition-[border-color,box-shadow] duration-300 ${
                 isOpen
-                  ? "border-[#c3d4f5] shadow-[0_28px_54px_-30px_rgba(11,32,72,.32)]"
-                  : "border-[rgba(18,48,94,.09)] shadow-[0_22px_46px_-36px_rgba(8,30,70,.3)] hover:border-[#c3d4f5]"
+                  ? "border-[#d5bf9b] shadow-[0_28px_54px_-30px_rgba(52,33,20,.32)]"
+                  : "border-[rgba(89,59,39,.09)] shadow-[0_22px_46px_-36px_rgba(46,29,18,.3)] hover:border-[#d5bf9b]"
               }`}
             >
               <span
                 aria-hidden
                 className={`absolute top-0 left-0 right-0 h-[3px] origin-left transition-transform duration-[450ms] ease-[cubic-bezier(.16,1,.3,1)] ${isOpen ? "scale-x-100" : "scale-x-0"}`}
                 style={{
-                  background: "linear-gradient(90deg, #2f6bf6, #1a48c4)",
+                  background: "linear-gradient(90deg, #8a6127, #7c5522)",
                 }}
               />
 
@@ -70,7 +70,7 @@ export function FaqAccordion({ faqs }: { faqs: FaqItem[] }) {
                   className="w-full flex items-start justify-between gap-5 px-7 py-6 text-left cursor-pointer"
                 >
                   <span className="flex items-start gap-4 min-w-0">
-                    <span className="text-[11.5px] font-extrabold tracking-[.14em] text-[#93a4bf] pt-1 shrink-0">
+                    <span className="text-[11.5px] font-extrabold tracking-[.14em] text-[#7d6a55] pt-1 shrink-0">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span className="text-[17px] sm:text-[19px] font-bold tracking-[-0.022em] text-ink">
@@ -81,7 +81,7 @@ export function FaqAccordion({ faqs }: { faqs: FaqItem[] }) {
                     className={`grid place-items-center shrink-0 w-8 h-8 rounded-full border transition-all duration-300 ${
                       isOpen
                         ? "bg-brand border-brand text-white rotate-180"
-                        : "bg-white border-[#dde5f0] text-brand"
+                        : "bg-white border-[#e3d9cb] text-brand"
                     }`}
                   >
                     <svg
@@ -109,7 +109,7 @@ export function FaqAccordion({ faqs }: { faqs: FaqItem[] }) {
                     {toParagraphs(faq.answer).map((text, i) => (
                       <p
                         key={i}
-                        className="text-[15px] leading-[1.75] text-[#47597a]"
+                        className="text-[15px] leading-[1.75] text-[#6e5a44]"
                       >
                         {text}
                       </p>

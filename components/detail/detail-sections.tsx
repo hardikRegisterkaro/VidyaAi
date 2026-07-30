@@ -6,7 +6,7 @@ import { CELL } from "@/components/interactive-grid";
 import { Reveal } from "@/components/reveal";
 
 const lightGrid =
-  "linear-gradient(rgba(18,48,94,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(18,48,94,.045) 1px, transparent 1px)";
+  "linear-gradient(rgba(89,59,39,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(89,59,39,.045) 1px, transparent 1px)";
 
 /** Small-caps section label with the short accent rule. */
 export function SectionEyebrow({ children }: { children: string }) {
@@ -32,7 +32,7 @@ export function DetailSection({
 }) {
   return (
     <section
-      className={`relative overflow-hidden px-5 sm:px-10 ${white ? "bg-white border-t border-[#e8edf5]" : ""} ${className ?? "pt-[78px] pb-[84px]"}`}
+      className={`relative overflow-hidden px-5 sm:px-10 ${white ? "bg-white border-t border-[#ede6db]" : ""} ${className ?? "pt-[78px] pb-[84px]"}`}
     >
       <div
         aria-hidden
@@ -70,22 +70,22 @@ export function SpecGrid({
 
   return (
     <div
-      className={`grid ${columns} gap-px bg-[rgba(18,48,94,.1)] border border-[rgba(18,48,94,.1)] rounded-2xl overflow-hidden shadow-[0_30px_60px_-44px_rgba(8,30,70,.45)]`}
+      className={`grid ${columns} gap-px bg-[rgba(89,59,39,.1)] border border-[rgba(89,59,39,.1)] rounded-2xl overflow-hidden shadow-[0_30px_60px_-44px_rgba(46,29,18,.45)]`}
     >
       {specs.map((spec) => (
         <div
           key={spec.label}
-          className="group relative overflow-hidden px-7 pt-[26px] pb-7 bg-white transition-colors duration-300 hover:bg-[#fbfcfe]"
+          className="group relative overflow-hidden px-7 pt-[26px] pb-7 bg-white transition-colors duration-300 hover:bg-[#fdfbf7]"
         >
           <span
             aria-hidden
             className="absolute top-0 left-0 right-0 h-0.5 origin-left scale-x-0 transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-x-100"
-            style={{ background: "linear-gradient(90deg, #2f6bf6, #7cb0ff)" }}
+            style={{ background: "linear-gradient(90deg, #8a6127, #d7b372)" }}
           />
-          <div className="text-[11px] font-extrabold tracking-[.12em] text-[#7a8ba5]">
+          <div className="text-[11px] font-extrabold tracking-[.12em] text-[#79654f]">
             {spec.label}
           </div>
-          <div className="mt-2.5 text-[19px] font-extrabold tracking-[-0.025em] text-[#0c1a30] break-words">
+          <div className="mt-2.5 text-[19px] font-extrabold tracking-[-0.025em] text-[#2e1d12] break-words">
             {spec.value}
           </div>
         </div>
@@ -133,7 +133,7 @@ export function ProseCards({
                 <span className="relative mt-6 block">
                   <CapRule />
                 </span>
-                <p className="relative mt-4 text-[15px] leading-[1.74] text-[#48597a]">
+                <p className="relative mt-4 text-[15px] leading-[1.74] text-[#6e5a44]">
                   {text}
                 </p>
               </CapCard>
@@ -141,11 +141,11 @@ export function ProseCards({
           })}
         </div>
       ) : (
-        <div className="mt-7 max-w-[900px] rounded-2xl bg-white border border-[rgba(18,48,94,.09)] shadow-[0_22px_46px_-32px_rgba(8,30,70,.3)] px-8 py-9 flex flex-col gap-4">
+        <div className="mt-7 max-w-[900px] rounded-2xl bg-white border border-[rgba(89,59,39,.09)] shadow-[0_22px_46px_-32px_rgba(46,29,18,.3)] px-8 py-9 flex flex-col gap-4">
           {paragraphs.map((text, index) => (
             <p
               key={index}
-              className="text-[15.5px] leading-[1.8] text-[#47597a]"
+              className="text-[15.5px] leading-[1.8] text-[#6e5a44]"
             >
               {text}
             </p>
@@ -231,7 +231,7 @@ export function ServiceCards({ email }: { email: string }) {
                 <span className="relative mt-4 block">
                   <CapRule />
                 </span>
-                <p className="relative mt-4 text-[15px] leading-[1.74] text-[#48597a]">
+                <p className="relative mt-4 text-[15px] leading-[1.74] text-[#6e5a44]">
                   {card.body}
                 </p>
               </CapCard>

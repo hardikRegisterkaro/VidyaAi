@@ -61,7 +61,7 @@ const Check = () => (
     height="16"
     viewBox="0 0 24 24"
     fill="none"
-    stroke="#189a5b"
+    stroke="#6e7a46"
     strokeWidth="2.4"
     strokeLinecap="round"
     strokeLinejoin="round"
@@ -74,7 +74,7 @@ const Check = () => (
 /* ------------------------------------------------------------- primitives */
 
 const fieldClass =
-  "mt-[7px] w-full h-11 px-3.5 border border-[#dde5f0] rounded-lg bg-[#fbfcfe] text-sm text-ink outline-none transition-[border-color,box-shadow,background] duration-200 focus:border-brand focus:bg-white focus:shadow-[0_0_0_4px_rgba(47,107,246,.13)]";
+  "mt-[7px] w-full h-11 px-3.5 border border-[#e3d9cb] rounded-lg bg-[#fdfbf7] text-sm text-ink outline-none transition-[border-color,box-shadow,background] duration-200 focus:border-brand focus:bg-white focus:shadow-[0_0_0_4px_rgba(160,114,47,.13)]";
 
 function FieldLabel({
   children,
@@ -98,7 +98,7 @@ function CardPanel({
   children: React.ReactNode;
 }) {
   return (
-    <div className="mt-5 bg-white border border-[#e4e9f2]">
+    <div className="mt-5 bg-white border border-[#e8e0d5]">
       <div className="px-[26px] py-4 border-b border-hairline-soft text-[11px] font-extrabold tracking-[.14em] text-brand">
         {label}
       </div>
@@ -137,7 +137,7 @@ function SelectField({
         height="15"
         viewBox="0 0 24 24"
         fill="none"
-        stroke="#7a8ba5"
+        stroke="#79654f"
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -184,7 +184,7 @@ export function ContactForm({ config }: { config: ContactConfig }) {
   const tabButton = (active: boolean) =>
     `px-5 py-2.5 border-0 rounded-[7px] text-[13px] font-bold cursor-pointer transition-all duration-200 ${
       active
-        ? "bg-white text-ink shadow-[0_4px_12px_-4px_rgba(11,32,72,.22)]"
+        ? "bg-white text-ink shadow-[0_4px_12px_-4px_rgba(52,33,20,.22)]"
         : "bg-transparent text-ink-muted"
     }`;
 
@@ -194,7 +194,7 @@ export function ContactForm({ config }: { config: ContactConfig }) {
         <div
           role="tablist"
           aria-label="Enquiry type"
-          className="inline-flex p-[5px] bg-[#eaeef6] border border-[#e0e7f2] rounded-[10px] gap-1"
+          className="inline-flex p-[5px] bg-[#efe8dd] border border-[#e6ddd0] rounded-[10px] gap-1"
         >
           <button
             type="button"
@@ -219,14 +219,14 @@ export function ContactForm({ config }: { config: ContactConfig }) {
         <div className="mt-7 grid grid-cols-1 lg:grid-cols-[65fr_35fr] gap-6 items-start">
           <div>
             {submitted ? (
-              <div className="px-10 py-12 bg-white border border-[#e4e9f2] text-center">
-                <span className="inline-grid place-items-center w-[58px] h-[58px] rounded-full bg-[#e7f6ee]">
+              <div className="px-10 py-12 bg-white border border-[#e8e0d5] text-center">
+                <span className="inline-grid place-items-center w-[58px] h-[58px] rounded-full bg-[#eef0e0]">
                   <svg
                     width="26"
                     height="26"
                     viewBox="0 0 24 24"
                     fill="none"
-                    stroke="#189a5b"
+                    stroke="#6e7a46"
                     strokeWidth="2.2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -245,7 +245,7 @@ export function ContactForm({ config }: { config: ContactConfig }) {
                 <button
                   type="button"
                   onClick={() => setSubmitted(false)}
-                  className="mt-6 px-[22px] py-3 border border-[#dde5f0] bg-white text-[13px] font-bold text-ink-soft cursor-pointer transition-all duration-200 hover:bg-[#f1f5fd] hover:border-[#b9cdf3]"
+                  className="mt-6 px-[22px] py-3 border border-[#e3d9cb] bg-white text-[13px] font-bold text-ink-soft cursor-pointer transition-all duration-200 hover:bg-[#f7f1e8] hover:border-[#c9ae85]"
                 >
                   Submit another
                 </button>
@@ -313,8 +313,8 @@ export function ContactForm({ config }: { config: ContactConfig }) {
                               key={option.id}
                               className={`flex items-center gap-3 px-4 py-3.5 border rounded-lg cursor-pointer select-none transition-all duration-200 hover:border-brand ${
                                 on
-                                  ? "bg-[#eaf1ff] border-brand"
-                                  : "bg-[#fbfcfe] border-[#dde5f0]"
+                                  ? "bg-[#f6ebd8] border-brand"
+                                  : "bg-[#fdfbf7] border-[#e3d9cb]"
                               }`}
                             >
                               <input
@@ -322,14 +322,14 @@ export function ContactForm({ config }: { config: ContactConfig }) {
                                 name="topic"
                                 checked={on}
                                 onChange={() => setTopic(option)}
-                                className="w-4 h-4 m-0 shrink-0 cursor-pointer accent-[#2f6bf6]"
+                                className="w-4 h-4 m-0 shrink-0 cursor-pointer accent-[#8a6127]"
                               />
                               <svg
                                 width="17"
                                 height="17"
                                 viewBox="0 0 24 24"
                                 fill="none"
-                                stroke="#2f6bf6"
+                                stroke="#8a6127"
                                 strokeWidth="1.9"
                                 strokeLinecap="round"
                                 strokeLinejoin="round"
@@ -430,15 +430,15 @@ export function ContactForm({ config }: { config: ContactConfig }) {
                               key={option}
                               className={`flex items-center gap-2.5 px-3.5 py-3 border rounded-lg text-[12.5px] font-semibold cursor-pointer select-none transition-all duration-200 hover:border-brand ${
                                 on
-                                  ? "bg-[#eaf1ff] border-brand text-brand-strong"
-                                  : "bg-[#fbfcfe] border-[#dde5f0] text-ink-soft"
+                                  ? "bg-[#f6ebd8] border-brand text-brand-strong"
+                                  : "bg-[#fdfbf7] border-[#e3d9cb] text-ink-soft"
                               }`}
                             >
                               <input
                                 type="checkbox"
                                 checked={on}
                                 onChange={() => togglePick(option)}
-                                className="w-[17px] h-[17px] m-0 shrink-0 cursor-pointer accent-[#2f6bf6]"
+                                className="w-[17px] h-[17px] m-0 shrink-0 cursor-pointer accent-[#8a6127]"
                               />
                               {option}
                             </label>
@@ -461,7 +461,7 @@ export function ContactForm({ config }: { config: ContactConfig }) {
                         ? "Tell us about your product, target market, and why you'd like to join VIDYA AI BANK..."
                         : "Tell us about your use case, timeline, and any questions..."
                     }
-                    className="w-full px-3.5 py-3.5 border border-[#dde5f0] rounded-lg bg-[#fbfcfe] text-sm leading-[1.6] text-ink outline-none resize-y transition-[border-color,box-shadow,background] duration-200 focus:border-brand focus:bg-white focus:shadow-[0_0_0_4px_rgba(47,107,246,.13)]"
+                    className="w-full px-3.5 py-3.5 border border-[#e3d9cb] rounded-lg bg-[#fdfbf7] text-sm leading-[1.6] text-ink outline-none resize-y transition-[border-color,box-shadow,background] duration-200 focus:border-brand focus:bg-white focus:shadow-[0_0_0_4px_rgba(160,114,47,.13)]"
                   />
                 </CardPanel>
 
@@ -477,7 +477,7 @@ export function ContactForm({ config }: { config: ContactConfig }) {
                 <button
                   type="submit"
                   disabled={sending}
-                  className="mt-5 inline-flex items-center justify-center gap-3 w-full h-[52px] border-0 bg-brand text-white text-[15px] font-bold cursor-pointer transition-[background,transform,box-shadow] duration-200 enabled:hover:bg-brand-strong enabled:hover:-translate-y-px enabled:hover:shadow-[0_16px_32px_-14px_rgba(29,79,208,.55)] active:translate-y-0 disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="mt-5 inline-flex items-center justify-center gap-3 w-full h-[52px] border-0 bg-brand text-white text-[15px] font-bold cursor-pointer transition-[background,transform,box-shadow] duration-200 enabled:hover:bg-brand-strong enabled:hover:-translate-y-px enabled:hover:shadow-[0_16px_32px_-14px_rgba(124,85,34,.55)] active:translate-y-0 disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   <svg
                     width="17"
@@ -506,7 +506,7 @@ export function ContactForm({ config }: { config: ContactConfig }) {
           <aside className="lg:sticky lg:top-[86px] flex flex-col gap-5">
             {isVendor ? (
               <>
-                <div className="bg-white border border-[#e4e9f2] p-[26px]">
+                <div className="bg-white border border-[#e8e0d5] p-[26px]">
                   <h3 className="text-[17px] font-extrabold tracking-[-0.02em] text-ink">
                     Why Partner With Us?
                   </h3>
@@ -515,13 +515,13 @@ export function ContactForm({ config }: { config: ContactConfig }) {
                       .filter((b) => b.is_active)
                       .map((benefit) => (
                         <div key={benefit.id} className="flex gap-3.5">
-                          <span className="grid place-items-center shrink-0 w-10 h-10 bg-[#eaf1ff]">
+                          <span className="grid place-items-center shrink-0 w-10 h-10 bg-[#f6ebd8]">
                             <svg
                               width="18"
                               height="18"
                               viewBox="0 0 24 24"
                               fill="none"
-                              stroke="#2f6bf6"
+                              stroke="#8a6127"
                               strokeWidth="1.9"
                               strokeLinecap="round"
                               strokeLinejoin="round"
@@ -545,7 +545,7 @@ export function ContactForm({ config }: { config: ContactConfig }) {
                   </div>
                 </div>
 
-                <div className="bg-[#0b2352] border border-[#12305e] p-[26px]">
+                <div className="bg-[#362310] border border-[#3f2917] p-[26px]">
                   <h3 className="text-[17px] font-extrabold tracking-[-0.02em] text-white">
                     Onboarding Process
                   </h3>
@@ -568,7 +568,7 @@ export function ContactForm({ config }: { config: ContactConfig }) {
                             )}
                           </div>
                           <p
-                            className={`text-[13.5px] font-semibold leading-[1.55] text-[#dce8fa]/[.88] ${last ? "" : "pb-[18px]"}`}
+                            className={`text-[13.5px] font-semibold leading-[1.55] text-[#eee3d2]/[.88] ${last ? "" : "pb-[18px]"}`}
                           >
                             {step}
                           </p>
@@ -580,7 +580,7 @@ export function ContactForm({ config }: { config: ContactConfig }) {
               </>
             ) : (
               <>
-                <div className="bg-white border border-[#e4e9f2] p-[26px]">
+                <div className="bg-white border border-[#e8e0d5] p-[26px]">
                   <h3 className="text-[17px] font-extrabold tracking-[-0.02em] text-ink">
                     {config.support.sidebarTitle}
                   </h3>
@@ -601,14 +601,14 @@ export function ContactForm({ config }: { config: ContactConfig }) {
                   </div>
                 </div>
 
-                <div className="bg-[#0b2352] border border-[#12305e] p-[26px]">
+                <div className="bg-[#362310] border border-[#3f2917] p-[26px]">
                   <div className="flex items-center gap-2.5">
                     <svg
                       width="17"
                       height="17"
                       viewBox="0 0 24 24"
                       fill="none"
-                      stroke="#8fbcff"
+                      stroke="#dcbe84"
                       strokeWidth="2"
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -621,7 +621,7 @@ export function ContactForm({ config }: { config: ContactConfig }) {
                       Response Time
                     </h3>
                   </div>
-                  <p className="mt-3 text-[13.5px] leading-[1.65] text-[#dce8fa]/[.88]">
+                  <p className="mt-3 text-[13.5px] leading-[1.65] text-[#eee3d2]/[.88]">
                     We typically respond within{" "}
                     <strong className="text-white">1 business day</strong>. For
                     urgent requests, email us directly.

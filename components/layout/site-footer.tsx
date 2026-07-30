@@ -36,15 +36,15 @@ export function SiteFooter() {
   const { email, address } = getContactConfig().support;
 
   return (
-    <footer className="bg-primary text-primary-foreground mt-auto">
+    <footer className="bg-white text-ink border-t border-border mt-auto">
       {/* Conversion band, pinned above the footer on every route. */}
-      <div className="border-b border-primary-foreground/10">
+      <div className="border-b border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
             <h3 className="font-bold text-lg">
               Ready to deploy enterprise AI?
             </h3>
-            <p className="text-primary-foreground/60 text-sm">
+            <p className="text-ink-muted text-sm">
               Get a personalized demo from our solutions team.
             </p>
           </div>
@@ -59,9 +59,7 @@ export function SiteFooter() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        {/* Three even columns since Services was removed — spanning the brand
-            block across two left a void where that column used to sit. */}
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           <div className="col-span-2 md:col-span-1">
             <Link
               href="/"
@@ -70,38 +68,20 @@ export function SiteFooter() {
             >
               <Image
                 src="/logo.png"
-                alt="VIDYA AI BANK"
-                width={140}
-                height={56}
-                className="h-14 w-auto"
+                alt="DSHI VIDYAAI"
+                width={327}
+                height={432}
+                className="h-[132px] w-auto"
               />
             </Link>
-            <p className="text-primary-foreground/60 text-sm leading-relaxed max-w-xs mb-5">
+            <p className="text-ink-muted text-sm leading-relaxed max-w-xs">
               The enterprise marketplace for AI products — discover, evaluate,
               and deploy AI Agents, LLMs, SLMs, and AI Platforms.
             </p>
-            <div className="flex flex-col gap-3">
-              <a
-                href={`mailto:${email}`}
-                className="inline-flex items-center gap-2 text-sm text-primary-foreground/70 hover:text-accent transition-colors"
-              >
-                <Mail className="w-4 h-4 shrink-0" />
-                <span>{email}</span>
-              </a>
-              <a
-                href={`https://maps.google.com/?q=${encodeURIComponent(address)}`}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-start gap-2 text-sm text-primary-foreground/70 hover:text-accent transition-colors max-w-xs"
-              >
-                <MapPin className="w-4 h-4 shrink-0 mt-0.5" />
-                <span className="leading-relaxed">{address}</span>
-              </a>
-            </div>
           </div>
 
           <div>
-            <h4 className="font-semibold text-xs uppercase tracking-widest text-primary-foreground/50 mb-4">
+            <h4 className="font-semibold text-xs uppercase tracking-widest text-ink-muted mb-4">
               Explore
             </h4>
             <ul className="space-y-2.5">
@@ -109,7 +89,7 @@ export function SiteFooter() {
                 <li key={href}>
                   <Link
                     href={href}
-                    className="flex items-center gap-2 text-sm text-primary-foreground/70 hover:text-primary-foreground transition-colors group text-left"
+                    className="flex items-center gap-2 text-sm text-ink-muted hover:text-brand transition-colors group text-left"
                   >
                     <Icon className="w-3.5 h-3.5" />
                     {label}
@@ -120,7 +100,7 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h4 className="font-semibold text-xs uppercase tracking-widest text-primary-foreground/50 mb-4">
+            <h4 className="font-semibold text-xs uppercase tracking-widest text-ink-muted mb-4">
               Company
             </h4>
             <ul className="space-y-2.5">
@@ -128,7 +108,7 @@ export function SiteFooter() {
                 <li key={href}>
                   <Link
                     href={href}
-                    className="text-sm text-primary-foreground/70 hover:text-primary-foreground transition-colors text-left"
+                    className="text-sm text-ink-muted hover:text-brand transition-colors text-left"
                   >
                     {label}
                   </Link>
@@ -136,41 +116,59 @@ export function SiteFooter() {
               ))}
             </ul>
           </div>
+
+          <div className="col-span-2 md:col-span-1">
+            <h4 className="font-semibold text-xs uppercase tracking-widest text-ink-muted mb-4">
+              Contact
+            </h4>
+            <div className="flex flex-col gap-3">
+              <a
+                href={`mailto:${email}`}
+                className="inline-flex items-center gap-2 text-sm text-ink-muted hover:text-brand transition-colors"
+              >
+                <Mail className="w-4 h-4 shrink-0" />
+                <span className="break-all">{email}</span>
+              </a>
+              <a
+                href={`https://maps.google.com/?q=${encodeURIComponent(address)}`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-start gap-2 text-sm text-ink-muted hover:text-brand transition-colors"
+              >
+                <MapPin className="w-4 h-4 shrink-0 mt-0.5" />
+                <span className="leading-relaxed">{address}</span>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div className="border-t border-primary-foreground/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-primary-foreground/40">
+      <div className="border-t border-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-ink-muted">
           <div className="flex flex-col gap-1">
             <span>© 2026 VIDYA AI BANK. All rights reserved.</span>
-            <span className="text-primary-foreground/35 max-w-2xl">
+            <span className="text-ink-muted/70 max-w-2xl">
               VIDYA AI BANK is an AI solutions marketplace and not a financial
               institution; all product information is provided for general
               informational purposes only.
             </span>
           </div>
           <div className="flex gap-6">
-            <Link
-              href="/about"
-              className="hover:text-primary-foreground/70 transition-colors"
-            >
+            <Link href="/about" className="hover:text-brand transition-colors">
               About
             </Link>
-            <Link
-              href="/faq"
-              className="hover:text-primary-foreground/70 transition-colors"
-            >
+            <Link href="/faq" className="hover:text-brand transition-colors">
               FAQ
             </Link>
             <Link
               href="/privacy-policy"
-              className="hover:text-primary-foreground/70 transition-colors"
+              className="hover:text-brand transition-colors"
             >
               Privacy
             </Link>
             <Link
               href="/contact"
-              className="hover:text-primary-foreground/70 transition-colors"
+              className="hover:text-brand transition-colors"
             >
               Contact
             </Link>

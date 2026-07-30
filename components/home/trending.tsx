@@ -12,10 +12,10 @@ const palette: Record<
   TrendingItem["category"],
   { color: string; tint: string }
 > = {
-  agent: { color: "#2f6bf6", tint: "#eaf1ff" },
-  llm: { color: "#7c5cf0", tint: "#f0ecfd" },
-  slm: { color: "#189a5b", tint: "#e7f6ee" },
-  platform: { color: "#e3760f", tint: "#fdefe3" },
+  agent: { color: "#8a6127", tint: "#f6ebd8" },
+  llm: { color: "#8a5a3c", tint: "#f3e7dc" },
+  slm: { color: "#6e7a46", tint: "#eef0e0" },
+  platform: { color: "#b5772b", tint: "#faeedc" },
 };
 
 const meta: Record<
@@ -91,7 +91,7 @@ function RailButton({
       type="button"
       onClick={onClick}
       aria-label={label}
-      className="grid place-items-center w-10 h-10 border border-[#dde5f0] bg-white cursor-pointer transition-all duration-200 hover:bg-[#f1f5fd] hover:border-[#b9cdf3]"
+      className="grid place-items-center w-10 h-10 border border-[#e3d9cb] bg-white cursor-pointer transition-all duration-200 hover:bg-[#f7f1e8] hover:border-[#c9ae85]"
     >
       {children}
     </button>
@@ -129,7 +129,7 @@ export function Trending({ items }: { items: TrendingItem[] }) {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 lg:gap-10">
             <div>
               <div className="flex items-center gap-2.5">
-                <TrendGlyph size={18} stroke="#2f6bf6" />
+                <TrendGlyph size={18} stroke="#8a6127" />
                 <h2 className="text-[26px] sm:text-[32px] leading-[1.1] tracking-[-0.03em] font-extrabold text-ink">
                   Trending Now
                 </h2>
@@ -150,8 +150,8 @@ export function Trending({ items }: { items: TrendingItem[] }) {
                       onClick={() => setActive(key)}
                       className={`px-4 py-2.5 border rounded-full text-[12.5px] font-bold cursor-pointer transition-all duration-200 ${
                         on
-                          ? "bg-[#12305e] text-white border-[#12305e]"
-                          : "bg-white text-ink-soft border-[#dde5f0] hover:border-[#b9cdf3]"
+                          ? "bg-[#3f2917] text-white border-[#3f2917]"
+                          : "bg-white text-ink-soft border-[#e3d9cb] hover:border-[#c9ae85]"
                       }`}
                     >
                       {key === "all" ? "All" : meta[key].plural}
@@ -170,7 +170,7 @@ export function Trending({ items }: { items: TrendingItem[] }) {
                     height="17"
                     viewBox="0 0 24 24"
                     fill="none"
-                    stroke="#12305e"
+                    stroke="#3f2917"
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -189,7 +189,7 @@ export function Trending({ items }: { items: TrendingItem[] }) {
                     height="17"
                     viewBox="0 0 24 24"
                     fill="none"
-                    stroke="#12305e"
+                    stroke="#3f2917"
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -226,7 +226,7 @@ export function Trending({ items }: { items: TrendingItem[] }) {
               key={`${item.category}-${item.id}`}
               href={`/${kind.segment}/${item.id}`}
               style={{ "--cc": color, "--cc-tint": tint } as CSSProperties}
-              className="group relative overflow-hidden flex-[0_0_306px] snap-start flex flex-col bg-white border border-[#e4e9f2] transition-[border-color,box-shadow,transform] duration-300 ease-out hover:border-[#c3d4f5] hover:shadow-[0_28px_54px_-26px_rgba(11,32,72,.34)] hover:-translate-y-1.5"
+              className="group relative overflow-hidden flex-[0_0_306px] snap-start flex flex-col bg-white border border-[#e8e0d5] transition-[border-color,box-shadow,transform] duration-300 ease-out hover:border-[#d5bf9b] hover:shadow-[0_28px_54px_-26px_rgba(52,33,20,.34)] hover:-translate-y-1.5"
             >
               <span
                 aria-hidden
@@ -242,12 +242,12 @@ export function Trending({ items }: { items: TrendingItem[] }) {
                     <span className="block text-[14.5px] font-bold tracking-[-0.015em] text-ink truncate">
                       {item.name}
                     </span>
-                    <span className="block mt-0.5 text-[11.5px] font-semibold text-[#7a8ba5]">
+                    <span className="block mt-0.5 text-[11.5px] font-semibold text-[#79654f]">
                       {item.companyName}
                     </span>
                   </span>
                 </div>
-                <span className="text-[30px] leading-[.9] font-extrabold tracking-[-0.05em] text-[#edf1f8] transition-[color,opacity] duration-300 group-hover:text-[var(--cc)] group-hover:opacity-[.24]">
+                <span className="text-[30px] leading-[.9] font-extrabold tracking-[-0.05em] text-[#f0e9de] transition-[color,opacity] duration-300 group-hover:text-[var(--cc)] group-hover:opacity-[.24]">
                   {String(index + 1).padStart(2, "0")}
                 </span>
               </div>
@@ -256,12 +256,12 @@ export function Trending({ items }: { items: TrendingItem[] }) {
                 {item.shortDescription}
               </p>
 
-              <div className="mt-auto flex items-center justify-between gap-3 px-5 py-[13px] border-t border-hairline-soft bg-[#fbfcfe]">
-                <span className="inline-flex items-center gap-[7px] text-[11px] font-extrabold tracking-[.07em] text-[#7a8ba5]">
+              <div className="mt-auto flex items-center justify-between gap-3 px-5 py-[13px] border-t border-hairline-soft bg-[#fdfbf7]">
+                <span className="inline-flex items-center gap-[7px] text-[11px] font-extrabold tracking-[.07em] text-[#79654f]">
                   <TrendGlyph size={13} stroke={color} width={2.4} />
                   TRENDING · {kind.tag.toUpperCase()}
                 </span>
-                <span className="grid place-items-center shrink-0 w-8 h-8 bg-white text-brand border border-[#dde5f0] transition-colors duration-300 group-hover:bg-[var(--cc)] group-hover:border-[var(--cc)] group-hover:text-white">
+                <span className="grid place-items-center shrink-0 w-8 h-8 bg-white text-brand border border-[#e3d9cb] transition-colors duration-300 group-hover:bg-[var(--cc)] group-hover:border-[var(--cc)] group-hover:text-white">
                   <svg
                     width="15"
                     height="15"

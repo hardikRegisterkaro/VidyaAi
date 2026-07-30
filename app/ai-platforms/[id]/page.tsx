@@ -90,7 +90,7 @@ export default async function AiPlatformPage({ params }: Params) {
               href={platform.website}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2.5 px-[26px] py-[15px] rounded-[10px] bg-brand text-white text-[14.5px] font-bold shadow-[0_20px_40px_-16px_rgba(47,107,246,.85)] transition-[background,transform] duration-200 hover:bg-[#5b9bff] hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2.5 px-[26px] py-[15px] rounded-[10px] bg-brand text-white text-[14.5px] font-bold shadow-[0_20px_40px_-16px_rgba(160,114,47,.85)] transition-[background,transform] duration-200 hover:bg-[#c79a55] hover:-translate-y-0.5"
             >
               Visit Website
               <svg
@@ -130,7 +130,7 @@ export default async function AiPlatformPage({ params }: Params) {
               {platform.features.map((feature) => (
                 <span
                   key={feature}
-                  className="px-4 py-2.5 rounded-full bg-white border border-[rgba(18,48,94,.1)] text-[13px] font-bold text-ink-soft shadow-[0_10px_24px_-20px_rgba(8,30,70,.5)]"
+                  className="px-4 py-2.5 rounded-full bg-white border border-[rgba(89,59,39,.1)] text-[13px] font-bold text-ink-soft shadow-[0_10px_24px_-20px_rgba(46,29,18,.5)]"
                 >
                   {feature}
                 </span>

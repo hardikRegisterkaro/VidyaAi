@@ -17,13 +17,13 @@ import type { AgentUseCase } from "@/lib/types";
 
 /** Accent + tint per use-case category, straight from the design file. */
 const categoryColors: Record<string, { color: string; tint: string }> = {
-  General: { color: "#2f6bf6", tint: "#eaf1ff" },
-  "Customer Support": { color: "#7c5cf0", tint: "#f0ecfd" },
-  Legal: { color: "#189a5b", tint: "#e7f6ee" },
-  Finance: { color: "#e3760f", tint: "#fdefe3" },
+  General: { color: "#8a6127", tint: "#f6ebd8" },
+  "Customer Support": { color: "#8a5a3c", tint: "#f3e7dc" },
+  Legal: { color: "#6e7a46", tint: "#eef0e0" },
+  Finance: { color: "#b5772b", tint: "#faeedc" },
 };
 
-const fallbackColor = { color: "#2f6bf6", tint: "#eaf1ff" };
+const fallbackColor = { color: "#8a6127", tint: "#f6ebd8" };
 
 const agentIcon = (
   <svg

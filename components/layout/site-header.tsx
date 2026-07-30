@@ -29,26 +29,24 @@ export function SiteHeader() {
 
   return (
     <header
-      className="sticky top-0 z-50 bg-primary border-b border-primary/20 shadow-md"
+      className="sticky top-0 z-50 bg-white border-b border-border shadow-[0_1px_3px_rgba(46,29,18,.06)]"
       role="banner"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-14 gap-4">
+        <div className="flex items-center justify-between h-[76px] gap-4">
           <Link
             href="/"
-            className="flex items-center gap-2 shrink-0 h-14"
+            className="flex items-center shrink-0 h-[76px]"
             aria-label="Go to home"
           >
-            <div className="h-14 flex items-center">
-              <Image
-                src="/logo.png"
-                alt="VIDYA AI BANK"
-                width={140}
-                height={56}
-                priority
-                className="block h-14 w-auto"
-              />
-            </div>
+            <Image
+              src="/logo.png"
+              alt="DSHI VIDYAAI"
+              width={327}
+              height={432}
+              priority
+              className="block h-16 w-auto"
+            />
           </Link>
 
           <nav
@@ -62,8 +60,8 @@ export function SiteHeader() {
                 className={cn(
                   "px-3 py-2 text-sm rounded-md transition-colors",
                   isActive(link.href)
-                    ? "text-primary-foreground bg-white/15 font-medium"
-                    : "text-primary-foreground/80 hover:text-primary-foreground hover:bg-white/10",
+                    ? "text-ink bg-secondary font-semibold"
+                    : "text-ink-soft hover:text-ink hover:bg-muted",
                 )}
               >
                 {link.label}
@@ -76,7 +74,7 @@ export function SiteHeader() {
                 variant: "outline",
                 size: "sm",
                 className:
-                  "ml-2 border-primary-foreground/30 bg-transparent text-primary-foreground hover:bg-white/10 hover:text-primary-foreground",
+                  "ml-2 border-border bg-transparent text-ink hover:bg-muted hover:text-ink",
               })}
             >
               Become a Vendor
@@ -95,7 +93,7 @@ export function SiteHeader() {
 
           <button
             type="button"
-            className="lg:hidden text-primary-foreground p-2"
+            className="lg:hidden text-ink p-2"
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((v) => !v)}
@@ -106,7 +104,7 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <div className="lg:hidden border-t border-primary-foreground/10 bg-primary">
+        <div className="lg:hidden border-t border-border bg-white">
           <nav
             aria-label="Mobile navigation"
             className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col gap-1"
@@ -119,8 +117,8 @@ export function SiteHeader() {
                 className={cn(
                   "px-3 py-2 text-sm rounded-md transition-colors",
                   isActive(link.href)
-                    ? "text-primary-foreground bg-white/15 font-medium"
-                    : "text-primary-foreground/80 hover:text-primary-foreground hover:bg-white/10",
+                    ? "text-ink bg-secondary font-semibold"
+                    : "text-ink-soft hover:text-ink hover:bg-muted",
                 )}
               >
                 {link.label}
@@ -134,7 +132,7 @@ export function SiteHeader() {
                   variant: "outline",
                   size: "sm",
                   className:
-                    "flex-1 border-primary-foreground/30 bg-transparent text-primary-foreground hover:bg-white/10 hover:text-primary-foreground",
+                    "flex-1 border-border bg-transparent text-ink hover:bg-muted hover:text-ink",
                 })}
               >
                 Become a Vendor

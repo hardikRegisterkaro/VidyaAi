@@ -40,7 +40,7 @@ export function Pagination({
   if (totalPages <= 1) return null;
 
   const button =
-    "grid place-items-center w-10 h-10 border border-[#dde5f0] bg-white text-[#12305e] transition-all duration-200 enabled:hover:bg-[#f1f5fd] enabled:hover:border-[#b9cdf3] disabled:opacity-40 disabled:cursor-not-allowed";
+    "grid place-items-center w-10 h-10 border border-[#e3d9cb] bg-white text-[#3f2917] transition-all duration-200 enabled:hover:bg-[#f7f1e8] enabled:hover:border-[#c9ae85] disabled:opacity-40 disabled:cursor-not-allowed";
 
   return (
     <div className="mt-10 flex items-center justify-center gap-4">
@@ -53,7 +53,7 @@ export function Pagination({
       >
         <Arrow direction="prev" />
       </button>
-      <span className="text-[12.5px] font-semibold text-[#7a8ba5]">
+      <span className="text-[12.5px] font-semibold text-[#79654f]">
         Page {page} of {totalPages}
       </span>
       <button

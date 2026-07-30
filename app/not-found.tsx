@@ -10,35 +10,35 @@ const categories = [
     href: "/ai-agents",
     label: "AI Agents",
     body: "Autonomous agents for enterprise workflows",
-    color: "#2f6bf6",
+    color: "#8a6127",
   },
   {
     href: "/large-language-models",
     label: "Large Language Models",
     body: "Frontier foundation models",
-    color: "#7c5cf0",
+    color: "#8a5a3c",
   },
   {
     href: "/small-language-models",
     label: "Small Language Models",
     body: "Efficient, edge-deployable models",
-    color: "#189a5b",
+    color: "#6e7a46",
   },
   {
     href: "/ai-platforms",
     label: "AI Platforms",
     body: "End-to-end MLOps platforms",
-    color: "#e3760f",
+    color: "#b5772b",
   },
 ];
 
 export default function NotFound() {
   return (
     <div
-      className="font-display relative overflow-hidden px-5 sm:px-10 py-24 min-h-[calc(100vh-3.5rem)] flex items-center"
+      className="font-display relative overflow-hidden px-5 sm:px-10 py-24 min-h-[calc(100vh-4.75rem)] flex items-center"
       style={{
         background:
-          "linear-gradient(158deg, #061a40 0%, #0b2a60 46%, #114884 78%, #16589b 100%)",
+          "linear-gradient(158deg, #1f1207 0%, #3a2312 46%, #6a4520 78%, #8a5c28 100%)",
       }}
     >
       <div
@@ -58,15 +58,15 @@ export default function NotFound() {
         className="absolute -top-[200px] right-[6%] w-[640px] h-[520px] animate-glow-drift"
         style={{
           background:
-            "radial-gradient(circle, rgba(83,150,255,.24), transparent 66%)",
+            "radial-gradient(circle, rgba(199,154,85,.24), transparent 66%)",
         }}
       />
 
       <div className="relative max-w-[1240px] mx-auto w-full">
         <div className="max-w-[680px] animate-rise-in">
           <span className="inline-flex items-center gap-2.5 pl-3 pr-[15px] py-[7px] rounded-full bg-white/[.09] border border-white/20 backdrop-blur-sm">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#7fb2ff] animate-blink" />
-            <span className="text-[11.5px] font-extrabold tracking-[.14em] text-[#e2eefe]/[.92]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#d9b678] animate-blink" />
+            <span className="text-[11.5px] font-extrabold tracking-[.14em] text-[#f5ede0]/[.92]">
               ERROR 404
             </span>
           </span>
@@ -75,7 +75,7 @@ export default function NotFound() {
             This page took a{" "}
             <span
               style={{
-                background: "linear-gradient(96deg, #ffffff, #a9cdff)",
+                background: "linear-gradient(96deg, #ffffff, #e3c994)",
                 WebkitBackgroundClip: "text",
                 backgroundClip: "text",
                 WebkitTextFillColor: "transparent",
@@ -85,7 +85,7 @@ export default function NotFound() {
             </span>
           </h1>
 
-          <p className="mt-6 max-w-[560px] text-[17px] leading-[1.62] text-[#d6e7ff]/[.84]">
+          <p className="mt-6 max-w-[560px] text-[17px] leading-[1.62] text-[#ede1cc]/[.84]">
             The page you were looking for doesn&apos;t exist or has moved. Head
             back home, or pick up the trail from one of the categories below.
           </p>
@@ -93,7 +93,7 @@ export default function NotFound() {
           <div className="mt-9 flex items-center gap-3 flex-wrap">
             <Link
               href="/"
-              className="inline-flex items-center gap-2.5 px-[26px] py-[15px] rounded-[10px] bg-brand text-white text-[14.5px] font-bold shadow-[0_20px_40px_-16px_rgba(47,107,246,.85)] transition-[background,transform] duration-200 hover:bg-[#5b9bff] hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2.5 px-[26px] py-[15px] rounded-[10px] bg-brand text-white text-[14.5px] font-bold shadow-[0_20px_40px_-16px_rgba(160,114,47,.85)] transition-[background,transform] duration-200 hover:bg-[#c79a55] hover:-translate-y-0.5"
             >
               Back to Home
               <svg
@@ -113,7 +113,7 @@ export default function NotFound() {
             </Link>
             <Link
               href="/contact"
-              className="inline-flex items-center px-6 py-[15px] rounded-[10px] bg-white/[.08] border border-white/[.22] text-[14.5px] font-bold text-[#e9f2ff]/[.94] backdrop-blur-sm transition-[background,transform] duration-200 hover:bg-white/[.18] hover:-translate-y-0.5"
+              className="inline-flex items-center px-6 py-[15px] rounded-[10px] bg-white/[.08] border border-white/[.22] text-[14.5px] font-bold text-[#f7f0e4]/[.94] backdrop-blur-sm transition-[background,transform] duration-200 hover:bg-white/[.18] hover:-translate-y-0.5"
             >
               Contact Support
             </Link>
@@ -138,10 +138,10 @@ export default function NotFound() {
               <div className="text-[15.5px] font-bold tracking-[-0.02em] text-white">
                 {category.label}
               </div>
-              <p className="mt-2 text-[13px] leading-[1.6] text-[#cee1fc]/[.72]">
+              <p className="mt-2 text-[13px] leading-[1.6] text-[#e8dcc9]/[.72]">
                 {category.body}
               </p>
-              <span className="mt-4 inline-flex items-center gap-2 text-[12px] font-bold text-[#7fb2ff]">
+              <span className="mt-4 inline-flex items-center gap-2 text-[12px] font-bold text-[#d9b678]">
                 Browse
                 <svg
                   width="14"

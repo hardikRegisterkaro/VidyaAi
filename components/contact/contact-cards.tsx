@@ -25,8 +25,8 @@ export function ContactCards({
       label: "EMAIL US",
       value: email,
       href: `mailto:${email}`,
-      color: "#2f6bf6",
-      tint: "#eaf1ff",
+      color: "#8a6127",
+      tint: "#f6ebd8",
       icon: (
         <>
           <rect x="2" y="4" width="20" height="16" rx="2" />
@@ -38,8 +38,8 @@ export function ContactCards({
       label: "ADDRESS",
       value: address,
       href: `https://maps.google.com/?q=${encodeURIComponent(address)}`,
-      color: "#e3760f",
-      tint: "#fdefe3",
+      color: "#b5772b",
+      tint: "#faeedc",
       icon: (
         <>
           <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
@@ -51,8 +51,8 @@ export function ContactCards({
       label: "BOOK A MEETING",
       value: "Schedule a call",
       href: "#form",
-      color: "#7c5cf0",
-      tint: "#f0ecfd",
+      color: "#8a5a3c",
+      tint: "#f3e7dc",
       icon: (
         <>
           <rect x="3" y="4" width="18" height="18" rx="2" />
@@ -74,7 +74,7 @@ export function ContactCards({
             style={
               { "--cc": card.color, "--cc-tint": card.tint } as CSSProperties
             }
-            className="group relative overflow-hidden flex flex-col min-h-[168px] p-[22px] bg-white border border-[#e4e9f2] shadow-[0_18px_40px_-24px_rgba(8,30,70,.35)] transition-[border-color,box-shadow,transform] duration-300 hover:border-[#c3d4f5] hover:-translate-y-1"
+            className="group relative overflow-hidden flex flex-col min-h-[168px] p-[22px] bg-white border border-[#e8e0d5] shadow-[0_18px_40px_-24px_rgba(46,29,18,.35)] transition-[border-color,box-shadow,transform] duration-300 hover:border-[#d5bf9b] hover:-translate-y-1"
           >
             <span
               aria-hidden
@@ -96,12 +96,15 @@ export function ContactCards({
                   {card.icon}
                 </svg>
               </span>
-              <span className="text-[38px] leading-[.9] font-extrabold tracking-[-0.05em] text-[#edf1f8] transition-[color,opacity] duration-300 group-hover:text-[var(--cc)] group-hover:opacity-[.24]">
+              <span
+                aria-hidden
+                className="text-[38px] leading-[.9] font-extrabold tracking-[-0.05em] text-[#f0e9de] transition-[color,opacity] duration-300 group-hover:text-[var(--cc)] group-hover:opacity-[.24]"
+              >
                 {String(index + 1).padStart(2, "0")}
               </span>
             </div>
 
-            <div className="mt-5 text-[11px] font-extrabold tracking-[.12em] text-[#7a8ba5]">
+            <div className="mt-5 text-[11px] font-extrabold tracking-[.12em] text-[#79654f]">
               {card.label}
             </div>
             <div className="mt-[7px] pb-3.5 text-[13.5px] font-bold leading-[1.45] text-ink break-words">
@@ -109,7 +112,7 @@ export function ContactCards({
             </div>
 
             <div className="mt-auto pt-3.5 flex items-center justify-end border-t border-hairline-soft">
-              <span className="grid place-items-center shrink-0 w-8 h-8 bg-white text-brand border border-[#dde5f0] transition-colors duration-300 group-hover:bg-[var(--cc)] group-hover:border-[var(--cc)] group-hover:text-white">
+              <span className="grid place-items-center shrink-0 w-8 h-8 bg-white text-brand border border-[#e3d9cb] transition-colors duration-300 group-hover:bg-[var(--cc)] group-hover:border-[var(--cc)] group-hover:text-white">
                 <svg
                   width="15"
                   height="15"

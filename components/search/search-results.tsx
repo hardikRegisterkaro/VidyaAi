@@ -10,14 +10,14 @@ import { initials } from "@/lib/utils";
 import type { SearchHit } from "@/lib/data";
 
 const lightGrid =
-  "linear-gradient(rgba(18,48,94,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(18,48,94,.045) 1px, transparent 1px)";
+  "linear-gradient(rgba(89,59,39,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(89,59,39,.045) 1px, transparent 1px)";
 
 /** Accent per result type, matching the catalog cards. */
 const accents: Record<string, { color: string; tint: string }> = {
-  "AI Agent": { color: "#2f6bf6", tint: "#eaf1ff" },
-  LLM: { color: "#7c5cf0", tint: "#f0ecfd" },
-  SLM: { color: "#189a5b", tint: "#e7f6ee" },
-  Platform: { color: "#e3760f", tint: "#fdefe3" },
+  "AI Agent": { color: "#8a6127", tint: "#f6ebd8" },
+  LLM: { color: "#8a5a3c", tint: "#f3e7dc" },
+  SLM: { color: "#6e7a46", tint: "#eef0e0" },
+  Platform: { color: "#b5772b", tint: "#faeedc" },
 };
 
 const shortcuts = [
@@ -41,7 +41,7 @@ function Highlight({ text, query }: { text: string; query: string }) {
         part.toLowerCase() === q.toLowerCase() ? (
           <mark
             key={i}
-            className="bg-[#dbe8ff] text-brand-strong rounded-[3px] px-0.5"
+            className="bg-[#f0dfc0] text-brand-strong rounded-[3px] px-0.5"
           >
             {part}
           </mark>
@@ -111,7 +111,7 @@ export function SearchResults({
                 <Link
                   key={hit.href}
                   href={hit.href}
-                  className="group relative overflow-hidden flex items-start gap-4 px-6 py-5 bg-white border border-[#e4e9f2] rounded-2xl transition-[border-color,box-shadow,transform] duration-300 hover:border-[#c3d4f5] hover:shadow-[0_26px_50px_-30px_rgba(11,32,72,.3)] hover:-translate-y-0.5"
+                  className="group relative overflow-hidden flex items-start gap-4 px-6 py-5 bg-white border border-[#e8e0d5] rounded-2xl transition-[border-color,box-shadow,transform] duration-300 hover:border-[#d5bf9b] hover:shadow-[0_26px_50px_-30px_rgba(52,33,20,.3)] hover:-translate-y-0.5"
                 >
                   <span
                     aria-hidden
@@ -136,7 +136,7 @@ export function SearchResults({
                         {hit.kindLabel.toUpperCase()}
                       </span>
                     </span>
-                    <span className="block mt-0.5 text-[12.5px] font-semibold text-[#7a8ba5]">
+                    <span className="block mt-0.5 text-[12.5px] font-semibold text-[#79654f]">
                       {hit.companyName}
                     </span>
                     <span className="block mt-2 text-sm leading-[1.62] text-ink-muted line-clamp-2">
@@ -163,7 +163,7 @@ export function SearchResults({
             })}
           </div>
         ) : (
-          <div className="mt-8 p-[42px] border border-dashed border-[#cfdaea] bg-[#fbfcfe] rounded-2xl text-center">
+          <div className="mt-8 p-[42px] border border-dashed border-[#dccfbc] bg-[#fdfbf7] rounded-2xl text-center">
             <h3 className="text-[17px] font-bold tracking-[-0.01em] text-ink">
               {trimmed ? "No results found" : "Start typing to search"}
             </h3>
@@ -177,7 +177,7 @@ export function SearchResults({
                 <Link
                   key={shortcut.href}
                   href={shortcut.href}
-                  className="px-4 py-2.5 rounded-full bg-white border border-[#dde5f0] text-[12.5px] font-bold text-ink-soft transition-colors duration-200 hover:border-[#b9cdf3]"
+                  className="px-4 py-2.5 rounded-full bg-white border border-[#e3d9cb] text-[12.5px] font-bold text-ink-soft transition-colors duration-200 hover:border-[#c9ae85]"
                 >
                   {shortcut.label}
                 </Link>
